@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "provider": "ambientCG",
+  "license": "CC0",
+  "licenseUrl": "https://docs.ambientcg.com/license/",
+  "status": "catalogued_not_downloaded",
+  "selectionDate": "2026-11-29",
+  "assets": [
+    {
+      "id": "Marble001",
+      "type": "material",
+      "label": "Mármore branco",
+      "source": "https://ambientcg.com/view?id=Marble001",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Marble012",
+      "type": "material",
+      "label": "Mármore cinza polido",
+      "source": "https://ambientcg.com/view?id=Marble012",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Marble014",
+      "type": "material",
+      "label": "Mármore bege",
+      "source": "https://ambientcg.com/view?id=Marble014",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Marble013",
+      "type": "material",
+      "label": "Mármore escuro",
+      "source": "https://ambientcg.com/view?id=Marble013",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Marble023",
+      "type": "material",
+      "label": "Mármore azul escuro",
+      "source": "https://ambientcg.com/view?id=Marble023",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Marble024",
+      "type": "material",
+      "label": "Mármore cinza e marrom",
+      "source": "https://ambientcg.com/view?id=Marble024",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal009",
+      "type": "material",
+      "label": "Aço escovado",
+      "source": "https://ambientcg.com/view?id=Metal009",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal010",
+      "type": "material",
+      "label": "Aço escovado",
+      "source": "https://ambientcg.com/view?id=Metal010",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal011",
+      "type": "material",
+      "label": "Aço escovado",
+      "source": "https://ambientcg.com/view?id=Metal011",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal012",
+      "type": "material",
+      "label": "Aço escovado",
+      "source": "https://ambientcg.com/view?id=Metal012",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal051C",
+      "type": "material",
+      "label": "Alumínio escovado circular",
+      "source": "https://ambientcg.com/view?id=Metal051C",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Metal037",
+      "type": "material",
+      "label": "Aço riscado",
+      "source": "https://ambientcg.com/view?id=Metal037",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood054",
+      "type": "material",
+      "label": "Madeira lisa",
+      "source": "https://ambientcg.com/view?id=Wood054",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood057",
+      "type": "material",
+      "label": "Madeira lisa",
+      "source": "https://ambientcg.com/view?id=Wood057",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood058",
+      "type": "material",
+      "label": "Madeira lisa",
+      "source": "https://ambientcg.com/view?id=Wood058",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood090A",
+      "type": "material",
+      "label": "Bétula bege",
+      "source": "https://ambientcg.com/view?id=Wood090A",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood091A",
+      "type": "material",
+      "label": "Bétula bege",
+      "source": "https://ambientcg.com/view?id=Wood091A",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "Wood020",
+      "type": "material",
+      "label": "Madeira escura",
+      "source": "https://ambientcg.com/view?id=Wood020",
+      "requestedFormat": "1K-JPG ZIP",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "IndoorEnvironmentHDRI003",
+      "type": "hdri",
+      "label": "Laboratório e escritório",
+      "source": "https://ambientcg.com/view?id=IndoorEnvironmentHDRI003",
+      "requestedFormat": "HDRI 1K/2K if available",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "IndoorEnvironmentHDRI014",
+      "type": "hdri",
+      "label": "Ambiente interno",
+      "source": "https://ambientcg.com/view?id=IndoorEnvironmentHDRI014",
+      "requestedFormat": "HDRI 1K/2K if available",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "IndoorEnvironmentHDRI016",
+      "type": "hdri",
+      "label": "Ambiente interno",
+      "source": "https://ambientcg.com/view?id=IndoorEnvironmentHDRI016",
+      "requestedFormat": "HDRI 1K/2K if available",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "IndoorEnvironmentHDRI017",
+      "type": "hdri",
+      "label": "Ambiente interno",
+      "source": "https://ambientcg.com/view?id=IndoorEnvironmentHDRI017",
+      "requestedFormat": "HDRI 1K/2K if available",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "id": "IndoorEnvironmentHDRI018",
+      "type": "hdri",
+      "label": "Ambiente interno",
+      "source": "https://ambientcg.com/view?id=IndoorEnvironmentHDRI018",
+      "requestedFormat": "HDRI 1K/2K if available",
+      "status": "awaiting_download",
+      "sha256": null,
+      "bytes": null
+    }
+  ]
+}
