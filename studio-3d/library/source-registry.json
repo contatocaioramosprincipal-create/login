@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "verified_on": "2026-11-29",
+  "policy": {
+    "purpose": "AXIS internal reusable asset vault",
+    "automatic_import": "CC0 sources with documented API and compliant access only",
+    "require": [
+      "source URL",
+      "asset ID",
+      "license evidence",
+      "format",
+      "resolution",
+      "bytes",
+      "sha256"
+    ],
+    "reject": [
+      "noncommercial",
+      "editorial-only",
+      "unknown license",
+      "redistribution prohibited for shared asset vault"
+    ],
+    "storage": "R2 private Standard; inventory and monthly usage check before batch; no new costs without authorization",
+    "priority": "useful photoreal assets over quantity"
+  },
+  "sources": [
+    {
+      "id": "polyhaven",
+      "url": "https://polyhaven.com",
+      "license": "CC0",
+      "terms": "https://polyhaven.com/our-api",
+      "api": "https://api.polyhaven.com",
+      "mode": "api",
+      "note": "Follow API terms including identification, credit and limits; existing 280 catalogued references."
+    },
+    {
+      "id": "ambientcg",
+      "url": "https://ambientcg.com",
+      "license": "CC0",
+      "terms": "https://docs.ambientcg.com/license/",
+      "api": "https://docs.ambientcg.com/api/",
+      "mode": "api"
+    },
+    {
+      "id": "cgbookcase",
+      "url": "https://www.cgbookcase.com/textures",
+      "license": "CC0",
+      "terms": "https://www.cgbookcase.com/textures",
+      "mode": "manual_or_documented_download"
+    },
+    {
+      "id": "3dtextures",
+      "url": "https://3dtextures.me/",
+      "license": "CC0",
+      "terms": "https://3dtextures.me/about/",
+      "mode": "manual_one_by_one"
+    },
+    {
+      "id": "3dtexel",
+      "url": "https://3dtexel.com/free-library/",
+      "license": "CC0 handmade library only",
+      "terms": "https://3dtexel.com/asset-license/",
+      "mode": "account_and_documented_access",
+      "note": "Exclude generated community assets and credit purchases."
+    },
+    {
+      "id": "lazytextures",
+      "url": "https://lazytextures.com/",
+      "license": "CC0 declared",
+      "terms": "https://lazytextures.com/PublicAPI",
+      "mode": "review_api_terms_before_import"
+    },
+    {
+      "id": "smithsonian",
+      "url": "https://3d.si.edu/",
+      "license": "CC0 subset",
+      "terms": "https://3d.si.edu/collections/openaccesshighlights",
+      "mode": "per_asset_review"
+    },
+    {
+      "id": "met",
+      "url": "https://www.metmuseum.org/",
+      "license": "CC0 subset",
+      "terms": "https://www.metmuseum.org/de/hubs/open-access",
+      "mode": "per_asset_review"
+    },
+    {
+      "id": "bodyparts3d",
+      "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html",
+      "license": "CC BY 4.0 current archive",
+      "mode": "attribution_required",
+      "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+      "note": "Anatomical review before medical use."
+    },
+    {
+      "id": "sketchfab",
+      "url": "https://sketchfab.com/",
+      "license": "per asset",
+      "terms": "https://sketchfab.com/developers/download-api/guidelines",
+      "mode": "per_asset_review"
+    },
+    {
+      "id": "kenney",
+      "url": "https://kenney.nl/assets",
+      "license": "CC0 verified packs only",
+      "mode": "per_pack_review"
+    },
+    {
+      "id": "cgaxis",
+      "url": "https://cgaxis.com/free/",
+      "license": "royalty-free commercial, redistribution not verified",
+      "mode": "finished_project_only_until_terms_review"
+    }
+  ],
+  "targets": {
+    "materials": 400,
+    "hdri": 75,
+    "architecture_props": 150,
+    "anatomy": 100,
+    "lighting_profiles": 50,
+    "decals": 75
+  },
+  "status": "research_registry_only_no_new_assets_imported"
+}
