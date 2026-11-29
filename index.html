@@ -19,6 +19,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/site.css?v=18">
+
+<style id="axis-signature-style">
+:root{--sig-ink:#071a15;--sig-line:rgba(127,184,154,.23)}
+.signature{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 48%,#214b3e 0%,#102d24 34%,#071a15 76%);min-height:100svh;padding:136px 0 64px;color:#f2ebdd;display:flex;align-items:center}
+.signature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 55%,rgba(127,184,154,.06)),repeating-linear-gradient(90deg,transparent 0 119px,rgba(127,184,154,.04) 120px);pointer-events:none}
+.sig-grid{width:100%;max-width:1450px;margin:auto;padding:0 clamp(20px,5vw,80px);display:grid;grid-template-columns:minmax(320px,.94fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.sig-copy{position:relative;z-index:3}.sig-kicker{font-size:12px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:#a8d2b8;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.sig-kicker:before{content:"";width:32px;height:1px;background:#7fb89a}
+.signature h1{font-size:clamp(48px,6.3vw,100px);line-height:.98;letter-spacing:-.07em;color:#f2ebdd;font-weight:700;max-width:11ch}
+.signature h1 span{color:#a2c9b1;display:block}.sig-copy>p:not(.sig-kicker){font-size:clamp(16px,1.45vw,20px);max-width:470px;line-height:1.65;color:#c4d4ca;margin:28px 0 30px}
+.sig-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sig-actions .btn{font-size:15px;min-height:54px}.sig-actions .b-line{color:#d8e7dc}
+.sig-meta{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9bb4a5;margin-top:42px}.sig-meta span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#7fb89a;margin-right:7px;vertical-align:2px}
+.sig-stage{position:relative;min-width:0;aspect-ratio:1.05;isolation:isolate;display:flex;align-items:center;justify-content:center}
+.sig-orb{position:absolute;inset:13% 9%;border-radius:50%;background:radial-gradient(circle at 32% 22%,#e6e8ce 0%,#7cae94 8%,#244e3c 28%,#081b17 61%,#7fb89a 88%,#0b221b 100%);box-shadow:0 0 75px #7fb89a44, inset -22px -34px 50px #061710;transform:scale(.72);z-index:-1}
+.sig-orb:before,.sig-orb:after{content:"";position:absolute;inset:-14%;border:2px solid #8bbba9aa;border-radius:50%;transform:rotate(-30deg) scaleY(.44);box-shadow:0 0 18px #9ad7ae55}.sig-orb:after{transform:rotate(54deg) scaleY(.5)}
+.sig-stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}.sig-stage canvas:active{cursor:grabbing}.sig-stage.ready canvas{opacity:1}.sig-stage.ready .sig-orb{display:none}
+.sig-coord{position:absolute;font:11px/1.4 monospace;letter-spacing:.13em;color:#a6c4b1;pointer-events:none}.sig-coord.top{left:8%;top:7%}.sig-coord.bottom{right:8%;bottom:8%;text-align:right}
+.sig-controls{position:absolute;bottom:1%;left:8%;right:8%;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2;color:#c1d6c7;font-size:11px;letter-spacing:.08em}
+.sig-controls button{border:1px solid #7fb89a66;background:#0f2a22bf;color:#e4efe8;border-radius:30px;padding:8px 14px;cursor:pointer;font:inherit;white-space:nowrap}
+.sig-nav{position:absolute;z-index:2;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;left:5%;right:5%;bottom:14%}.sig-node{font:600 11px/1.2 var(--f);padding:10px 13px;border-radius:30px;border:1px solid #7fb89a55;color:#e4efe8;background:#0c251dd9;text-decoration:none;backdrop-filter:blur(10px);transition:.2s}.sig-node:hover,.sig-node:focus-visible{background:#7fb89a;color:#0f2a22;transform:translateY(-4px)}
+.sig-caption{position:absolute;top:12%;right:7%;text-align:right;color:#dce7db;font-size:12px;line-height:1.4}.sig-caption strong{display:block;font-size:17px;letter-spacing:-.03em}
+.sig-strip{background:#0c221b;color:#dbe6dc;border-top:1px solid var(--sig-line);border-bottom:1px solid var(--sig-line);padding:18px clamp(20px,5vw,80px);display:flex;justify-content:center;gap:clamp(14px,6vw,84px);flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sig-strip b{color:#7fb89a;font-weight:500;margin-right:6px}.eco#ecossistema{padding-top:88px;min-height:unset;background:linear-gradient(160deg,#102d24,#071a15)}.eco#ecossistema .eco-h h2{font-size:clamp(38px,5vw,68px);max-width:800px;color:#f2ebdd;letter-spacing:-.055em}.eco#ecossistema .door{border:1px solid #7fb89a44;box-shadow:0 22px 50px #0004;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}.eco#ecossistema .door:hover{transform:perspective(850px) rotateX(3deg) rotateY(-3deg) translateY(-5px);box-shadow:0 30px 70px #0008}
+@media(max-width:850px){.signature{padding:108px 0 48px;min-height:auto}.sig-grid{grid-template-columns:1fr;gap:12px}.signature h1{font-size:clamp(48px,10vw,75px);max-width:12ch}.sig-copy>p:not(.sig-kicker){margin:20px 0 24px}.sig-meta{margin-top:24px}.sig-stage{aspect-ratio:1.12;max-width:610px;width:100%;margin:auto}.sig-nav{bottom:13%}.sig-coord.bottom{display:none}.eco#ecossistema{padding-top:58px}}
+@media(max-width:420px){.sig-actions .btn{min-height:47px;padding:13px 16px;font-size:13px}.sig-node{font-size:10px;padding:7px 9px}.sig-stage{aspect-ratio:1}.sig-caption{top:7%;font-size:10px}.sig-caption strong{font-size:13px}.sig-coord.top{top:5%;font-size:9px}.sig-controls{font-size:9px}.sig-strip{justify-content:flex-start;gap:14px 20px}}
+@media(prefers-reduced-motion:reduce){.sig-node:hover,.eco#ecossistema .door:hover{transform:none}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -28,10 +55,32 @@
 </div></header>
 <div class="sheet" id="sheet" hidden><div class="sh-in"><div class="sh-top"><a class="logo" href="/"><svg width="30" height="34" viewBox="0 0 44 50" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/><rect x="2" y="48" width="40" height="1.6" fill="#7FB89A"/></svg><b>AXIS</b></a><button class="btn b-line sh-x" type="button" style="color:var(--cream)" aria-label="Fechar menu">Fechar</button></div><a href="/" class="sh-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg><span><b>Início</b><small>Todas as áreas da AXIS</small></span></a><a href="/secretaria-ia/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Secretária de IA</b><small>Atende no WhatsApp em segundos, 24 horas, e agenda a consulta.</small></span></a><a href="/social-media/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/></svg><span><b>Social media para médicos</b><small>Instagram com conteúdo que gera confiança antes da consulta.</small></span></a><a href="/trafego-pago/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span><b>Tráfego pago para médicos</b><small>Anúncios no Google e no Instagram para quem procura a sua especialidade.</small></span></a><a href="/automacoes/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Automações para médicos</b><small>Confirmação, lembretes, retorno e painel de pacientes no automático.</small></span></a><a href="/sobre/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span><b>Quem somos</b><small>Uma equipe só para médicos, com acompanhamento de perto.</small></span></a><a href="/lab/" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span><b>AXIS Lab</b><small>10 ferramentas grátis para o dia a dia do médico.</small></span></a><a href="/#agendar" class="sh-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Agendar conversa</b><small>Fale com a equipe e veja o que faz sentido para você.</small></span></a></div></div>
 <main>
-<section class="eco dark">
+
+<section class="signature dark" aria-labelledby="sig-title">
+  <div class="sig-grid">
+    <div class="sig-copy">
+      <p class="sig-kicker">AXIS / Inteligência em movimento</p>
+      <h1 id="sig-title">O futuro da sua clínica<span>começa aqui.</span></h1>
+      <p>Marketing, inteligência artificial e automações conectados em um único ecossistema. Mais organização para sua operação. Mais espaço para cuidar de pessoas.</p>
+      <div class="sig-actions"><a class="btn b-cream" href="#agendar" data-t="Signature: conversar">Agendar conversa <span aria-hidden="true">↗</span></a><a class="btn b-line" href="#ecossistema">Explorar ecossistema</a></div>
+      <div class="sig-meta"><span>Exclusivo para médicos</span><span>Estratégia &amp; tecnologia</span></div>
+    </div>
+    <div class="sig-stage" id="sig-stage">
+      <div class="sig-orb" aria-hidden="true"></div>
+      <canvas id="sig-core" aria-hidden="true"></canvas>
+      <span class="sig-coord top">AXIS CORE<br>01 / SYSTEM</span>
+      <div class="sig-caption"><strong>Intelligence Core</strong>Ecossistema conectado</div>
+      <nav class="sig-nav" aria-label="Explorar serviços"><a class="sig-node" href="/secretaria-ia/">IA</a><a class="sig-node" href="/social-media/">Conteúdo</a><a class="sig-node" href="/trafego-pago/">Captação</a><a class="sig-node" href="/automacoes/">Automação</a><a class="sig-node" href="/lab/">Lab</a></nav>
+      <span class="sig-coord bottom">AXIS SIGNATURE</span>
+      <div class="sig-controls"><span id="sig-hint">Explore os serviços acima</span><button id="sig-motion" type="button" hidden>Pausar movimento</button></div>
+    </div>
+  </div>
+</section>
+<div class="sig-strip"><span><b>01</b> Presença digital</span><span><b>02</b> Captação</span><span><b>03</b> Atendimento</span><span><b>04</b> Operação conectada</span></div>
+<section class="eco dark" id="ecossistema">
   <div class="wrap">
     <div class="eco-h">
-      <div><p class="eyebrow">Ecossistema AXIS para médicos</p><h1>Tudo o que o seu consultório precisa, <span class="gold">num lugar só.</span></h1></div>
+      <div><p class="eyebrow">Ecossistema AXIS para médicos</p><h2>Todo o potencial da sua clínica, <span class="gold">em um só lugar.</span></h2></div>
       <a class="btn b-cream eco-cta" href="#agendar" data-t="Home: agendar topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Solicitar agendamento</a>
     </div>
     <div class="eco-grid">
@@ -93,6 +142,70 @@ const d=Object.fromEntries(new FormData(f));const i=[...f.querySelectorAll('[nam
 try{const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'agendamento',nome:d.nome,especialidade:d.especialidade,cidade:d.cidade,whatsapp:d.whatsapp,ferramenta:i,nota:'Melhor horário: '+(d.hora||'')})});if(!r.ok)throw 0;
 window.axt&&axt('lead',{interesse:i,origem:'home'});f.querySelectorAll('h3,.g2,fieldset,button,.fine').forEach(x=>x.hidden=true);f.querySelector('.ok').hidden=false}
 catch{b.disabled=false;b.firstChild.textContent='Tentar de novo';f.querySelector('.fine').textContent='Não foi possível enviar agora. Tente de novo ou fale no Instagram @axismed_marketing.'}});
+</script>
+
+<script id="axis-signature-3d">
+(()=>{const c=document.getElementById('sig-core'),stage=document.getElementById('sig-stage'),button=document.getElementById('sig-motion'),hint=document.getElementById('sig-hint');if(!c||!stage)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,visible=true,lost=false,frame=0,last=0,t=0,dx=0,dy=0,tx=0,ty=0,drag=null;
+let gl;try{gl=c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'})}catch(e){return}if(!gl)return;
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const fs=`
+precision mediump float;
+uniform vec2 res;uniform vec2 pointer;uniform float time;
+mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
+float tor(vec3 p,float r,float w){return length(vec2(length(p.xz)-r,p.y))-w;}
+vec2 pick(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 scene(vec3 p){
+ vec3 q=p;q.xz=rot(time*.20)*q.xz;q.xy=rot(.30)*q.xy;
+ float oct=(abs(q.x)+abs(q.y)+abs(q.z)-1.36)*.57735;
+ float sp=length(q)-.98;
+ vec2 d=vec2(max(oct-.10,sp),1.);
+ vec3 a=p;a.xy=rot(.75)*a.xy;a.yz=rot(.38)*a.yz;
+ d=pick(d,vec2(tor(a,1.35,.070),2.));
+ vec3 b=p;b.xy=rot(-.78)*b.xy;b.yz=rot(-.57)*b.yz;
+ d=pick(d,vec2(tor(b,1.55,.035),3.));
+ vec3 h=p;h.xz=rot(time*.24)*h.xz;h.yz=rot(1.12)*h.yz;
+ d=pick(d,vec2(tor(h,1.80,.032),2.));
+ for(int i=0;i<5;i++){
+ float ang=float(i)*1.256637+time*.20;vec3 cp=vec3(1.57*cos(ang),.35*sin(ang*2.),1.57*sin(ang));vec3 z=p-cp;
+ d=pick(d,vec2(length(z)-.118,4.));}
+ return d;
+}
+vec3 norm(vec3 p){vec2 e=vec2(.003,0.);return normalize(vec3(scene(p+e.xyy).x-scene(p-e.xyy).x,scene(p+e.yxy).x-scene(p-e.yxy).x,scene(p+e.yyx).x-scene(p-e.yyx).x));}
+vec3 env(vec3 r){float a=pow(max(0.,dot(r,normalize(vec3(-.6,.9,.7)))),12.);float b=pow(max(0.,dot(r,normalize(vec3(.8,.25,-.7)))),25.);float band=exp(-pow((r.y-.3)*7.,2.));return vec3(.045,.13,.095)+a*vec3(.94,.92,.73)+b*vec3(.45,.85,.68)+band*vec3(.21,.39,.30);}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*res)/res.y;
+ vec3 ro=vec3(0.,.32,5.8);ro.xz=rot(pointer.x*.65)*ro.xz;ro.y+=pointer.y*.75;
+ vec3 f=normalize(-ro),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);
+ vec3 rd=normalize(f*1.65+uv.x*r+uv.y*u);
+ float travel=0.;vec2 hit=vec2(1.,0.);bool ok=false;
+ for(int i=0;i<80;i++){hit=scene(ro+rd*travel);if(hit.x<.0025){ok=true;break;}travel+=max(hit.x*.86,.003);if(travel>12.)break;}
+ if(!ok){float glow=exp(-dot(uv,uv)*10.)*.12;gl_FragColor=vec4(.32,.64,.44,glow);return;}
+ vec3 p=ro+rd*travel,n=norm(p),v=-rd,l=normalize(vec3(-3.,4.,5.)-p),h=normalize(l+v);
+ float diff=max(dot(n,l),0.),rim=pow(1.-max(dot(n,v),0.),3.),spec=pow(max(dot(n,h),0.),48.);
+ vec3 base=hit.y<1.5?vec3(.12,.34,.25):hit.y<2.5?vec3(.40,.69,.53):hit.y<3.5?vec3(.70,.78,.65):vec3(.65,.90,.74);
+ vec3 reflected=env(reflect(rd,n));vec3 col=base*(.20+.65*diff)+reflected*(.70+.55*rim)+vec3(.95,.98,.86)*spec*.8+rim*vec3(.12,.35,.23);
+ if(hit.y>3.5)col+=vec3(.12,.28,.16);
+ col=pow(clamp(col,0.,1.),vec3(.83));gl_FragColor=vec4(col,1.);
+}`;
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null}return s}
+const v=compile(gl.VERTEX_SHADER,vs),s=compile(gl.FRAGMENT_SHADER,fs);if(!v||!s)return;
+const prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,s);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const pos=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+const res=gl.getUniformLocation(prog,'res'),point=gl.getUniformLocation(prog,'pointer'),clock=gl.getUniformLocation(prog,'time');
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const scale=Math.min(1, (w<600?420:650)/w, 1.0/(devicePixelRatio||1)*1.3);c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,c.width,c.height);draw();}
+function draw(){if(lost)return;gl.uniform2f(res,c.width,c.height);gl.uniform2f(point,dx,dy);gl.uniform1f(clock,t);gl.drawArrays(gl.TRIANGLES,0,3);}
+function loop(now){frame=0;if(paused||!visible||document.hidden||lost)return;const delta=last?Math.min((now-last)/1000,.05):0;if(!last||now-last>=32){t+=delta;last=now;dx+=(tx-dx)*.11;dy+=(ty-dy)*.11;draw();}frame=requestAnimationFrame(loop)}
+function sync(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(!paused&&visible&&!document.hidden&&!lost)frame=requestAnimationFrame(loop)}
+function ui(){button.textContent=paused?'Ativar movimento':'Pausar movimento';button.setAttribute('aria-pressed',String(paused));}
+resize();draw();stage.classList.add('ready');button.hidden=false;hint.textContent='Mova o cursor para explorar';ui();
+button.onclick=()=>{paused=!paused;ui();sync();};stage.addEventListener('pointermove',e=>{if(paused||e.pointerType==='touch')return;const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=(.5-(e.clientY-r.top)/r.height)*2;});stage.addEventListener('pointerleave',()=>{tx=0;ty=0;});
+c.addEventListener('pointerdown',e=>{if(paused||e.pointerType!=='touch')return;drag=e.clientX;});c.addEventListener('pointermove',e=>{if(drag===null||paused)return;tx=Math.max(-1.4,Math.min(1.4,tx+(e.clientX-drag)/180));drag=e.clientX;});c.addEventListener('pointerup',()=>drag=null);c.addEventListener('pointercancel',()=>drag=null);
+c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stage.classList.remove('ready');button.hidden=true;hint.textContent='Explore os serviços acima';sync();});
+if('ResizeObserver'in window)new ResizeObserver(resize).observe(stage);else addEventListener('resize',resize);
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.05}).observe(stage);
+document.addEventListener('visibilitychange',sync);if(reduced.addEventListener)reduced.addEventListener('change',()=>{paused=reduced.matches;ui();sync()});sync();
+})();
 </script>
 </body>
 </html>
