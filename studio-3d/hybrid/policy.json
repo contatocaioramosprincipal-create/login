@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "spend_allowed": false,
+  "production_catalog": {
+    "assets": []
+  },
+  "targets": {
+    "anatomy": 2000,
+    "humans": 500,
+    "micro": 2000,
+    "pbr": 2000,
+    "textures": 3000,
+    "hdri": 500,
+    "motion": 500,
+    "master_scenes": 100,
+    "vfx": 1000,
+    "sfx": 2000,
+    "rendered_clips": 1000,
+    "total": 14600
+  },
+  "first_milestone": {
+    "master_scenes": 10,
+    "clips": 100,
+    "production_benchmarks": 10
+  },
+  "quality": {
+    "status": [
+      "candidate",
+      "rejected",
+      "gold"
+    ],
+    "required": [
+      "visual_review",
+      "anatomy_review",
+      "rights_review",
+      "source",
+      "sha256",
+      "native_height"
+    ],
+    "notes": "Trusted catalog only; review references must identify actual approved reviews, not self-declarations. No rejected scene or upscaled source in production. Human/clinical approval is separate from technical decode."
+  },
+  "storage": {
+    "new_paid_storage": false,
+    "cloudflare": "Use existing R2 only after capacity and rights verification",
+    "local_cache": "bounded by available disk"
+  },
+  "night_factory": {
+    "status": "not_deployed",
+    "window": "00:00-07:00",
+    "timezone": "America/Sao_Paulo"
+  },
+  "renderer": {
+    "master": "Cycles",
+    "fast": "EEVEE after hardware benchmark",
+    "unreal": "optional; not installed"
+  },
+  "benchmark": {
+    "mode": "test",
+    "count": 10,
+    "seconds_per_clip": 4,
+    "dimensions": [
+      720,
+      1280
+    ],
+    "median_seconds": 1.7735,
+    "max_seconds": 2.063,
+    "negative_tests_passed": 3,
+    "scope": "Chat runtime; silent; same candidate reused; not production or notebook benchmark"
+  }
+}
