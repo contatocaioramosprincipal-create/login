@@ -1,0 +1,26 @@
+{
+  "output/cinematic.jpg": {
+    "bytes": 153342,
+    "sha256": "0e36fc2abf569e622b018c628fdd8dbd355d0b70f2926e3bf76d537dc8af9811"
+  },
+  "output/cinematic.blend": {
+    "bytes": 4635496,
+    "sha256": "820d57d4208ab0435b8e76a8c8df1fa7e663ce1153307acc9f3f5ceb1ac55fe8"
+  },
+  "output/web-materials.zip": {
+    "bytes": 561543,
+    "sha256": "2c08e09deda7176dd2a2b1b3fe9f752b60860ce3530c3b19a2b9f9fc0f4865ff"
+  },
+  "catalog.json": {
+    "bytes": 114750,
+    "sha256": "58972a545bb84f06c6b0290290f6e9cc0537d76964c70e0d05148bb73bd8acb0"
+  },
+  "imported.json": {
+    "bytes": 8315,
+    "sha256": "7df0ef7ad70b67f9aae956a5407bfcba642e07cad25faf690e2570f3e4d015e5"
+  },
+  "cinematic.py": {
+    "bytes": 6030,
+    "sha256": "24e8e48e890962c9beb341690711e8ea1a5c62afb40743139a012f3662388bd7"
+  }
+}
