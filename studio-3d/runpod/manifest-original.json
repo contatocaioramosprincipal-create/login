@@ -1,0 +1,14 @@
+{
+  "preview.png": {
+    "bytes": 1465703,
+    "sha256": "0ab1ee7da06c18de0c16ab2a90e24cc1c010e45a611f60fdb94c7a798efc3192"
+  },
+  "model.glb": {
+    "bytes": 284980,
+    "sha256": "5897e3fd74be0dff2b41ef9fe9bb9d2315f1c01acfb2627be5c136ff376982aa"
+  },
+  "studio.blend": {
+    "bytes": 1760672,
+    "sha256": "0b7a0f9407ef4436b3e45f036f0d56e29bcaecad70a6ce531c021a343b687765"
+  }
+}
