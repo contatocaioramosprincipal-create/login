@@ -1,0 +1,1 @@
+AXIS_GPU [('NVIDIA L4', 'CUDA', True), ('AMD EPYC 7702 64-Core Processor', 'CPU', False), ('NVIDIA L4', 'OPTIX', False)]
