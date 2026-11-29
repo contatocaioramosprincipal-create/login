@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "status": "configured_not_individually_rendered",
+  "lighting": [
+    {
+      "id": "light-1",
+      "name": "Emerald showroom",
+      "keyWatts": 900,
+      "fillWatts": 350,
+      "rimWatts": 650,
+      "hdriStrength": 0.25,
+      "keySize": 3
+    },
+    {
+      "id": "light-2",
+      "name": "Luxury softbox",
+      "keyWatts": 1250,
+      "fillWatts": 500,
+      "rimWatts": 850,
+      "hdriStrength": 0.4,
+      "keySize": 3.5
+    },
+    {
+      "id": "light-3",
+      "name": "Medical daylight",
+      "keyWatts": 1600,
+      "fillWatts": 650,
+      "rimWatts": 1050,
+      "hdriStrength": 0.55,
+      "keySize": 4
+    },
+    {
+      "id": "light-4",
+      "name": "Warm gallery",
+      "keyWatts": 1950,
+      "fillWatts": 800,
+      "rimWatts": 1250,
+      "hdriStrength": 0.7,
+      "keySize": 4.5
+    },
+    {
+      "id": "light-5",
+      "name": "Cool clinical",
+      "keyWatts": 2300,
+      "fillWatts": 350,
+      "rimWatts": 1450,
+      "hdriStrength": 0.25,
+      "keySize": 5
+    },
+    {
+      "id": "light-6",
+      "name": "Dark product",
+      "keyWatts": 900,
+      "fillWatts": 500,
+      "rimWatts": 1650,
+      "hdriStrength": 0.4,
+      "keySize": 3
+    },
+    {
+      "id": "light-7",
+      "name": "Chrome highlights",
+      "keyWatts": 1250,
+      "fillWatts": 650,
+      "rimWatts": 650,
+      "hdriStrength": 0.55,
+      "keySize": 3.5
+    },
+    {
+      "id": "light-8",
+      "name": "Glass rim",
+      "keyWatts": 1600,
+      "fillWatts": 800,
+      "rimWatts": 850,
+      "hdriStrength": 0.7,
+      "keySize": 4
+    },
+    {
+      "id": "light-9",
+      "name": "Neutral material",
+      "keyWatts": 1950,
+      "fillWatts": 350,
+      "rimWatts": 1050,
+      "hdriStrength": 0.25,
+      "keySize": 4.5
+    },
+    {
+      "id": "light-10",
+      "name": "Soft overcast",
+      "keyWatts": 2300,
+      "fillWatts": 500,
+      "rimWatts": 1250,
+      "hdriStrength": 0.4,
+      "keySize": 5
+    },
+    {
+      "id": "light-11",
+      "name": "Sunset interior",
+      "keyWatts": 900,
+      "fillWatts": 650,
+      "rimWatts": 1450,
+      "hdriStrength": 0.55,
+      "keySize": 3
+    },
+    {
+      "id": "light-12",
+      "name": "High key",
+      "keyWatts": 1250,
+      "fillWatts": 800,
+      "rimWatts": 1650,
+      "hdriStrength": 0.7,
+      "keySize": 3.5
+    },
+    {
+      "id": "light-13",
+      "name": "Low key",
+      "keyWatts": 1600,
+      "fillWatts": 350,
+      "rimWatts": 650,
+      "hdriStrength": 0.25,
+      "keySize": 4
+    },
+    {
+      "id": "light-14",
+      "name": "Architectural wash",
+      "keyWatts": 1950,
+      "fillWatts": 500,
+      "rimWatts": 850,
+      "hdriStrength": 0.4,
+      "keySize": 4.5
+    },
+    {
+      "id": "light-15",
+      "name": "Museum spotlight",
+      "keyWatts": 2300,
+      "fillWatts": 650,
+      "rimWatts": 1050,
+      "hdriStrength": 0.55,
+      "keySize": 5
+    },
+    {
+      "id": "light-16",
+      "name": "Dual rim",
+      "keyWatts": 900,
+      "fillWatts": 800,
+      "rimWatts": 1250,
+      "hdriStrength": 0.7,
+      "keySize": 3
+    },
+    {
+      "id": "light-17",
+      "name": "White cyclorama",
+      "keyWatts": 1250,
+      "fillWatts": 350,
+      "rimWatts": 1450,
+      "hdriStrength": 0.25,
+      "keySize": 3.5
+    },
+    {
+      "id": "light-18",
+      "name": "Soft portrait",
+      "keyWatts": 1600,
+      "fillWatts": 500,
+      "rimWatts": 1650,
+      "hdriStrength": 0.4,
+      "keySize": 4
+    },
+    {
+      "id": "light-19",
+      "name": "Tech blue",
+      "keyWatts": 1950,
+      "fillWatts": 650,
+      "rimWatts": 650,
+      "hdriStrength": 0.55,
+      "keySize": 4.5
+    },
+    {
+      "id": "light-20",
+      "name": "Forest contrast",
+      "keyWatts": 2300,
+      "fillWatts": 800,
+      "rimWatts": 850,
+      "hdriStrength": 0.7,
+      "keySize": 5
+    }
+  ],
+  "cameras": [
+    {
+      "id": "camera-1",
+      "azimuthDegrees": 0,
+      "elevationDegrees": 12,
+      "focalLengthMm": 35,
+      "motion": "orbit",
+      "durationSeconds": 6
+    },
+    {
+      "id": "camera-2",
+      "azimuthDegrees": 18,
+      "elevationDegrees": 17,
+      "focalLengthMm": 43,
+      "motion": "orbit",
+      "durationSeconds": 8
+    },
+    {
+      "id": "camera-3",
+      "azimuthDegrees": 36,
+      "elevationDegrees": 22,
+      "focalLengthMm": 50,
+      "motion": "orbit",
+      "durationSeconds": 10
+    },
+    {
+      "id": "camera-4",
+      "azimuthDegrees": 54,
+      "elevationDegrees": 27,
+      "focalLengthMm": 65,
+      "motion": "orbit",
+      "durationSeconds": 12
+    },
+    {
+      "id": "camera-5",
+      "azimuthDegrees": 72,
+      "elevationDegrees": 32,
+      "focalLengthMm": 85,
+      "motion": "orbit",
+      "durationSeconds": 6
+    },
+    {
+      "id": "camera-6",
+      "azimuthDegrees": 90,
+      "elevationDegrees": 12,
+      "focalLengthMm": 35,
+      "motion": "orbit",
+      "durationSeconds": 8
+    },
+    {
+      "id": "camera-7",
+      "azimuthDegrees": 108,
+      "elevationDegrees": 17,
+      "focalLengthMm": 43,
+      "motion": "orbit",
+      "durationSeconds": 10
+    },
+    {
+      "id": "camera-8",
+      "azimuthDegrees": 126,
+      "elevationDegrees": 22,
+      "focalLengthMm": 50,
+      "motion": "orbit",
+      "durationSeconds": 12
+    },
+    {
+      "id": "camera-9",
+      "azimuthDegrees": 144,
+      "elevationDegrees": 27,
+      "focalLengthMm": 65,
+      "motion": "orbit",
+      "durationSeconds": 6
+    },
+    {
+      "id": "camera-10",
+      "azimuthDegrees": 162,
+      "elevationDegrees": 32,
+      "focalLengthMm": 85,
+      "motion": "orbit",
+      "durationSeconds": 8
+    },
+    {
+      "id": "camera-11",
+      "azimuthDegrees": 180,
+      "elevationDegrees": 12,
+      "focalLengthMm": 35,
+      "motion": "orbit",
+      "durationSeconds": 10
+    },
+    {
+      "id": "camera-12",
+      "azimuthDegrees": 198,
+      "elevationDegrees": 17,
+      "focalLengthMm": 43,
+      "motion": "orbit",
+      "durationSeconds": 12
+    },
+    {
+      "id": "camera-13",
+      "azimuthDegrees": 216,
+      "elevationDegrees": 22,
+      "focalLengthMm": 50,
+      "motion": "orbit",
+      "durationSeconds": 6
+    },
+    {
+      "id": "camera-14",
+      "azimuthDegrees": 234,
+      "elevationDegrees": 27,
+      "focalLengthMm": 65,
+      "motion": "orbit",
+      "durationSeconds": 8
+    },
+    {
+      "id": "camera-15",
+      "azimuthDegrees": 252,
+      "elevationDegrees": 32,
+      "focalLengthMm": 85,
+      "motion": "orbit",
+      "durationSeconds": 10
+    },
+    {
+      "id": "camera-16",
+      "azimuthDegrees": 270,
+      "elevationDegrees": 12,
+      "focalLengthMm": 35,
+      "motion": "orbit",
+      "durationSeconds": 12
+    },
+    {
+      "id": "camera-17",
+      "azimuthDegrees": 288,
+      "elevationDegrees": 17,
+      "focalLengthMm": 43,
+      "motion": "orbit",
+      "durationSeconds": 6
+    },
+    {
+      "id": "camera-18",
+      "azimuthDegrees": 306,
+      "elevationDegrees": 22,
+      "focalLengthMm": 50,
+      "motion": "orbit",
+      "durationSeconds": 8
+    },
+    {
+      "id": "camera-19",
+      "azimuthDegrees": 324,
+      "elevationDegrees": 27,
+      "focalLengthMm": 65,
+      "motion": "orbit",
+      "durationSeconds": 10
+    },
+    {
+      "id": "camera-20",
+      "azimuthDegrees": 342,
+      "elevationDegrees": 32,
+      "focalLengthMm": 85,
+      "motion": "orbit",
+      "durationSeconds": 12
+    }
+  ],
+  "cinematic": [
+    {
+      "id": "cinematic-1",
+      "lighting": "light-1",
+      "camera": "camera-1",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 64,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-2",
+      "lighting": "light-2",
+      "camera": "camera-2",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 96,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-3",
+      "lighting": "light-3",
+      "camera": "camera-3",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 128,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-4",
+      "lighting": "light-4",
+      "camera": "camera-4",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 64,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-5",
+      "lighting": "light-5",
+      "camera": "camera-5",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 96,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-6",
+      "lighting": "light-6",
+      "camera": "camera-6",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 128,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-7",
+      "lighting": "light-7",
+      "camera": "camera-7",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 64,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-8",
+      "lighting": "light-8",
+      "camera": "camera-8",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 96,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-9",
+      "lighting": "light-9",
+      "camera": "camera-9",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 128,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-10",
+      "lighting": "light-10",
+      "camera": "camera-10",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 64,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-11",
+      "lighting": "light-11",
+      "camera": "camera-11",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 96,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-12",
+      "lighting": "light-12",
+      "camera": "camera-12",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 128,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-13",
+      "lighting": "light-13",
+      "camera": "camera-13",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 64,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-14",
+      "lighting": "light-14",
+      "camera": "camera-14",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 96,
+      "denoise": true,
+      "viewTransform": "AgX"
+    },
+    {
+      "id": "cinematic-15",
+      "lighting": "light-15",
+      "camera": "camera-15",
+      "resolution": [
+        1440,
+        900
+      ],
+      "samples": 128,
+      "denoise": true,
+      "viewTransform": "AgX"
+    }
+  ]
+}
