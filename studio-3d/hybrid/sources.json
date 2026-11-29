@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "id": "dna-1bna-example",
+      "kind": "molecular_structure",
+      "status": "candidate",
+      "local_path": "candidates/1bna.pdb",
+      "source": "https://github.com/RosettaCommons/foundry/blob/production/models/rfd3/docs/input_pdbs/1bna.pdb",
+      "source_blob": "e68cfa41962ae2da3f79eb12d2a877edb9613eab",
+      "atom_records": 486,
+      "source_entry": "https://www.rcsb.org/structure/1BNA",
+      "license_reference": "https://www.rcsb.org/pages/usage-policy",
+      "note": "PDB archive CC0; example copy header modified; verify against official coordinates and review source before production."
+    },
+    {
+      "id": "heart-bodyparts3d-organui",
+      "kind": "anatomy",
+      "status": "download_pending",
+      "url": "https://raw.githubusercontent.com/organui/heart-3d/main/public/models/heart.glb",
+      "sha256": "b80a727d022a4ab07ccfcf15caccc228eaccb6d69ec0e72923324946ac35a946",
+      "bytes": 2524400,
+      "license": "CC-BY-4.0",
+      "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Adapted by OrganUI (selection, triangulation, centering, scaling, normals, colors, GLB conversion).",
+      "source": "https://github.com/organui/heart-3d/blob/main/docs/MODEL_PROVENANCE.md",
+      "license_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+      "note": "Source documents older CC BY-SA notice and current CC BY grant; clinical review and visual finishing required. Incomplete heart model; cavity meshes represent spaces, not tissue."
+    }
+  ]
+}
