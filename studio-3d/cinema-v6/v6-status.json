@@ -1,0 +1,105 @@
+{
+  "version": "6.0-candidate",
+  "commercial": "HOLD",
+  "source_original_hashes": 100,
+  "source_slots": 1713,
+  "source_compiled_pairs": 100,
+  "source_different_pairs": 96,
+  "selected_runtime_still_pairs": 27,
+  "previously_adapted": 3,
+  "new_native_excerpts": 7,
+  "comfy_generated": 20,
+  "refined_still_masks": 5,
+  "blender_reference_blockouts": 10,
+  "blender_motion_frames": 24,
+  "whole_scene_shutter_samples": 8,
+  "whole_scene_shutter_frames": 72,
+  "queue_tests": [
+    "actual child process killed via os._exit",
+    "lease expiry recovery",
+    "transfer failure retry (simulated)",
+    "render hash preserved",
+    "cache reuse",
+    "candidate HOLD"
+  ],
+  "integration": {
+    "file": "V6_INTEGRATION.mp4",
+    "sha256": "906f168dff1f48a0019b0b82e274be963cf6f9de2d46bd85a862794ebf1e0fd2",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "60/1",
+          "nb_frames": "720"
+        },
+        {
+          "avg_frame_rate": "0/0",
+          "nb_frames": "564"
+        }
+      ],
+      "format": {
+        "duration": "12.000000",
+        "size": "4072644"
+      }
+    },
+    "lengths": [
+      54,
+      72,
+      24,
+      78,
+      78,
+      72,
+      72,
+      78,
+      90,
+      102
+    ],
+    "sources": [
+      "existing V5 high-res photos",
+      "ComfyUI Wan generated image panels",
+      "refined V5 neural matte",
+      "24 animated Blender frames",
+      "72 original Remotion V5 frames",
+      "72 full-scene 8-sample shutter frames"
+    ],
+    "limitations": [
+      "candidate integration demonstration, not a premium or commercial film",
+      "full scene blur only on shot 2",
+      "Blender asset 960x540 and generated panels below 1080p embedded in 1080p canvas",
+      "no full-frame 3D render for all scenes",
+      "no original 100/100 approval"
+    ]
+  },
+  "packages": [
+    {
+      "file": "v6-source.zip",
+      "entries": 393,
+      "bytes": 32443046,
+      "sha256": "a402f373a09f9a02070f0a26fb8b2467ec7900881a9e049e48d15c2f41bbf377"
+    },
+    {
+      "file": "v6-assets.zip",
+      "entries": 72,
+      "bytes": 40127378,
+      "sha256": "6e6943295450479d613a01f607addbee3b02c76095272230e454e16daeacd302"
+    },
+    {
+      "file": "v6-worlds.zip",
+      "entries": 46,
+      "bytes": 30165318,
+      "sha256": "39897da3f96f89ea251037b7cee67d25930441322dc90e95b9f08a2d92c49b6f"
+    }
+  ],
+  "pending": [
+    "100 full paired render validations; four direct source adaptations",
+    "15-photo/3-video neural validation and full-frame depth quality",
+    "premium Blender environments and 3D passes",
+    "20 asset commercial rights approval and additional Comfy workflows",
+    "full blur on every relevant shot",
+    "production queue heartbeat, Jarvis install and end-to-end deployment",
+    "3 full V6 pilots and 50s film"
+  ],
+  "note": "Candidate technical progress. No premium commercial approval."
+}
