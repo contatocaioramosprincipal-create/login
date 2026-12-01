@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Sitemap: https://axismed.app.br/sitemap.xml
