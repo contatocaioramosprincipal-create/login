@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "library": "AXIS Motion100 v2",
+  "assets": [
+    {
+      "id": "axis-003",
+      "path": "masters/axis-003.mp4",
+      "sha256": "8411394d1c513ef986e978ee989033d81232c300241e8987b19ef578a7134d84",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx",
+        "git_blob": "4182bd2f2ee164a5f1c8ab0f51573fe47ad7c1a3"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Montagem e tipografia",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-003.mp4",
+      "frame_range": [
+        37,
+        81
+      ]
+    },
+    {
+      "id": "axis-005",
+      "path": "masters/axis-005.mp4",
+      "sha256": "2a7de320e89f4f7db3dc217ae1c8c3f52fb882f1a1e75db5a64d186e0986dd16",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
+        "git_blob": "a1266c8df4c1262e51467a452465764410135b8e"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Câmera e profundidade",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-005.mp4",
+      "frame_range": [
+        36,
+        80
+      ]
+    },
+    {
+      "id": "axis-006",
+      "path": "masters/axis-006.mp4",
+      "sha256": "8cf37a54dc903fcc88bee79038fc0fb608ceed2d9e1e8d9f0cbc1faf96afd96e",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/outro/grain-dissolve/GrainDissolve.tsx",
+        "git_blob": "761741b301c694bd63e516912bc73fbc8a0bc675"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Dissolução granular",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-006.mp4",
+      "frame_range": [
+        13,
+        57
+      ]
+    },
+    {
+      "id": "axis-007",
+      "path": "masters/axis-007.mp4",
+      "sha256": "5421fdc28b5c4585ac38d5548eddbfdb4ecfc31b9aed5ebfff556de1268ebc00",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/rhythm/beat-cut-moves/PaparazziFlash.tsx",
+        "git_blob": "ea2db5c0051a6c3bdd990bf4a309f80c854aa855"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Ritmo e contraste",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-007.mp4",
+      "frame_range": [
+        31,
+        75
+      ]
+    },
+    {
+      "id": "axis-009",
+      "path": "masters/axis-009.mp4",
+      "sha256": "047b10224b1157dadd5ceb89facf60783c05d45804caee535cbdcfbf74ec81ad",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/typography/blur-slide/BlurSlide.tsx",
+        "git_blob": "9099be07e6372e99c67890ff64bb04c65a64c781"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Tipografia editorial",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-009.mp4",
+      "frame_range": [
+        26,
+        70
+      ]
+    },
+    {
+      "id": "axis-011",
+      "path": "masters/axis-011.mp4",
+      "sha256": "a0e11f0f3ade7680be7301ccd348726402b611f0d5374dc42d5bd963a124baea",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/camera/crash-zoom-punch/CrashImpactReal.tsx",
+        "git_blob": "0bf273736a24a50d2133d2ad285b96384e9fba10"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Zoom de impacto",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-011.mp4",
+      "frame_range": [
+        28,
+        72
+      ]
+    },
+    {
+      "id": "axis-012",
+      "path": "masters/axis-012.mp4",
+      "sha256": "e4d55b2a1b9885287895cd4d9813c626ad2c8763aea59ca4f3e8dd37b64b507e",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+        "git_blob": "11a2b2fb3756e4c3228ad8123705d5ded5e0e9ed"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Visualização de dados",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-012.mp4",
+      "frame_range": [
+        37,
+        81
+      ]
+    },
+    {
+      "id": "axis-014",
+      "path": "masters/axis-014.mp4",
+      "sha256": "5b1b79a7cc6e5f22e126d7055abe3d61bd4315ee469ef38edc53b07e402d7a1d",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+        "git_blob": "fdf5beb9a5af7aef8e893e07a854a69ebaa8f414"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Fluxos e sistemas",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-014.mp4",
+      "frame_range": [
+        40,
+        84
+      ]
+    },
+    {
+      "id": "axis-015",
+      "path": "masters/axis-015.mp4",
+      "sha256": "675667ebf6a1fd63027cad9d499655762609f0ea73bfb713e1ed08403b2fa9b8",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/opening/dataviz-landscape-open/DatavizLandscapeOpen.tsx",
+        "git_blob": "95fe1a9b38a665b68b79821a0e3decec603a0fdf"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Abertura cinematográfica",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-015.mp4",
+      "frame_range": [
+        40,
+        84
+      ]
+    },
+    {
+      "id": "axis-018",
+      "path": "masters/axis-018.mp4",
+      "sha256": "95a6fa670d439e2aabca73f790bfe9a9477015902bea884002bf7bafccbf35ea",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/transition/card-flip-reveal/CardFlipReveal.tsx",
+        "git_blob": "d32c7b0f49eaa53ef6bdefaffc50c1de9b687f6f"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Cartões em perspectiva",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-018.mp4",
+      "frame_range": [
+        33,
+        77
+      ]
+    },
+    {
+      "id": "axis-022",
+      "path": "masters/axis-022.mp4",
+      "sha256": "be7912d989420be65d11a951e9b165a0c3abdd068214f159fdd139171ee3ddcd",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
+        "git_blob": "d0c6c30c181e9e421d6e3fce9126c453aa651b7c"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Ondas e telemetria",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-022.mp4",
+      "frame_range": [
+        36,
+        80
+      ]
+    },
+    {
+      "id": "axis-025",
+      "path": "masters/axis-025.mp4",
+      "sha256": "bec526b0e0ddd5d538a4fc649503ad704555331b892bc53e760c4ad35a7bae3b",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/opening/fracture/Fracture.tsx",
+        "git_blob": "59c1951f2b761ef14eafe79b62d605eb3aece096"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Fratura 3D",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-025.mp4",
+      "frame_range": [
+        34,
+        78
+      ]
+    },
+    {
+      "id": "axis-027",
+      "path": "masters/axis-027.mp4",
+      "sha256": "68317c3ae57de1b51a1b10d1441e0b3b1279af01426ab96483981814f756f210",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
+        "git_blob": "8394cd41951a098d0c74bcdd326cab315ace7be3"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Montagem cinematográfica",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-027.mp4",
+      "frame_range": [
+        34,
+        78
+      ]
+    },
+    {
+      "id": "axis-028",
+      "path": "masters/axis-028.mp4",
+      "sha256": "108178180118c278afc4e2604b45112726f2a46f0bfc41904539499110cbfa87",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/transition/circle-match-iris/CircleMatchIris.tsx",
+        "git_blob": "5c933f6dca83efde3fd0f1afab1e598edcb17e19"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Match cut circular",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-028.mp4",
+      "frame_range": [
+        36,
+        80
+      ]
+    },
+    {
+      "id": "axis-032",
+      "path": "masters/axis-032.mp4",
+      "sha256": "d85364452911ba3e226bcbd1c101899cd73ce710a7c7ed267206f90fee90519e",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
+        "git_blob": "37ada7bced4f39d2a42c3ce875b769c28341fbb4"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Partículas de dados",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-032.mp4",
+      "frame_range": [
+        42,
+        86
+      ]
+    },
+    {
+      "id": "axis-033",
+      "path": "masters/axis-033.mp4",
+      "sha256": "d3c7b0fe73534eb532f0a375bb7c5f62aa57f4b143e727a96cb25756fc89b4ad",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/effects/glow-flyline-moves/FlylineArc.tsx",
+        "git_blob": "e052b3b70e134a7e30eb08d7387029dc3fcde37e"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Linhas de fluxo",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-033.mp4",
+      "frame_range": [
+        31,
+        75
+      ]
+    },
+    {
+      "id": "axis-035",
+      "path": "masters/axis-035.mp4",
+      "sha256": "51af7bba3e9c3fc5fc04a0edf3cc24d55f29e8bf4ae0cb8fc9236c70dae16fa4",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/opening/icon-field-colorize/IconFieldColorize.tsx",
+        "git_blob": "54a07d74f98c3c7b0895881299c08bf78356ab8b"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Padrões e textura",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-035.mp4",
+      "frame_range": [
+        37,
+        81
+      ]
+    },
+    {
+      "id": "axis-037",
+      "path": "masters/axis-037.mp4",
+      "sha256": "004675acb3dac18bc19e845df7432a2a4003895deb4c9fb25852be4cef408acf",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx",
+        "git_blob": "8693003fea3532a2cc3926d66240a01349c685e6"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Montagem simultânea",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-037.mp4",
+      "frame_range": [
+        20,
+        64
+      ]
+    },
+    {
+      "id": "axis-038",
+      "path": "masters/axis-038.mp4",
+      "sha256": "b64956cd169d7093a6a62169fcf22810187718235ee5e28a7dd27927d2347e12",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/transition/gradient-transition/GradientTransition.tsx",
+        "git_blob": "46d753ea6bea8dd58673b4168117c32f62ae708f"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Transição de luz",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-038.mp4",
+      "frame_range": [
+        44,
+        88
+      ]
+    },
+    {
+      "id": "axis-040",
+      "path": "masters/axis-040.mp4",
+      "sha256": "fb286db6adc449ffd648f99222187482dd8cb4a8ec3071d42a59125a36fc3cc1",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/ui-entrance/carousel-3d/Carousel3D.tsx",
+        "git_blob": "5d8d8f55634a4df446735865805835f417fabc84"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Carrossel 3D",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-040.mp4",
+      "frame_range": [
+        37,
+        81
+      ]
+    },
+    {
+      "id": "axis-041",
+      "path": "masters/axis-041.mp4",
+      "sha256": "13cc718020e5df1ce8982c6a73c3c98c93830c61745d2a8db111abe315979369",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+        "git_blob": "f74ce975f56a628a5d62ea9601928c24bbc970d6"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Multiplano",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-041.mp4",
+      "frame_range": [
+        36,
+        80
+      ]
+    },
+    {
+      "id": "axis-043",
+      "path": "masters/axis-043.mp4",
+      "sha256": "57d9221d8c4e8ce67ea012f77a27e5a9b6bee942389d065c494c1fef848bad33",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/effects/glow-flyline-moves/GlowOrbAmbient.tsx",
+        "git_blob": "2fd9082c8c6f90aee093186871085117ecffd32a"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Atmosfera luminosa",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-043.mp4",
+      "frame_range": [
+        37,
+        81
+      ]
+    },
+    {
+      "id": "axis-045",
+      "path": "masters/axis-045.mp4",
+      "sha256": "05783a31405b2063a7c913faffb171d7d0696b5a0dc5dfcc59eea18b5d68a4d9",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
+        "git_blob": "5cba22d0cb948d07535db3786572190150190433"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Materialização de texto",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-045.mp4",
+      "frame_range": [
+        23,
+        67
+      ]
+    },
+    {
+      "id": "axis-049",
+      "path": "masters/axis-049.mp4",
+      "sha256": "31ef31feff2a40ed334ac20a006e3964a5f5ec62f40af868ff10b0d844241b33",
+      "status": "candidate",
+      "source": {
+        "repo": "video-shotcraft",
+        "path": "demos/typography/flying-words/FlyingWords.tsx",
+        "git_blob": "6d133b62987b7e7b881cd2d11cf78c7ee3694847"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Palavras em movimento",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-049.mp4",
+      "frame_range": [
+        40,
+        84
+      ]
+    },
+    {
+      "id": "axis-055",
+      "path": "masters/axis-055.mp4",
+      "sha256": "69922eb76c57b005df10c09ccfe52ede8a42e79323b1b9201d778065fb75853b",
+      "status": "candidate",
+      "source": {
+        "repo": "opus-motion-library",
+        "path": "src/motions/document/archive-photo-ken-burns-caption.tsx",
+        "git_blob": "3f43f4b3a6dcd5d74c196220d4f7970c74e0790d"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Fotografia e câmera",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-055.mp4",
+      "frame_range": [
+        42,
+        86
+      ]
+    },
+    {
+      "id": "axis-056",
+      "path": "masters/axis-056.mp4",
+      "sha256": "c7943ed7c0f90c4c6d840d0586e3165182dccb5fc927560e3ba9944b09a03d3f",
+      "status": "candidate",
+      "source": {
+        "repo": "opus-motion-library",
+        "path": "src/motions/environment/aurora.tsx",
+        "git_blob": "ae8c9b30c46f884cbc124ecaddc629a1b75b54ee"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Ambiente e partículas",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-056.mp4",
+      "frame_range": [
+        46,
+        90
+      ]
+    },
+    {
+      "id": "axis-066",
+      "path": "masters/axis-066.mp4",
+      "sha256": "cefa0c71bdb28fc8912214530f426e4e7625a6d923644eee047d91acb3988e44",
+      "status": "candidate",
+      "source": {
+        "repo": "opus-motion-library",
+        "path": "src/motions/shape/atom-model.tsx",
+        "git_blob": "27627c7da149e702a24ba2b84debc06fe967347f"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Animação científica",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-066.mp4",
+      "frame_range": [
+        40,
+        84
+      ]
+    },
+    {
+      "id": "axis-074",
+      "path": "masters/axis-074.mp4",
+      "sha256": "0cf1858252029017ecb0dc66dbf3f99d9b052cf498dba4223f5f37307b40f3e3",
+      "status": "candidate",
+      "source": {
+        "repo": "opus-motion-library",
+        "path": "src/motions/data/atom-electron-cloud.tsx",
+        "git_blob": "832f165ba37c6f4ac6bb126663f7b8ac1f62c798"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Nuvem eletrônica",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-074.mp4",
+      "frame_range": [
+        66,
+        110
+      ]
+    },
+    {
+      "id": "axis-089",
+      "path": "masters/axis-089.mp4",
+      "sha256": "6736424d0999eca159302709318f559e1e4454bc75ea99b63ad0f690e46c524e",
+      "status": "candidate",
+      "source": {
+        "repo": "opus-motion-library",
+        "path": "src/motions/ui/ai-chat-streaming.tsx",
+        "git_blob": "6945b62c134140ec007c1aa334490175c56cabf6"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Interface IA",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-089.mp4",
+      "frame_range": [
+        73,
+        117
+      ]
+    },
+    {
+      "id": "axis-100",
+      "path": "masters/axis-100.mp4",
+      "sha256": "d566c8dafe2f3a70eb9df6c950f945b5138bd308c68dc2b200876ec3eae53c1b",
+      "status": "candidate",
+      "source": {
+        "repo": "marketing-videos",
+        "path": "src/example/scenes/MethodScene.tsx",
+        "git_blob": "38e6aaa5f7c66a9f4d707a9151edd68fcd0591a5"
+      },
+      "native_height": 720,
+      "native_width": 1280,
+      "fps": 30,
+      "duration": 1.5,
+      "role": "Narrativa comercial",
+      "license": "review_required",
+      "review_scope": "two preview frames plus technical decode; no clinical or commercial approval",
+      "r2_key": "renders/axis100-production-v2/axis-100.mp4",
+      "frame_range": [
+        73,
+        117
+      ]
+    }
+  ],
+  "missing": [],
+  "production_gate": "HOLD: candidate assets are never promoted automatically"
+}
