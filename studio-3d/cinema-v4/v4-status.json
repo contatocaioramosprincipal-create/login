@@ -1,0 +1,61 @@
+{
+  "engine": "AXIS Cinema Engine V4",
+  "version": "4.0.0-candidate",
+  "date": "2026-12-01",
+  "preserve_originals": true,
+  "source_catalog": "renders/axis100-production-v2/",
+  "prior_previews": "renders/axis100-recovery-20261201/",
+  "status": "HOLD",
+  "actual": {
+    "recipe_ids": 30,
+    "recipe_frame_tests": 30,
+    "clips": 20,
+    "pilot_films": 3,
+    "tests": 11,
+    "transition_test_seconds": 2.2,
+    "hybrid_smoke_passed": true,
+    "production_gate_passed": true,
+    "neural_models_tested": 0,
+    "original_tsx_modified": 0,
+    "windows_installed": false,
+    "jarvis_installed": false,
+    "full_hd_native": false
+  },
+  "artifacts": {
+    "package": {
+      "name": "AXIS_Cinema_Engine_V4.zip",
+      "bytes": 8048990,
+      "sha256": "4dd6bd3a2e8be9d14e0eec738e4922f6c9b9d03e6491d4414d9ef523b9106bb9",
+      "storage": "chat artifact only"
+    },
+    "report": {
+      "sha256": "be78f3bdff7de997f8405598fa93a97412682bf9840ef512871aa719e5f2560e"
+    },
+    "films": [
+      {
+        "name": "AXIS_V4_ORBITAL.mp4",
+        "seconds": 8.4,
+        "sha256": "a813fc7fee3dc6f5d62dd0e575f26a6f57494e6f895acc8a39c6659178fb3b2f"
+      },
+      {
+        "name": "AXIS_V4_ORIGEM.mp4",
+        "seconds": 8.4,
+        "sha256": "a0484378367df6044149ad7791af56028615fbe3b617df7145ad8a5cb27ff264"
+      },
+      {
+        "name": "AXIS_V4_INSTINTO.mp4",
+        "seconds": 7.2,
+        "sha256": "2b484ea4fef86ab3af94784d7c21621b65783e43e04d9042748e9d10480626b9"
+      }
+    ]
+  },
+  "limitations": [
+    "guided OpenCV GrabCut only; no real inference",
+    "manual planes; no Blender/ComfyUI or Remotion V4 live backend",
+    "new technique adapters, not parametrization of original TSX",
+    "low-resolution sample photos and repeated subjects",
+    "RunPod CPU 502, alternate capacity unavailable, Windows executor offline",
+    "no promotion to Gold",
+    "media binary upload not performed"
+  ]
+}
