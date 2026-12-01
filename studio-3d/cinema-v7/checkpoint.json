@@ -1,0 +1,31 @@
+{
+  "version": "7.0-candidate",
+  "commercial": "HOLD",
+  "base": "5869db8ce52f1938314cfa4051c89e0ed51a04ce",
+  "v6_backup_objects": 15,
+  "v6_backup_metadata_verified": true,
+  "v6_backup_byte_revalidation": false,
+  "queue_tests_passed": 6,
+  "audit_fixture_checks_passed": 3,
+  "original_ab_full_renders_new": 0,
+  "artifact": {
+    "name": "AXIS_Cinema_V7_Checkpoint.zip",
+    "bytes": 8420,
+    "sha256": "28098c1cb00486d5ce18aaa0e018fd1c3eb7a588e1e29448cfb774aa352a71ab",
+    "location": "chat artifact, binary not uploaded"
+  },
+  "queue_sha256": "c9e33c05eb420ad3c6cac63d4f0869b16cd3ea0735600973a1d5671b82fcabe8",
+  "audit_sha256": "d4cd50e67b16a3b5f342c277c9a3d2c276b32563e380370bc31745dee2bd0c61",
+  "blockers": [
+    "CASAL executor inactive, CPU 94.2%, RAM free 1375 MB",
+    "WIN10 awaiting relay",
+    "five existing pods refused start due to capacity",
+    "local Remotion unavailable and DNS failure"
+  ],
+  "limits": [
+    "Linux fixture tests only; no Jarvis deployment",
+    "A/B audit tested on existing V4 clips, not original templates",
+    "transfer test simulated"
+  ],
+  "cost": "No pod started; no new compute spend"
+}
