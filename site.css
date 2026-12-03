@@ -821,3 +821,59 @@ dialog{background:var(--cream);color:var(--text)}dialog h3{color:var(--ink)}
 .phero .lead.card-f{align-self:center}
 .foot .wrap>span{font-size:13px;color:var(--on-dark-2)}
 @media(max-width:560px){.ax-vbrand{font-size:10px;letter-spacing:.06em}.ax-vhead{gap:6px}.ax-vfoot{gap:6px}.ax-calendar span{padding:6px;font-size:10px}.ax-visual .ax-panel h3{font-size:12px}.ax-stage b{font-size:10px}}
+
+/* AXIS Light Rhythm v21 — contrast, breathing room and readable service navigation. */
+:root{--axis-white:#FFFFFF;--axis-warm:#FAF8F3;--axis-light-green:#E8F0EA;--axis-light-border:#D6E1D9;--axis-light-ink:#0D1512;--axis-light-copy:#40564B;--axis-light-accent:#35654F}
+body>.nav{background:var(--forest);border-bottom:1px solid #32463C}
+.phero:has(.service-label){background:var(--axis-warm)!important;color:var(--axis-light-copy);border-bottom:1px solid var(--axis-light-border)}
+.phero:has(.service-label) .ph-t h1{color:var(--forest)}
+.phero:has(.service-label) .ph-t h1 em{color:var(--axis-light-accent)}
+.phero:has(.service-label) .ph-t .lede{color:var(--axis-light-copy)}
+.phero:has(.service-label) .service-label,.phero:has(.service-label) .crumb{color:var(--axis-light-accent)}
+.phero:has(.service-label) .ph-t .btn.b-cream:not([style*="background:transparent"]){background:var(--forest);color:var(--cream)}
+.phero:has(.service-label) .ph-t .btn.b-cream:not([style*="background:transparent"]):hover{background:var(--forest-3)}
+.phero:has(.service-label) .ph-t .btn[style*="background:transparent"]{color:var(--forest)!important;border-color:#8AA394!important}
+.phero:has(.service-label) .ph-t .btn[style*="background:transparent"]:hover{background:var(--axis-light-green)!important;color:var(--forest)!important}
+.s-white,.s-serv,.s-tools{background:var(--axis-white)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
+.s-cream{background:var(--forest-2)!important}
+.s-white:has(.faq){background:var(--axis-warm)!important}
+.s-app{background:var(--axis-warm)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
+.explore{background:var(--axis-light-green)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
+.s-white h2,.s-white h3,.s-serv h2,.s-serv h3,.s-tools h2,.s-tools .titem h3,.s-app h2,.explore h2,.s-white .h2,.s-white .feat-l b,.s-white .tile b,.s-white .flow b,.s-app .os b{color:var(--axis-light-ink)}
+.s-white .sec-h p,.s-white .big-p,.s-white .feat-l span,.s-white .tile span,.s-white .flow span,.s-white .steps.light p,.s-serv p,.s-tools .titem p,.s-app p,.s-app .os p,.s-white .demo-note{color:var(--axis-light-copy)}
+.s-white .eyebrow,.s-white .kick,.s-white .gold,.s-tools .eyebrow,.s-tools .kick,.s-app .kick,.explore .gold{color:var(--axis-light-accent);-webkit-text-fill-color:currentColor}
+.s-white .pillar,.s-serv .pillar{border-color:var(--axis-light-border)}
+.s-white .pillar h3,.s-serv .pillar h3{color:var(--forest)}
+.s-white .pillar p,.s-white .pillar li,.s-white .pillar ul,.s-serv .pillar p,.s-serv .pillar li,.s-serv .pillar ul{color:var(--axis-light-copy)}
+.s-white .pillar .tag,.s-serv .pillar .tag{background:var(--axis-light-green);border-color:var(--axis-light-border);color:var(--axis-light-accent)}
+.s-white .feat-l svg,.s-white .tile svg,.s-white .flow li::before,.s-tools .titem .ic{background:var(--axis-light-green);color:var(--axis-light-accent)}
+.s-white .tile,.s-white .flow li,.s-tools .titem,.s-app .os div{background:var(--axis-warm);border-color:var(--axis-light-border);color:var(--axis-light-copy)}
+.s-tools .titem em{color:var(--axis-light-accent)}.s-tools .titem:hover{background:var(--axis-light-green)}
+.s-white .board{background:var(--axis-light-green);border-color:var(--axis-light-border)}
+.s-white .board .col{background:var(--axis-white);border-color:var(--axis-light-border);color:var(--axis-light-copy)}
+.s-white .board .col b{color:var(--forest)}.s-white .board .col b em{background:var(--forest);color:var(--cream)}
+.s-white .board .col span{background:var(--axis-warm);color:var(--axis-light-copy);border-color:var(--axis-light-border)}
+.s-white .steps.light li{border-color:var(--axis-light-border)}.s-white .steps.light li::before{border-color:var(--axis-light-accent);color:var(--axis-light-accent)}
+.s-white .faq details{background:var(--axis-white);border:1px solid var(--axis-light-border);border-radius:12px;transition:background .18s,border-color .18s}
+.s-white .faq details[open]{background:var(--axis-light-green);border-color:#8BAF9B}
+.s-white .faq summary{color:var(--forest);padding:22px 0;min-height:62px}
+.s-white .faq summary::after{color:var(--axis-light-accent)}.s-white .faq p{color:var(--axis-light-copy);font-size:16px}
+.explore .doors3 .door{background:var(--axis-white)!important;border-color:var(--axis-light-border)}
+.explore .doors3 .door b{color:var(--forest)}.explore .doors3 .door .d-sub{color:var(--axis-light-accent)}.explore .doors3 .door small{color:var(--axis-light-copy)}
+.explore .doors3 .door .d-go{background:var(--axis-light-green);color:var(--axis-light-accent)}
+.explore .doors3 .door:hover{background:var(--axis-warm)!important;border-color:#83A793}
+.explore .doors3 .door:hover .d-go{background:var(--forest);color:var(--cream)}
+.book{background:var(--axis-warm)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
+.book h2,.book .book-l b{color:var(--forest)}.book .gold,.book .eyebrow{color:var(--axis-light-accent);-webkit-text-fill-color:currentColor}
+.book .lede,.book .spec span,.book .book-l{color:var(--axis-light-copy)}
+.book .book-l svg{background:var(--axis-light-green);color:var(--axis-light-accent);box-shadow:none}
+.book .spec b{color:var(--forest);box-shadow:inset 0 0 0 1px var(--axis-light-border)}
+.book-f{background:var(--axis-white);border-color:var(--axis-light-border);box-shadow:0 12px 36px -24px #0D151244}
+.book-f input{background:var(--axis-warm)}.book-f .op{background:var(--axis-light-green)}
+.book-f .book-b{background:var(--forest);color:var(--cream)}.book-f .book-b svg{color:var(--sage)}
+.book-f .book-b:hover{background:var(--forest-3);color:var(--cream)}
+.s-cfm,.ctaband,.s-final,.s-prints{background:var(--forest)!important}
+.s-app .qrbox{color:var(--cream)}.s-app .qrbox p{color:var(--cream)}
+.s-tools .feat h3,.s-tools .feat p{color:var(--cream)}
+.s-white :focus-visible,.explore :focus-visible,.book :focus-visible,.s-tools :focus-visible,.phero:has(.service-label) :focus-visible{outline-color:var(--axis-light-accent)}
+@media(prefers-reduced-motion:reduce){.faq details{transition:none}}
