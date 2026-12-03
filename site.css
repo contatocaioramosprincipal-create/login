@@ -806,3 +806,18 @@ dialog{background:var(--cream);color:var(--text)}dialog h3{color:var(--ink)}
 @media(max-width:980px){.phero .wrap,.hero .wrap{grid-template-columns:1fr;gap:30px}.phero,.hero,.lab-bg{padding:112px 0 48px}.phero h1,.hero h1{max-width:680px;font-size:clamp(34px,5.6vw,48px)}.ax-visual{max-width:660px;width:100%;margin:auto}.cfm{grid-template-columns:1fr}.pillar{padding:22px 0 0;border-left:0;border-top:1px solid var(--on-dark-3)}.pillar:first-child{padding-top:0;border-top:0}.nav .wrap{height:70px}}
 @media(max-width:560px){.phero,.hero,.lab-bg{padding-top:96px}.phero h1,.hero h1{font-size:clamp(30px,8vw,42px)}.phero .lede,.hero .lede{font-size:16px}.ctas .btn{width:100%}.ax-visual{padding:12px;gap:11px}.ax-vsplit{grid-template-columns:1fr}.ax-post{padding:8px 6px}.ax-post b{font-size:13px}.ax-post span{font-size:7px}.ax-panel{padding:10px}.ax-vlabel{font-size:9px}.ax-vfoot{font-size:9px}.doors3{grid-template-columns:1fr}.doors3 .door{min-height:84px}.ax-stage{padding:9px 5px}.ax-stage span{font-size:9px}.sec-h{gap:14px}.nav .wrap{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Final typography and contrast pass. */
+.service-label{font-size:11px!important;line-height:1.4;color:var(--sage);text-transform:uppercase;letter-spacing:.16em;font-weight:650;margin:0 0 14px!important}
+.phero h1 em{font-style:normal;color:var(--sage)}
+.demo-note{font-size:14px;color:var(--on-dark-2);margin:-14px 0 24px;max-width:650px}
+.foot nav{gap:12px 22px}.foot nav a{font-size:14px}.foot nav a:hover{color:var(--sage)}
+.ax-post svg{flex-shrink:1;min-height:18px}.ax-post span{font-weight:600}
+.ax-visual .ax-vfoot span:last-child{white-space:nowrap}
+.ax-visual .ax-vhead{min-width:0}.ax-vbrand{min-width:0}
+.ax-vhead .ax-vlabel{text-align:right}
+.ax-visual .ax-msg{overflow-wrap:anywhere}
+.ph-t .ctas .btn{white-space:normal;text-align:center;line-height:1.25}
+.phero .lead.card-f{align-self:center}
+.foot .wrap>span{font-size:13px;color:var(--on-dark-2)}
+@media(max-width:560px){.ax-vbrand{font-size:10px;letter-spacing:.06em}.ax-vhead{gap:6px}.ax-vfoot{gap:6px}.ax-calendar span{padding:6px;font-size:10px}.ax-visual .ax-panel h3{font-size:12px}.ax-stage b{font-size:10px}}
