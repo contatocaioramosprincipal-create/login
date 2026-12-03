@@ -825,18 +825,18 @@ dialog{background:var(--cream);color:var(--text)}dialog h3{color:var(--ink)}
 /* AXIS Light Rhythm v21 — contrast, breathing room and readable service navigation. */
 :root{--axis-white:#FFFFFF;--axis-warm:#FAF8F3;--axis-light-green:#E8F0EA;--axis-light-border:#D6E1D9;--axis-light-ink:#0D1512;--axis-light-copy:#40564B;--axis-light-accent:#35654F}
 body>.nav{background:var(--forest);border-bottom:1px solid #32463C}
-.phero:has(.service-label){background:var(--axis-warm)!important;color:var(--axis-light-copy);border-bottom:1px solid var(--axis-light-border)}
-.phero:has(.service-label) .ph-t h1{color:var(--forest)}
-.phero:has(.service-label) .ph-t h1 em{color:var(--axis-light-accent)}
-.phero:has(.service-label) .ph-t .lede{color:var(--axis-light-copy)}
-.phero:has(.service-label) .service-label,.phero:has(.service-label) .crumb{color:var(--axis-light-accent)}
-.phero:has(.service-label) .ph-t .btn.b-cream:not([style*="background:transparent"]){background:var(--forest);color:var(--cream)}
-.phero:has(.service-label) .ph-t .btn.b-cream:not([style*="background:transparent"]):hover{background:var(--forest-3)}
-.phero:has(.service-label) .ph-t .btn[style*="background:transparent"]{color:var(--forest)!important;border-color:#8AA394!important}
-.phero:has(.service-label) .ph-t .btn[style*="background:transparent"]:hover{background:var(--axis-light-green)!important;color:var(--forest)!important}
+.phero.service-hero{background:var(--axis-warm)!important;color:var(--axis-light-copy);border-bottom:1px solid var(--axis-light-border)}
+.phero.service-hero .ph-t h1{color:var(--forest)}
+.phero.service-hero .ph-t h1 em{color:var(--axis-light-accent)}
+.phero.service-hero .ph-t .lede{color:var(--axis-light-copy)}
+.phero.service-hero .service-label,.phero.service-hero .crumb{color:var(--axis-light-accent)}
+.phero.service-hero .ph-t .btn.b-cream:not([style*="background:transparent"]){background:var(--forest);color:var(--cream)}
+.phero.service-hero .ph-t .btn.b-cream:not([style*="background:transparent"]):hover{background:var(--forest-3)}
+.phero.service-hero .ph-t .btn[style*="background:transparent"]{color:var(--forest)!important;border-color:#8AA394!important}
+.phero.service-hero .ph-t .btn[style*="background:transparent"]:hover{background:var(--axis-light-green)!important;color:var(--forest)!important}
 .s-white,.s-serv,.s-tools{background:var(--axis-white)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
 .s-cream{background:var(--forest-2)!important}
-.s-white:has(.faq){background:var(--axis-warm)!important}
+.s-white.faq-section{background:var(--axis-warm)!important}
 .s-app{background:var(--axis-warm)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
 .explore{background:var(--axis-light-green)!important;color:var(--axis-light-copy);border-color:var(--axis-light-border)}
 .s-white h2,.s-white h3,.s-serv h2,.s-serv h3,.s-tools h2,.s-tools .titem h3,.s-app h2,.explore h2,.s-white .h2,.s-white .feat-l b,.s-white .tile b,.s-white .flow b,.s-app .os b{color:var(--axis-light-ink)}
@@ -875,5 +875,22 @@ body>.nav{background:var(--forest);border-bottom:1px solid #32463C}
 .s-cfm,.ctaband,.s-final,.s-prints{background:var(--forest)!important}
 .s-app .qrbox{color:var(--cream)}.s-app .qrbox p{color:var(--cream)}
 .s-tools .feat h3,.s-tools .feat p{color:var(--cream)}
-.s-white :focus-visible,.explore :focus-visible,.book :focus-visible,.s-tools :focus-visible,.phero:has(.service-label) :focus-visible{outline-color:var(--axis-light-accent)}
+.s-white :focus-visible,.explore :focus-visible,.book :focus-visible,.s-tools :focus-visible,.phero.service-hero :focus-visible{outline-color:var(--axis-light-accent)}
 @media(prefers-reduced-motion:reduce){.faq details{transition:none}}
+
+/* V22 — explicit service scope, brighter editorial product demonstrations. */
+.phero.service-hero{background:#FFFFFF!important}
+.phero.service-hero .ax-visual{background:#F7FAF7;color:#0D1512;border-color:#C9D9CF;box-shadow:0 18px 48px -30px #193B2A33}
+.phero.service-hero .ax-visual:before{display:none}
+.phero.service-hero .ax-vhead,.phero.service-hero .ax-vfoot{border-color:#D6E1D9}
+.phero.service-hero .ax-vbrand{color:#0D1512}.phero.service-hero .ax-vbrand svg{background:#0D1512;border-radius:4px;padding:3px;box-sizing:content-box}
+.phero.service-hero .ax-vlabel,.phero.service-hero .ax-vfoot,.phero.service-hero .ax-small{color:#40564B}
+.phero.service-hero .ax-panel,.phero.service-hero .ax-result,.phero.service-hero .ax-channel div,.phero.service-hero .ax-stage,.phero.service-hero .ax-calendar span{background:#FFFFFF;border-color:#D6E1D9;color:#0D1512}
+.phero.service-hero .ax-panel h3,.phero.service-hero .ax-panel h4,.phero.service-hero .ax-result b,.phero.service-hero .ax-channel b,.phero.service-hero .ax-stage b,.phero.service-hero .ax-steps li{color:#0D1512}
+.phero.service-hero .ax-kicker,.phero.service-hero .ax-result small,.phero.service-hero .ax-calendar small,.phero.service-hero .ax-steps i{color:#35654F}
+.phero.service-hero .ax-msg,.phero.service-hero .ax-stage span{background:#E8F0EA;color:#0D1512}
+.phero.service-hero .ax-msg.out,.phero.service-hero .ax-stage:last-child span{background:#C9E0D1;color:#0D1512}
+.phero.service-hero .ax-search{background:#FFFFFF;color:#0D1512;border-color:#A4BCAE}
+.phero.service-hero .ax-search svg{color:#35654F}
+.phero.service-hero .ax-flowline{color:#35654F}.phero.service-hero .ax-flowline b{background:#E8F0EA;border-color:#D6E1D9;color:#0D1512}
+.phero.service-hero .ax-status{background:#7FB89A;color:#0D1512}
