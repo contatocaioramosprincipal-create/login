@@ -19,7 +19,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/site-home-v20.css?v=1">
-<style>@media(max-width:720px){#axis-orbital-hero iframe{height:max(690px,100svh)!important}}</style></head>
+<style>
+/* Home mobile: reserve real layout space for the navigation, not an overlay. */
+@media(max-width:720px){
+  body>header.nav{position:relative;inset:auto;background:#040807;border-bottom:1px solid rgba(242,235,221,.09)}
+  body>header.nav .wrap{height:64px;gap:12px}
+  body>header.nav .logo{flex-shrink:0}
+  body>header.nav .ctas{flex-shrink:0;flex-wrap:nowrap}
+  body>header.nav .menu-b{width:auto;white-space:nowrap}
+  #axis-orbital-hero iframe{height:max(690px,calc(100svh - 64px - env(safe-area-inset-top,0px)))!important}
+}
+</style></head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/" aria-label="AXIS, página inicial"><svg width="30" height="34" viewBox="0 0 44 50" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/><rect x="2" y="48" width="40" height="1.6" fill="#7FB89A"/></svg><b>AXIS</b></a>
