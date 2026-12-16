@@ -1,0 +1,43 @@
+name: Axis gate live canary
+on:
+  push:
+    branches: [axis-production-gate-v1]
+    paths: ['.github/workflows/axis-gate-canary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deployed HTTPS gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.error, pathlib
+          root='https://axis-production-gate.contato-caioramos-principal.workers.dev'
+          def call(path, payload=None):
+              req=urllib.request.Request(root+path, data=None if payload is None else json.dumps(payload).encode(),headers={'Content-Type':'application/json','Cache-Control':'no-cache'})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as res: return res.status,json.load(res)
+              except urllib.error.HTTPError as e: return e.code,json.load(e)
+          status,health=call('/health')
+          assert status==200 and health['policy']=='axis-post-v1', (status,health)
+          print('PASS live health',health)
+          status,checks=call('/selftest')
+          assert status==200 and checks['status']=='PASS', (status,checks)
+          assert all(checks['tests'].values()),checks
+          print('PASS live signed synthetic proof and rejection tests',checks)
+          code=pathlib.Path('axis-production-gate/worker.js').read_text()
+          proof=json.loads(re.search(r'const TEST=(.*);',code).group(1))
+          for name,payload in [('missing_review',{'technical':proof['technical']}),('canary_cannot_publish',proof),('forged_signature',{'technical':proof['technical'],'review':{**proof['review'],'signature':'A'*88}})]:
+              status,result=call('/verify',payload)
+              assert status==422 and result['status']=='BLOCKED',(name,status,result)
+              print('PASS live',name,result)
+          print('LIVE CANARY PASSED; synthetic only, no commercial release or publication')
+          PY
