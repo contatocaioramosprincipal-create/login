@@ -24,8 +24,10 @@ jobs:
           def call(path, payload=None):
               req=urllib.request.Request(root+path, data=None if payload is None else json.dumps(payload).encode(),headers={'Content-Type':'application/json','Cache-Control':'no-cache'})
               try:
-                  with urllib.request.urlopen(req,timeout=15) as res: return res.status,json.load(res)
-              except urllib.error.HTTPError as e: return e.code,json.load(e)
+                  with urllib.request.urlopen(req,timeout=15) as res:
+                      raw=res.read(); print('HTTP',path,res.status,res.headers.get('Content-Type'),repr(raw[:300]),flush=True); return res.status,json.loads(raw)
+              except urllib.error.HTTPError as e:
+                  raw=e.read(); print('HTTP error',path,e.code,e.headers.get('Content-Type'),repr(raw[:300]),flush=True); raise
           status,health=call('/health')
           assert status==200 and health['policy']=='axis-post-v1', (status,health)
           print('PASS live health',health)
