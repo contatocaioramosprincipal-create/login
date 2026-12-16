@@ -40,5 +40,12 @@ jobs:
               status,result=call('/verify',payload)
               assert status==422 and result['status']=='BLOCKED',(name,status,result)
               print('PASS live',name,result)
+          proof=json.loads(pathlib.Path('axis-production-gate/canary-artifact-proof.json').read_text())
+          status,receipt=call('/canary/verify',proof)
+          assert status==200 and receipt['status']=='TEST_ONLY' and receipt['artifact_sha256']=='2fb6791850eae150c1e3a82bbfcab9a3cffe5b2869848bda54ecf02b8c21c4bf',(status,receipt)
+          print('EXACT_ARTIFACT_RECEIPT',json.dumps(receipt))
+          status,result=call('/verify',proof)
+          assert status==422 and result['status']=='BLOCKED',(status,result)
+          print('PASS actual composed canary blocked from production')
           print('LIVE CANARY PASSED; synthetic only, no commercial release or publication')
           PY
