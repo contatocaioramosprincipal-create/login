@@ -22,9 +22,9 @@ jobs:
           import json, re, subprocess, pathlib
           root='https://axis-production-gate.contato-caioramos-principal.workers.dev'
           def call(path, payload=None):
-              cmd=['curl','--silent','--show-error','--max-time','15','--write-out','\\n%{http_code}','--header','Accept: application/json','--header','Cache-Control: no-cache']
+              cmd=['curl','--silent','--show-error','--max-time','15','--write-out','%{http_code}','--header','Accept: application/json','--header','Cache-Control: no-cache']
               if payload is not None: cmd+=['--header','Content-Type: application/json','--data-binary',json.dumps(payload)]
-              raw,status=subprocess.check_output(cmd+[root+path]).rsplit(b'\\n',1)
+              result=subprocess.check_output(cmd+[root+path]); raw,status=result[:-3],result[-3:]
               print('HTTP',path,status.decode(),repr(raw[:300]),flush=True)
               return int(status),json.loads(raw)
           status,health=call('/health')
