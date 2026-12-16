@@ -12,3 +12,6 @@ Antes da peça, defina: objetivo, público, promessa factual, CTA, conceito visu
 - Não colocar informação médica sensível, promessas clínicas infundadas ou pacientes fictícios como reais.
 - Gerar imagem e compor tipografia/logo em etapas separadas, sempre com QA.
 - Para sites e CRMs, buscar layouts intencionais e modernos, diferenciados para cada cliente.
+
+## Colagem editorial de evidências
+Direção prioritária para conteúdo de alto valor da Axis: cada slide precisa parecer curado manualmente por um diretor de arte. Começar pela tese específica, localizar evidências visuais reais (capturas de produto, detalhes da interface, documentos públicos ou fotografia licenciada), escolher apenas os recortes que sustentem o insight. Usar colagens em camadas, recortes assimétricos, ampliações de detalhes, setas editoriais finas, notas de margem e texturas discretas de papel quando fizerem sentido. Nada decorativo sem função. Uma interface real é protagonista, não uma tela fictícia gerada por IA. Não expor dados pessoais de pacientes, leads ou clientes; usar ambiente demonstrativo autorizado ou sanitizar capturas. Diferenciar demonstração, conceito e produto operacional. Planejar sequência de descoberta, demonstração, explicação e aplicação prática. Preferir explicações específicas sobre decisões, mecanismos e utilidade a slogans vagos.
