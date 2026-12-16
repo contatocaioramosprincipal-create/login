@@ -42,6 +42,7 @@ async function selftest(){
 export default {async fetch(req){const p=new URL(req.url).pathname;
  if(req.method==="GET"&&p==="/health")return response({service:"axis-production-gate",policy:POLICY,mode:"signed-proof-only",brand_sha256:BRAND});
  if(req.method==="GET"&&p==="/selftest")return selftest();
+ if(req.method==="POST"&&p==="/canary/verify"){try{return response(await verify(await body(req),true))}catch(e){return response({status:"BLOCKED",reason:String(e.message).slice(0,120)},422)}}
  if(req.method!=="POST"||p!=="/verify")return response({status:"NOT_FOUND"},404);
  try{return response(await verify(await body(req)))}catch(e){return response({status:"BLOCKED",reason:String(e.message).slice(0,120)},422)}
 }};
