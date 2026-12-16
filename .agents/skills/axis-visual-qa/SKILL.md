@@ -14,3 +14,6 @@ Pontuação de 100 pontos: marca 20, composição 15, tipografia 15, sofisticaç
 
 Fluxo: briefing -> conceito -> composição -> tratamento visual -> tipografia -> marca original aplicada -> exportação -> inspeção 1:1 -> avaliação -> correção -> nova avaliação.
 Registrar checklist, pontuação, pontos reprovados e arquivo final aprovado. Nunca autodeclarar aprovação sem realmente visualizar o resultado final.
+
+## Gate editorial de evidências
+Além da pontuação existente, bloquear publicação quando uma tela fictícia é apresentada como real, quando uma seta aponta ao controle errado, quando um recurso ou métrica é alegado sem evidência, quando houver dados pessoais expostos ou quando os recortes não sustentarem a tese. Conferir o screenshot original, origem e data; inspecionar cada anotação e cada slide no tamanho de celular. Perguntar: qual aprendizado específico o leitor consegue levar? Há um motivo para cada elemento? Se a peça puder servir para qualquer empresa após trocar a logo, revisar. Registrar a distinção entre arte conceitual e evidência de produto. Não marcar aprovação sem inspeção.
