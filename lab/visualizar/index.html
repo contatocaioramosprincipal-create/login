@@ -1,0 +1,1051 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>AXIS Lab — visualização</title><style>*{box-sizing:border-box}body{margin:0;background:#F2EBDD;color:#0F2A22;font:600 13px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}.notice{padding:9px 16px;text-align:center;background:#F2EBDD;border-bottom:1px solid #dcd5c8}iframe{border:0;width:100%;flex:1;min-height:0;background:#FBF8F2}</style></head><body><div class="notice">Prévia de inspeção sem cadastro · Não use dados reais · IA, envio de dados e gravação desativados.</div><iframe title="Prévia navegável do AXIS Lab" sandbox="allow-scripts allow-forms" allow="microphone 'none'; camera 'none'" referrerpolicy="no-referrer" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'&quot;&gt;&lt;meta name=&quot;robots&quot; content=&quot;noindex,nofollow&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;AXIS Lab · Plataforma para médicos&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;AXIS Lab: 10 ferramentas para o médico. Consulta com IA, documentos, calculadoras clínicas, radar de estudos, financeiro, glosas, marketing ético, secretária, jurídico e vida do médico.&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#0F2A22&quot;&gt;
+
+
+
+&lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+&lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black-translucent&quot;&gt;
+&lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;AXIS Lab&quot;&gt;
+
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap&quot;&gt;
+&lt;style&gt;
+:root{
+  --forest:#0F2A22;--deep:#09201A;--panel:#13362B;--line:rgba(242,235,221,.12);
+  --cream:#F2EBDD;--paper:#FBF8F2;--ink:#14231D;--mute:#5d6b65;--faint:#8a958f;--rule:#e4ddcf;
+  --sage:#7FB89A;--sage-2:#A9D4BC;--sage-d:#2f6b4c;--gold:#D3B477;--red:#b4432f;
+  --display:'Schibsted Grotesk',system-ui,sans-serif;--body:'Schibsted Grotesk',system-ui,sans-serif;
+  --serif:var(--body);--mono:var(--body);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.05;color:var(--ink)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--forest);color:var(--cream);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:var(--display);letter-spacing:.32em;font-size:15px}
+.brand b{color:var(--cream);margin-right:-.32em}.brand span{font-size:13px;font-weight:600;color:var(--sage)}
+.bar-r{display:flex;align-items:center;gap:8px}
+.chipbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,235,221,.22);background:transparent;color:var(--cream);font-size:14px;cursor:pointer;text-decoration:none}
+.chipbtn:hover{border-color:var(--sage)}
+.chipbtn.solid{background:var(--cream);color:var(--forest);border-color:var(--cream);font-weight:600}
+.chipbtn svg{width:16px;height:16px}
+
+/* buttons/forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--forest);color:var(--cream);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:#163a2f}
+.btn.ghost{background:transparent;color:var(--forest);border:1px solid var(--rule)}
+.btn.ghost:hover{border-color:var(--forest)}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:14px}
+.btn:focus-visible,.chipbtn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tool:focus-visible{outline:2px solid var(--sage-d);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.field{min-width:0}
+.hint{font-size:12.5px;color:var(--faint);margin-top:5px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:24px}
+.eyebrow{font-size:14.5px;font-weight:600;color:var(--sage-d)}
+.serif{color:var(--mute);font-weight:700}
+.muted{color:var(--mute)}
+
+/* onboarding */
+.onb{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--forest)}
+.onb-l{color:var(--cream);padding:56px max(24px,5vw);display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:radial-gradient(800px 500px at 20% 10%,rgba(127,184,154,.18),transparent 60%)}
+.onb-l h1{font-size:clamp(34px,4vw,54px);margin-top:18px}
+.onb-l h1{color:var(--cream)}.onb-l h1 em{font-style:normal;color:var(--sage)}
+.onb-l ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:rgba(242,235,221,.75)}
+.onb-l li{display:flex;gap:12px;align-items:baseline}
+.onb-l li::before{content:&quot;&quot;;width:16px;height:1px;background:var(--sage);transform:translateY(-4px);flex:none}
+.onb-r{background:var(--paper);padding:56px max(24px,5vw);display:flex;align-items:center}
+.onb-r form{width:100%;max-width:480px;margin:0 auto;display:grid;gap:16px}
+.pw{position:relative}.pw input{padding-right:92px}.eye{position:absolute;right:6px;top:50%;translate:0 -50%;min-height:36px;padding:6px 12px;border:0;border-radius:999px;background:#efe9dd;font-size:13px;cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mute)}
+.consent input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none}
+
+/* dashboard */
+.hello{padding:36px 0 18px}
+.hello h1{font-size:clamp(28px,3.4vw,40px)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:20px}
+.tool{display:flex;flex-direction:column;gap:12px;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:22px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
+.tool:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(15,42,34,.45);border-color:#cfc6b4}
+.tool .ic{width:44px;height:44px;border-radius:12px;background:#E6F1EA;color:var(--sage-d);display:grid;place-items:center}
+.tool .ic svg{width:22px;height:22px}
+.tool h3{font-size:19px}
+.tool p{font-size:14.5px;color:var(--mute)}
+.tool .tag{font-size:13.5px;font-weight:600;color:var(--sage-d);margin-top:auto}
+.tool.soon{background:transparent;border-style:dashed}
+.tool.soon .ic{background:#efe9dd;color:#8a7a55}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.sec-t h2{font-size:22px}
+
+/* tool view */
+.view-h{padding:28px 0 18px;display:flex;flex-direction:column;gap:10px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none;min-height:40px}
+.back:hover{color:var(--ink)}
+.view-h h1{font-size:clamp(28px,3.4vw,40px)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start;padding-bottom:40px}
+.res{position:sticky;top:84px;background:var(--forest);color:var(--cream);border-radius:22px;padding:26px;display:grid;gap:16px}
+.res .big{font-family:var(--display);font-size:44px;line-height:1;letter-spacing:-.02em}
+.res .lbl{font-size:14px;font-weight:600;color:var(--sage-2)}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.res .row span:first-child{color:rgba(242,235,221,.7)}
+.res .note{font-size:13px;color:rgba(242,235,221,.6)}
+.res .btn{background:var(--cream);color:var(--forest)}
+.form-sec{display:grid;gap:14px}
+.form-sec h3{font-size:16px;font-family:var(--body);font-weight:600;margin-top:6px}
+
+/* convenios table */
+.cv{display:grid;gap:10px}
+.cv-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 40px;gap:8px;align-items:end}
+.cv-row .x{width:40px;height:46px;border:1px solid var(--rule);border-radius:12px;background:#fff;cursor:pointer;color:var(--mute)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;gap:4px}
+.barrow .t{display:flex;justify-content:space-between;font-size:14px}
+.barrow .t b{font-weight:600}
+.track{height:10px;border-radius:999px;background:rgba(242,235,221,.12);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--sage)}
+.fill.bad{background:#E39C7E}
+
+/* doc preview */
+.doc{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:48px 52px;color:#111;font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.7;min-height:520px;display:flex;flex-direction:column}
+.doc .dh{border-bottom:1px solid #ccc;padding-bottom:14px;margin-bottom:28px;font-family:var(--body)}
+.doc .dh b{font-size:17px;display:block}
+.doc .dh small{color:#555;font-size:12.5px}
+.doc h2{font-family:Georgia,serif;font-size:20px;text-align:center;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.doc .body{white-space:pre-wrap;flex:1}
+.doc .sign{margin-top:56px;text-align:center;font-family:var(--body);font-size:13.5px}
+.doc .sign i{display:block;width:280px;max-width:100%;border-top:1px solid #333;margin:0 auto 8px}
+
+/* raio-x */
+.q{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:0}
+.q b{font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:#fff;cursor:pointer;font-size:14px}
+.opt[aria-pressed=&quot;true&quot;]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.area{font-size:14px;font-weight:700;color:var(--sage-d);margin-top:18px}
+.recs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.recs li{font-size:14.5px;padding-left:18px;position:relative;color:rgba(242,235,221,.85)}
+.recs li::before{content:&quot;&quot;;position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* scripts / checklist */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.scr{display:grid;gap:14px;padding-bottom:40px}
+.scr .card p{white-space:pre-wrap;font-size:15px}
+.scr .card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.scr .card h3{font-size:17px}
+.ck{display:grid;gap:10px;padding-bottom:40px}
+.ck label{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;color:var(--ink);font-size:15px;font-weight:400;cursor:pointer;margin:0}
+.ck input{width:22px;height:22px;min-height:22px;flex:none;margin-top:1px;accent-color:var(--sage-d)}
+.ck small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.prog{height:12px;border-radius:999px;background:#e9e2d4;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--sage-d);border-radius:999px;transition:width .3s}
+
+/* soon modal / toast */
+dialog{border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(9,32,26,.6)}
+.dlg{padding:28px;display:grid;gap:14px}
+.dlg h3{font-size:22px}
+.dlg ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--forest);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.on{opacity:1}
+.foot{border-top:1px solid var(--rule);padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:13px;color:var(--faint)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .tools{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .res{position:static}
+  .onb{grid-template-columns:1fr}
+  .onb-l{padding-bottom:28px}
+}
+@media (max-width:560px){
+  .tools{grid-template-columns:1fr}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .cv-row{grid-template-columns:1fr 1fr;}
+  .cv-row .field:first-child{grid-column:1/-1}
+  .doc{padding:28px 22px}
+  .bar .chipbtn .t{display:none}
+  .brand span{display:none}
+}
+@media print{
+  body{background:#fff}
+  .bar,.view-h,.form-col,.foot,.noprint,.toast{display:none!important}
+  .split{display:block}
+  .doc{border:0;padding:0;min-height:auto}
+}
+
+/* módulos */
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px -2px 4px;padding:2px}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{flex:none;min-height:38px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:#fff;font-size:14px;text-decoration:none;color:var(--mute)}
+.mtabs a.on{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:400;color:var(--ink);margin:0;cursor:pointer;min-height:40px}
+.chk input{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--sage-d)}
+.res .note+div,.res .note{margin-top:-6px}
+.tool.hero-tool{grid-column:span 2;background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.tool.hero-tool p{color:rgba(242,235,221,.75)}.tool.hero-tool .ic{background:rgba(127,184,154,.18);color:var(--sage-2)}.tool.hero-tool .tag{color:var(--sage-2)}
+.aiform{margin-bottom:16px}
+.airow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.aiout{padding-bottom:48px}
+.aiout:empty{display:none}
+.aires{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:24px 26px;margin-bottom:12px;font-size:15.5px}
+.aires h4{font-family:var(--display);font-size:18px;margin:18px 0 8px}.aires h4:first-child{margin-top:0}
+.aires p{margin:0 0 10px}.aires ul{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
+.aiload{display:flex;gap:12px;align-items:center;padding:22px;background:#fff;border:1px solid var(--rule);border-radius:20px;color:var(--mute)}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--rule);border-top-color:var(--sage-d);animation:sp 0.8s linear infinite;display:inline-block;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:#fbeae6;color:var(--red);border-radius:14px;padding:14px 16px}
+details summary{cursor:pointer;min-height:28px}
+.recbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.recbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 24px;border-radius:999px;border:0;background:var(--forest);color:var(--cream);font-weight:600;font-size:16px;cursor:pointer}
+.recbtn .dot{width:14px;height:14px;border-radius:50%;background:#E39C7E}
+.recbtn[aria-pressed=&quot;true&quot;]{background:var(--red)}.recbtn[aria-pressed=&quot;true&quot;] .dot{background:#fff;animation:pl 1s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+.rect{font-variant-numeric:tabular-nums;font-weight:600;font-size:22px;color:var(--mute)}
+.rrow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:16px 18px;margin-bottom:10px}
+.rrow small{display:block;color:var(--mute);font-size:13px}
+.rrow.done{opacity:.55}.rrow.late{border-color:#E39C7E}
+.row2{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--rule);font-size:14.5px}.row2 b{min-width:64px;font-size:13.5px;color:var(--sage-d);padding-top:2px}
+.chatbox{display:flex;flex-direction:column;gap:10px;margin:16px 0;max-height:60vh;overflow-y:auto;padding:4px}
+.bub{max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px}.bub p{margin:0}
+.bub.pt{align-self:flex-start;background:#fff;border:1px solid var(--rule);border-bottom-left-radius:6px}
+.bub.me{align-self:flex-end;background:#DCF2E4;border-bottom-right-radius:6px}
+.chatin{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding-bottom:48px}
+.pausa{display:grid;gap:22px;justify-items:center;padding:40px 24px;margin-bottom:48px}
+.breath{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#A9D4BC,#2f6b4c);display:grid;place-items:center;transform:scale(.6);color:#fff;font-family:var(--display);font-size:22px;text-align:center}
+@media (max-width:900px){.tool.hero-tool{grid-column:span 2}}
+@media (max-width:560px){.tool.hero-tool{grid-column:auto}.rrow{grid-template-columns:1fr auto}.rrow .airow{grid-column:1/-1}.chatin{grid-template-columns:1fr auto}.chatin #cfim{grid-column:1/-1}}
+@media print{.aiform,.airow,.aiout&gt;.hint,.mtabs{display:none!important}.aires{border:0;padding:0}}
+
+/* redesign 2026-11 */
+body{font-size:16.5px}
+.brand b{font-weight:700;letter-spacing:.32em}
+.tool{border:0;box-shadow:0 1px 0 var(--rule),0 0 0 1px rgba(220,214,200,.7)}
+.tool .ic{background:var(--forest);color:var(--sage);border-radius:14px}
+.tool h3{font-size:20px;letter-spacing:-.025em}
+.tool.hero-tool .ic{background:var(--sage);color:var(--forest)}
+.tool.hero-tool .tag{color:var(--sage)}
+.hello{padding:40px 0 22px}
+.hello h1{font-size:clamp(30px,3.6vw,44px)}
+.hello p{font-size:19px;color:var(--mute);margin-top:6px}
+.view-h h1{font-size:clamp(30px,3.6vw,44px)}
+.res{border-radius:24px}
+.res .big{font-weight:800;letter-spacing:-.035em}
+.card{border-radius:22px}
+.mtabs a{font-weight:600}
+.onb-l{background:linear-gradient(180deg,rgba(15,42,34,.55) 0%,rgba(15,42,34,.92) 60%,#0F2A22 100%),url(/img/bgfinal.jpg) 70% 30%/cover no-repeat}
+.onb-l h1{font-size:clamp(36px,4.2vw,58px)}
+.onb-l ul{color:rgba(242,235,221,.85)}
+.onb-l li::before{background:var(--sage);height:2px}
+.btn{font-weight:700}
+.tool.hero-tool h3{color:var(--cream);font-size:26px}
+.tools .tool:last-child{grid-column:span 2}
+@media (max-width:560px){
+  .tools{grid-template-columns:1fr 1fr;gap:10px}
+  .tool{padding:16px;gap:10px;border-radius:18px}
+  .tool:not(.hero-tool) p{display:none}
+  .tool h3{font-size:16.5px;line-height:1.15}
+  .tool .ic{width:40px;height:40px}
+  .tool .tag{font-size:12.5px}
+  .tool.hero-tool{grid-column:span 2}
+  .onb-l{padding:28px 22px 30px;gap:22px}
+  .onb-l ul{display:none}
+  .onb-l h1{font-size:32px;margin-top:10px}
+  .onb-r{padding:28px 22px 40px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;bar&quot; id=&quot;bar&quot; hidden&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;#/&quot; aria-label=&quot;AXIS Lab, início&quot;&gt;
+      &lt;svg width=&quot;26&quot; height=&quot;30&quot; viewBox=&quot;0 0 44 50&quot; aria-hidden=&quot;true&quot;&gt;&lt;polygon points=&quot;21,2 0,46 15,46&quot; fill=&quot;#F2EBDD&quot;/&gt;&lt;polygon points=&quot;22,5 42,46 28,46 20.5,19&quot; fill=&quot;#7FB89A&quot;/&gt;&lt;/svg&gt;
+      &lt;b&gt;AXIS&lt;/b&gt;&lt;span&gt;LAB&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class=&quot;bar-r&quot;&gt;
+      &lt;button class=&quot;chipbtn solid&quot; type=&quot;button&quot; data-install hidden&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&gt;&lt;path d=&quot;M12 3v12M7 10l5 5 5-5M5 21h14&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;Instalar app&lt;/span&gt;&lt;/button&gt;
+      &lt;button class=&quot;chipbtn&quot; type=&quot;button&quot; id=&quot;logout&quot; aria-label=&quot;Voltar ao início&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&gt;&lt;path d=&quot;M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;Início&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id=&quot;main&quot;&gt;&lt;/main&gt;
+
+&lt;footer class=&quot;foot&quot; id=&quot;foot&quot; hidden&gt;&lt;div class=&quot;wrap&quot;&gt;&lt;span&gt;AXIS Lab · ferramentas gratuitas para médicos&lt;/span&gt;&lt;a href=&quot;/&quot;&gt;axismed.app.br&lt;/a&gt;&lt;/div&gt;&lt;/footer&gt;
+
+&lt;dialog id=&quot;soonDlg&quot;&gt;&lt;div class=&quot;dlg&quot;&gt;
+  &lt;div class=&quot;eyebrow&quot;&gt;Em breve&lt;/div&gt;
+  &lt;h3 id=&quot;soonT&quot;&gt;Ferramenta&lt;/h3&gt;
+  &lt;p class=&quot;muted&quot; id=&quot;soonP&quot;&gt;&lt;/p&gt;
+  &lt;button class=&quot;btn&quot; type=&quot;button&quot; id=&quot;soonYes&quot;&gt;Quero testar primeiro&lt;/button&gt;
+  &lt;button class=&quot;btn ghost&quot; type=&quot;button&quot; onclick=&quot;this.closest('dialog').close()&quot;&gt;Fechar&lt;/button&gt;
+&lt;/div&gt;&lt;/dialog&gt;
+
+&lt;dialog id=&quot;installDlg&quot;&gt;&lt;div class=&quot;dlg&quot;&gt;
+  &lt;div class=&quot;eyebrow&quot;&gt;Instalar o app&lt;/div&gt;
+  &lt;h3&gt;Leve a AXIS Lab no celular&lt;/h3&gt;
+  &lt;div id=&quot;installSteps&quot;&gt;&lt;/div&gt;
+  &lt;button class=&quot;btn&quot; type=&quot;button&quot; onclick=&quot;this.closest('dialog').close()&quot;&gt;Entendi&lt;/button&gt;
+&lt;/div&gt;&lt;/dialog&gt;
+
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const $=(s,r=document)=&gt;r.querySelector(s);
+var main=$('#main');
+const memory=new Map(); const ls={get(k,d){return memory.has(k)?JSON.parse(memory.get(k)):d},set(k,v){memory.set(k,JSON.stringify(v))},del(k){memory.delete(k)}};
+const brl=n=&gt;isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'—';
+const brl2=n=&gt;isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—';
+const num=v=&gt;{const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
+const esc=s=&gt;String(s??'').replace(/[&amp;&lt;&gt;&quot;']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=&gt;e.classList.remove('on'),2200)}
+async function api(){toast('Prévia: nenhum dado enviado.');}
+const ICON={
+ money:'&lt;path d=&quot;M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9.2 9.5 12 10s5 1.6 5 3.5S14.8 17 12 17s-5-1.1-5-3&quot;/&gt;',
+ chart:'&lt;path d=&quot;M4 20V10M10 20V4M16 20v-7M22 20H2&quot;/&gt;',
+ doc:'&lt;path d=&quot;M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z&quot;/&gt;&lt;path d=&quot;M14 3v6h6M8 13h8M8 17h5&quot;/&gt;',
+ scan:'&lt;path d=&quot;M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10&quot;/&gt;',
+ chat:'&lt;path d=&quot;M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z&quot;/&gt;',
+ shield:'&lt;path d=&quot;M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z&quot;/&gt;&lt;path d=&quot;M8.5 12l2.5 2.5 4.5-5&quot;/&gt;',
+ mic:'&lt;rect x=&quot;9&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;11&quot; rx=&quot;3&quot;/&gt;&lt;path d=&quot;M5 11a7 7 0 0 0 14 0M12 18v3&quot;/&gt;',
+ search:'&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;M20 20l-4-4&quot;/&gt;',
+ check:'&lt;path d=&quot;M5 12l4 4 10-10&quot;/&gt;',
+ users:'&lt;circle cx=&quot;9&quot; cy=&quot;8&quot; r=&quot;3.5&quot;/&gt;&lt;path d=&quot;M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6&quot;/&gt;',
+ calc:'&lt;rect x=&quot;5&quot; y=&quot;3&quot; width=&quot;14&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4&quot;/&gt;'
+};
+const ic=k=&gt;`&lt;span class=&quot;ic&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;${ICON[k]}&lt;/svg&gt;&lt;/span&gt;`;
+/* ---------- IA (Cloudflare Workers AI via /api/ai) ---------- */
+async function ai(){throw new Error('Prévia de layout: geração por IA desativada. Nenhum dado enviado.');}
+function md(s){ // markdown simples -&gt; html seguro
+  const lines=esc(s||'').split('\n');let out='',ul=false;
+  for(let l of lines){
+    l=l.replace(/\*\*(.+?)\*\*/g,'&lt;b&gt;$1&lt;/b&gt;');
+    if(/^\s*[-•*]\s+/.test(l)){if(!ul){out+='&lt;ul&gt;';ul=true}out+='&lt;li&gt;'+l.replace(/^\s*[-•*]\s+/,'')+'&lt;/li&gt;';continue}
+    if(ul){out+='&lt;/ul&gt;';ul=false}
+    if(/^#{1,4}\s/.test(l))out+='&lt;h4&gt;'+l.replace(/^#{1,4}\s/,'')+'&lt;/h4&gt;';
+    else if(l.trim())out+='&lt;p&gt;'+l+'&lt;/p&gt;';
+  }
+  return out+(ul?'&lt;/ul&gt;':'');
+}
+function aiBox(id){return `&lt;div class=&quot;aiout&quot; id=&quot;${id}&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;`}
+function aiLoading(el,txt){el.innerHTML=`&lt;div class=&quot;aiload&quot;&gt;&lt;span class=&quot;spin&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;${txt||'A IA está trabalhando…'}&lt;/div&gt;`}
+function aiResult(el,text,opts={}){
+  el.innerHTML=`&lt;div class=&quot;aires&quot;&gt;${md(text)}&lt;/div&gt;&lt;div class=&quot;airow&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-copy&gt;Copiar&lt;/button&gt;${opts.print?'&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; onclick=&quot;print()&quot;&gt;Imprimir / PDF&lt;/button&gt;':''}&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Gerado por IA. Revise antes de usar: a decisão é sempre do médico.&lt;/p&gt;`;
+  el.querySelector('[data-copy]').onclick=()=&gt;navigator.clipboard?.writeText(text).then(()=&gt;toast('Copiado'));
+  el._text=text;
+}
+function aiError(el,e){el.innerHTML=`&lt;p class=&quot;err&quot;&gt;${esc(e.message)}&lt;/p&gt;`}
+
+/* ---------- registro das 10 ferramentas ---------- */
+const TOOLS=[
+ {id:'tools',ic:'doc',t:'AXIS Tools',d:'Checklists, repasses e acesso rápido aos documentos, calculadoras e plantões.',mods:[['inicio','Visão geral',()=&gt;window.axToolsHome],['check','Axis Check',()=&gt;window.axToolsCheck],['repasse','Axis Repasse',()=&gt;window.axToolsRepasse]]},
+ {id:'consulta',ic:'mic',t:'Consulta IA',d:'Grave ou dite a consulta e receba evolução, orientações ao paciente e documentos prontos.',mods:[['gravar','Consulta',()=&gt;window.mConsulta]]},
+ {id:'documentos',ic:'doc',t:'Central de Documentos',d:'Atestado, relatórios, justificativas, termos e encaminhamentos em segundos.',mods:[['modelos','Modelos rápidos',()=&gt;documentos],['ia','Escrever com IA',()=&gt;window.mDocIA]]},
+ {id:'calc',ic:'calc',t:'Calculadoras Clínicas',d:'IMC, função renal, idade gestacional, dose por peso, escores e conversões.',mods:[['imc','IMC e superfície',()=&gt;window.cIMC],['renal','Função renal',()=&gt;window.cRenal],['ig','Idade gestacional',()=&gt;window.cIG],['dose','Dose por peso',()=&gt;window.cDose],['escores','Escores',()=&gt;window.cEscores],['conv','Conversões',()=&gt;window.cConv]]},
+ {id:'radar',ic:'search',t:'Radar Médico',d:'Novidades da sua especialidade e resumo prático de qualquer artigo.',mods:[['novidades','Novidades',()=&gt;window.mRadar],['artigo','Resumir artigo',()=&gt;window.mArtigo],['revisao','Revisão para prova',()=&gt;window.mRevisao]]},
+ {id:'financeiro',ic:'money',t:'Financeiro do Consultório',d:'Quanto cobrar, convênios, PF ou PJ, meta do mês, reajuste e equipamentos.',mods:[['cobrar','Quanto cobrar',()=&gt;cobrar],['convenios','Convênios',()=&gt;convenios],['meta','Meta do mês',()=&gt;window.fMeta],['pfpj','PF ou PJ',()=&gt;window.fPFPJ],['reajuste','Reajuste',()=&gt;window.fReajuste],['equip','Equipamento',()=&gt;window.fEquip]]},
+ {id:'auditor',ic:'chart',t:'Auditor de Convênios',d:'Cole o demonstrativo: veja as glosas, o dinheiro parado e o recurso pronto.',mods:[['glosas','Glosas e recurso',()=&gt;window.mGlosas],['receber','A receber',()=&gt;window.mReceber]]},
+ {id:'estudio',ic:'scan',t:'Estúdio de Marketing Ético',d:'Raio-X, ideias de posts, roteiros, verificador CFM e respostas a avaliações.',mods:[['raiox','Raio-X',()=&gt;raiox],['posts','Ideias de posts',()=&gt;window.mPosts],['cfm','Verificador CFM',()=&gt;window.mCFM],['avaliacoes','Responder avaliação',()=&gt;window.mAval],['datas','Datas da saúde',()=&gt;window.mDatas]]},
+ {id:'secretaria',ic:'chat',t:'Central da Secretária',d:'Scripts, treino com paciente difícil, mensagens delicadas e rotinas.',mods:[['scripts','Scripts',()=&gt;scripts],['treino','Treino com IA',()=&gt;window.mTreino],['mensagem','Mensagem difícil',()=&gt;window.mMsg],['rotina','Abertura e fechamento',()=&gt;window.mRotina]]},
+ {id:'juridico',ic:'shield',t:'Escudo Jurídico',d:'LGPD, termos, modelos de contrato e dúvidas sobre as regras do CFM.',mods:[['lgpd','Checklist LGPD',()=&gt;lgpd],['posso','Posso fazer isso?',()=&gt;window.mPosso],['modelos','Modelos',()=&gt;window.mModelosJur]]},
+ {id:'vida',ic:'users',t:'Vida do Médico',d:'Plantões, cardápio, treino, sono pós-plantão, pausa e finanças pessoais.',mods:[['plantoes','Plantões',()=&gt;window.vPlantoes],['cardapio','Cardápio',()=&gt;window.vCardapio],['treino','Corrida e treino',()=&gt;window.vTreino],['sono','Sono e plantão',()=&gt;window.vSono],['pausa','Pausa de 3 minutos',()=&gt;window.vPausa],['futuro','Liberdade financeira',()=&gt;window.vFuturo]]}
+];
+let CUR={tool:null,mod:null};
+
+/* ---------- início ---------- */
+function home(p){
+  const first=(p.nome||'').replace(/^(dra?\.?\s*)/i,'').split(' ')[0];
+  main.innerHTML=`&lt;div class=&quot;wrap&quot;&gt;
+  &lt;section class=&quot;hello&quot;&gt;&lt;h1&gt;Olá, ${esc(first||'doutor(a)')}.&lt;/h1&gt;&lt;p&gt;O que vamos resolver hoje?&lt;/p&gt;&lt;/section&gt;
+  ${p.is_admin?'&lt;div style=&quot;margin:0 0 20px&quot;&gt;&lt;a href=&quot;#/admin&quot; class=&quot;btn&quot; style=&quot;text-decoration:none;background:var(--forest);color:var(--cream)&quot;&gt;Gerenciar convites promocionais&lt;/a&gt;&lt;/div&gt;':''}
+  &lt;div class=&quot;tools&quot;&gt;${TOOLS.map((t,i)=&gt;`&lt;a class=&quot;tool${i===0?' hero-tool':''}&quot; href=&quot;#/${t.id}&quot;&gt;${ic(t.ic)}&lt;h3&gt;${t.t}&lt;/h3&gt;&lt;p&gt;${t.d}&lt;/p&gt;&lt;span class=&quot;tag&quot;&gt;${t.mods.length&gt;1?t.mods.length+' ferramentas':'Abrir'}&lt;/span&gt;&lt;/a&gt;`).join('')}&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;margin:20px 0 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border:0&quot;&gt;
+    &lt;div style=&quot;max-width:560px&quot;&gt;&lt;div class=&quot;eyebrow&quot; style=&quot;color:var(--sage-2)&quot;&gt;Quer que a gente faça por você?&lt;/div&gt;&lt;p style=&quot;margin-top:8px;font-size:17px&quot;&gt;A AXIS cuida do site, do Google, do Instagram, dos anúncios e da secretária de IA do seu consultório.&lt;/p&gt;&lt;/div&gt;
+    &lt;a class=&quot;btn&quot; style=&quot;background:var(--cream);color:var(--forest)&quot; href=&quot;https://instagram.com/axismed_marketing&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Falar com a AXIS&lt;/a&gt;
+  &lt;/div&gt;&lt;/div&gt;`;
+}
+/* cabeçalho de cada módulo: volta, nome da ferramenta e abas */
+function head(t,s){
+  const tool=TOOLS.find(x=&gt;x.id===CUR.tool);
+  const tabs=tool&amp;&amp;tool.mods.length&gt;1?`&lt;nav class=&quot;mtabs&quot; aria-label=&quot;${esc(tool.t)}&quot;&gt;${tool.mods.map(([id,nm])=&gt;`&lt;a href=&quot;#/${tool.id}/${id}&quot; class=&quot;${id===CUR.mod?'on':''}&quot; ${id===CUR.mod?'aria-current=&quot;page&quot;':''}&gt;${nm}&lt;/a&gt;`).join('')}&lt;/nav&gt;`:'';
+  return `&lt;div class=&quot;wrap&quot;&gt;&lt;div class=&quot;view-h noprint&quot;&gt;&lt;a class=&quot;back&quot; href=&quot;#/&quot;&gt;‹ Todas as ferramentas&lt;/a&gt;${tool?`&lt;div class=&quot;eyebrow&quot;&gt;${esc(tool.t)}&lt;/div&gt;`:''}${tabs}&lt;h1&gt;${t}&lt;/h1&gt;${s?`&lt;p class=&quot;muted&quot; style=&quot;max-width:680px&quot;&gt;${s}&lt;/p&gt;`:''}&lt;/div&gt;`;
+}
+
+/* ---------- roteador ---------- */
+const user={nome:'Demonstração',especialidade:'Clínica médica',is_admin:false};
+async function route(){
+  const fresh=main.cloneNode(false);main.replaceWith(fresh);main=fresh;
+  $('#bar').hidden=false;$('#foot').hidden=false;
+  const [tid,mid]=location.hash.replace(/^#\/?/,'').split('/');
+  const tool=TOOLS.find(t=&gt;t.id===tid);
+  if(!tool){CUR={tool:null,mod:null};home(user);document.title='AXIS Lab';scrollTo(0,0);return}
+  const mod=tool.mods.find(m=&gt;m[0]===mid)||tool.mods[0];
+  CUR={tool:tool.id,mod:mod[0]};
+  const fn=mod[2]();
+  if(typeof fn==='function')fn(user);else main.innerHTML=head(mod[1],'Em breve.')+'&lt;/div&gt;';
+  document.title=`${mod[1]} · ${tool.t} · AXIS Lab`;scrollTo(0,0);
+}
+$('#logout').addEventListener('click',()=&gt;{location.hash='#/';route()});
+addEventListener('hashchange',()=&gt;route());
+document.addEventListener('DOMContentLoaded',()=&gt;route());
+&lt;/script&gt;&lt;script&gt;/* AXIS Tools — organização administrativa local. Não armazenar dados identificáveis de pacientes. */
+(function(){
+'use strict';
+const today=()=&gt;new Date().toLocaleDateString('sv-SE');
+const storage=(key,def)=&gt;ls.get(&quot;axl_tools_&quot;+key,def);
+const save=(key,value)=&gt;ls.set(&quot;axl_tools_&quot;+key,value);
+const clean=s=&gt;String(s==null?'':s).replace(/[&amp;&lt;&gt;&quot;']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+const money=v=&gt;Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const go=(id)=&gt;location.hash='#/'+id;
+const box=(title,sub)=&gt;head(title,sub);
+const link=(id,label,desc)=&gt;'&lt;a href=&quot;#/'+id+'&quot; class=&quot;card&quot; style=&quot;display:block;text-decoration:none;padding:22px;min-width:0&quot;&gt;&lt;b&gt;'+label+'&lt;/b&gt;&lt;p class=&quot;muted&quot; style=&quot;margin:8px 0 0;font-size:14px&quot;&gt;'+desc+'&lt;/p&gt;&lt;span style=&quot;display:block;color:#2f6b4c;margin-top:14px;font-weight:700&quot;&gt;Abrir →&lt;/span&gt;&lt;/a&gt;';
+window.axToolsHome=function(){
+ main.innerHTML=box('AXIS Tools','Ferramentas práticas para ganhar tempo e controlar a rotina. Você continua usando as ferramentas já disponíveis no AXIS Lab.')+
+ '&lt;div class=&quot;card&quot; style=&quot;background:#12362b;color:#f2ebdd;margin-bottom:20px&quot;&gt;&lt;div class=&quot;eyebrow&quot; style=&quot;color:#a9d4bc&quot;&gt;Seu espaço de trabalho&lt;/div&gt;&lt;h2 style=&quot;color:#f2ebdd;margin:10px 0&quot;&gt;Menos burocracia. Mais tempo para o que importa.&lt;/h2&gt;&lt;p&gt;Organização administrativa sem dados identificáveis de pacientes. Os dados de Check e Repasse ficam somente neste navegador.&lt;/p&gt;&lt;/div&gt;'+
+ '&lt;div style=&quot;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:44px&quot;&gt;'+
+ link('tools/check','Axis Check','Abertura, fechamento, tarefas e pendências recorrentes.')+
+ link('tools/repasse','Axis Repasse','Registre valores previstos, recebidos e pendentes por local de trabalho.')+
+ link('documentos','Axis Docs','Documentos, modelos editáveis e textos de apoio.')+
+ link('calc','Axis Calc','Calculadoras clínicas com referências e limitações.')+
+ link('vida/plantoes','Axis Plantão','Controle plantões, horas, valores e pagamentos.')+
+ link('auditor','Axis Glosas','Organize glosas, recursos e valores pendentes.')+
+ '&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;As ferramentas clínicas não substituem análise, revisão e responsabilidade profissional. Para dados sensíveis, utilize somente sistemas apropriados.&lt;/p&gt;&lt;/div&gt;';
+};
+const defaults=[
+ {name:'Abertura do consultório',tasks:['Verificar agenda e alterações','Conferir condições da recepção','Revisar materiais e suprimentos','Verificar mensagens administrativas pendentes']},
+ {name:'Fechamento do consultório',tasks:['Revisar pendências do dia','Conferir registros financeiros administrativos','Organizar ambiente e equipamentos','Confirmar tarefas do próximo dia']},
+ {name:'Rotina semanal',tasks:['Conferir pagamentos e repasses','Revisar documentos a vencer','Verificar estoque administrativo','Revisar pendências da equipe']}
+];
+window.axToolsCheck=function(){
+ const data=storage('check',{groups:defaults.map((g,i)=&gt;({id:'g'+i,name:g.name,tasks:g.tasks.map((t,j)=&gt;({id:'t'+i+'-'+j,text:t,done:false}))})),date:today(),notes:[]});
+ function reset(){if(data.date!==today()){data.groups.forEach(g=&gt;g.tasks.forEach(t=&gt;t.done=false));data.date=today();save('check',data)}}
+ function render(){
+  reset();let total=0,done=0;data.groups.forEach(g=&gt;g.tasks.forEach(t=&gt;{total++;if(t.done)done++}));
+  main.innerHTML=box('Axis Check','Rotinas do consultório, com progresso diário e tarefas personalizáveis. Salvo somente neste aparelho.')+
+  '&lt;div class=&quot;card&quot; style=&quot;margin-bottom:18px&quot;&gt;&lt;b&gt;Progresso do dia: '+done+' de '+total+' tarefas&lt;/b&gt;&lt;div class=&quot;prog&quot; style=&quot;margin-top:10px&quot;&gt;&lt;i style=&quot;width:'+(total?done/total*100:0)+'%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;p class=&quot;muted&quot; style=&quot;margin-top:10px;font-size:13px&quot;&gt;Não inclua nomes, diagnósticos ou informações de pacientes.&lt;/p&gt;&lt;/div&gt;'+
+  data.groups.map((g,gi)=&gt;'&lt;section class=&quot;card&quot; style=&quot;margin-bottom:16px&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:12px;align-items:center&quot;&gt;&lt;h3&gt;'+clean(g.name)+'&lt;/h3&gt;&lt;button type=&quot;button&quot; class=&quot;opt&quot; data-add=&quot;'+gi+'&quot;&gt;+ Tarefa&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ck&quot; style=&quot;margin-top:12px&quot;&gt;'+g.tasks.map((t,ti)=&gt;'&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-check=&quot;'+gi+':'+ti+'&quot; '+(t.done?'checked':'')+'&gt;&lt;span&gt;'+clean(t.text)+'&lt;/span&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Excluir tarefa&quot; data-remove=&quot;'+gi+':'+ti+'&quot; style=&quot;margin-left:auto;border:0;background:transparent;cursor:pointer;font-size:18px&quot;&gt;×&lt;/button&gt;&lt;/label&gt;').join('')+'&lt;/div&gt;&lt;/section&gt;').join('')+
+  '&lt;div class=&quot;card&quot; style=&quot;margin-bottom:35px&quot;&gt;&lt;h3&gt;Nova lista de verificação&lt;/h3&gt;&lt;form id=&quot;check-group-form&quot; style=&quot;display:flex;gap:8px;margin-top:12px;flex-wrap:wrap&quot;&gt;&lt;input name=&quot;name&quot; placeholder=&quot;Ex.: Rotina mensal&quot; required maxlength=&quot;70&quot; style=&quot;flex:1;min-width:190px&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Criar lista&lt;/button&gt;&lt;/form&gt;&lt;button type=&quot;button&quot; class=&quot;opt&quot; id=&quot;check-reset&quot; style=&quot;margin-top:16px&quot;&gt;Reiniciar marcações do dia&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;';
+  main.querySelectorAll('[data-check]').forEach(el=&gt;el.addEventListener('change',()=&gt;{const [i,j]=el.dataset.check.split(':').map(Number);data.groups[i].tasks[j].done=el.checked;save('check',data);render()}));
+  main.querySelectorAll('[data-add]').forEach(el=&gt;el.addEventListener('click',()=&gt;{const i=Number(el.dataset.add),value=prompt('Nome da tarefa (sem dados de pacientes):');if(value&amp;&amp;value.trim()){data.groups[i].tasks.push({id:String(Date.now()),text:value.trim().slice(0,160),done:false});save('check',data);render()}}));
+  main.querySelectorAll('[data-remove]').forEach(el=&gt;el.addEventListener('click',()=&gt;{const [i,j]=el.dataset.remove.split(':').map(Number);data.groups[i].tasks.splice(j,1);save('check',data);render()}));
+  main.querySelector('#check-group-form').addEventListener('submit',e=&gt;{e.preventDefault();const name=e.target.elements.name.value.trim();if(!name)return;data.groups.push({id:String(Date.now()),name:name.slice(0,70),tasks:[]});save('check',data);render()});
+  main.querySelector('#check-reset').addEventListener('click',()=&gt;{if(confirm('Reiniciar todas as marcações de hoje?')){data.groups.forEach(g=&gt;g.tasks.forEach(t=&gt;t.done=false));save('check',data);render()}});
+ }
+ render();
+};
+window.axToolsRepasse=function(){
+ const items=storage('repasse',[]);
+ function draw(){
+  const total=items.reduce((s,x)=&gt;s+x.amount,0),paid=items.filter(x=&gt;x.paid).reduce((s,x)=&gt;s+x.amount,0);
+  main.innerHTML=box('Axis Repasse','Controle pessoal dos honorários previstos e recebidos. Não cadastre informações de pacientes.')+
+  '&lt;div style=&quot;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px&quot;&gt;'+
+  '&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;muted&quot;&gt;Total registrado&lt;/div&gt;&lt;h2&gt;'+money(total)+'&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;muted&quot;&gt;Recebido&lt;/div&gt;&lt;h2&gt;'+money(paid)+'&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;muted&quot;&gt;Pendente&lt;/div&gt;&lt;h2&gt;'+money(total-paid)+'&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;'+
+  '&lt;form class=&quot;card form-sec&quot; id=&quot;rep-form&quot; style=&quot;margin-bottom:18px&quot;&gt;&lt;h3&gt;Novo lançamento&lt;/h3&gt;&lt;div class=&quot;grid2&quot;&gt;'+
+  '&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Local de trabalho&lt;/label&gt;&lt;input name=&quot;place&quot; maxlength=&quot;90&quot; required placeholder=&quot;Clínica ou hospital&quot;&gt;&lt;/div&gt;'+
+  '&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Data do serviço&lt;/label&gt;&lt;input name=&quot;date&quot; type=&quot;date&quot; required value=&quot;'+today()+'&quot;&gt;&lt;/div&gt;'+
+  '&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Valor previsto (R$)&lt;/label&gt;&lt;input name=&quot;amount&quot; type=&quot;number&quot; min=&quot;0.01&quot; step=&quot;0.01&quot; required&gt;&lt;/div&gt;'+
+  '&lt;div class=&quot;field&quot;&gt;&lt;label&gt;Previsão de pagamento&lt;/label&gt;&lt;input name=&quot;due&quot; type=&quot;date&quot;&gt;&lt;/div&gt;&lt;/div&gt;'+
+  '&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Registrar repasse&lt;/button&gt;&lt;/form&gt;'+
+  '&lt;div class=&quot;card&quot; style=&quot;margin-bottom:40px&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center&quot;&gt;&lt;h3&gt;Lançamentos&lt;/h3&gt;&lt;button class=&quot;opt&quot; type=&quot;button&quot; id=&quot;rep-export&quot;&gt;Exportar CSV&lt;/button&gt;&lt;/div&gt;'+
+  (items.length?'&lt;div style=&quot;overflow-x:auto&quot;&gt;&lt;table style=&quot;width:100%;border-collapse:collapse;margin-top:10px;text-align:left&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Local / data&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Ações&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'+items.slice().sort((a,b)=&gt;b.date.localeCompare(a.date)).map(x=&gt;'&lt;tr style=&quot;border-top:1px solid #e4ddcf&quot;&gt;&lt;td style=&quot;padding:12px 8px&quot;&gt;'+clean(x.place)+'&lt;br&gt;&lt;small&gt;'+clean(x.date)+(x.due?' · Prev. '+clean(x.due):'')+'&lt;/small&gt;&lt;/td&gt;&lt;td&gt;'+money(x.amount)+'&lt;/td&gt;&lt;td&gt;'+(x.paid?'Recebido':'Pendente')+'&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-paid=&quot;'+x.id+'&quot;&gt;'+(x.paid?'Desfazer':'Recebido')+'&lt;/button&gt; &lt;button class=&quot;opt&quot; type=&quot;button&quot; data-delete=&quot;'+x.id+'&quot;&gt;Excluir&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;').join('')+'&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;':'&lt;p class=&quot;muted&quot; style=&quot;margin-top:12px&quot;&gt;Nenhum repasse cadastrado.&lt;/p&gt;')+
+  '&lt;p class=&quot;hint&quot; style=&quot;margin-top:12px&quot;&gt;Armazenamento apenas neste navegador. Faça exportações periódicas; limpar os dados do navegador pode apagar os lançamentos.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;';
+  main.querySelector('#rep-form').addEventListener('submit',e=&gt;{e.preventDefault();const f=new FormData(e.target),amount=Number(f.get('amount'));if(!Number.isFinite(amount)||amount&lt;=0)return;items.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),place:String(f.get('place')).trim().slice(0,90),date:String(f.get('date')),due:String(f.get('due')||''),amount,paid:false});save('repasse',items);draw()});
+  main.querySelectorAll('[data-paid]').forEach(el=&gt;el.addEventListener('click',()=&gt;{const x=items.find(t=&gt;t.id===el.dataset.paid);if(x){x.paid=!x.paid;save('repasse',items);draw()}}));
+  main.querySelectorAll('[data-delete]').forEach(el=&gt;el.addEventListener('click',()=&gt;{const ix=items.findIndex(t=&gt;t.id===el.dataset.delete);if(ix&gt;=0&amp;&amp;confirm('Excluir este lançamento?')){items.splice(ix,1);save('repasse',items);draw()}}));
+  main.querySelector('#rep-export').addEventListener('click',()=&gt;{const lines=[['Local','Data','Valor','Previsao','Status'],...items.map(x=&gt;[x.place,x.date,x.amount.toFixed(2),x.due,x.paid?'Recebido':'Pendente'])];const csv='\uFEFF'+lines.map(row=&gt;row.map(v=&gt;'&quot;'+String(v).replace(/&quot;/g,'&quot;&quot;')+'&quot;').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='axis-repasses.csv';a.click();setTimeout(()=&gt;URL.revokeObjectURL(url),1000)});
+ }
+ draw();
+};
+})();&lt;/script&gt;
+&lt;script&gt;/* Ferramentas base: cobrar, convênios, documentos, raio-x, scripts, lgpd */
+/* ---------- quanto cobrar ---------- */
+function cobrar(){
+  const d=ls.get('axl_cobrar',{aluguel:3500,secretaria:3200,sistemas:400,contador:600,mkt:1500,outros:800,prolabore:25000,imp:12,cartao:3,horas:30,cph:2,ocup:75,faltas:12});
+  const F=[['aluguel','Aluguel e condomínio'],['secretaria','Secretária (salário + encargos)'],['sistemas','Sistemas e softwares'],['contador','Contador'],['mkt','Marketing'],['outros','Outros custos fixos']];
+  main.innerHTML=head('Quanto cobrar pela consulta','Coloque os seus números. Tudo fica só neste aparelho.')+`
+  &lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;form-col card form-sec&quot; id=&quot;cf&quot;&gt;
+    &lt;h3&gt;Custos fixos por mês (R$)&lt;/h3&gt;
+    &lt;div class=&quot;grid2&quot;&gt;${F.map(([k,l])=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-${k}&quot;&gt;${l}&lt;/label&gt;&lt;input id=&quot;c-${k}&quot; data-k=&quot;${k}&quot; inputmode=&quot;decimal&quot; value=&quot;${d[k]}&quot;&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;
+    &lt;h3&gt;Quanto você quer tirar por mês (R$)&lt;/h3&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-prolabore&quot;&gt;Ganho líquido desejado&lt;/label&gt;&lt;input id=&quot;c-prolabore&quot; data-k=&quot;prolabore&quot; inputmode=&quot;decimal&quot; value=&quot;${d.prolabore}&quot;&gt;&lt;/div&gt;
+    &lt;h3&gt;Agenda&lt;/h3&gt;
+    &lt;div class=&quot;grid2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-horas&quot;&gt;Horas de atendimento por semana&lt;/label&gt;&lt;input id=&quot;c-horas&quot; data-k=&quot;horas&quot; inputmode=&quot;decimal&quot; value=&quot;${d.horas}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-cph&quot;&gt;Consultas por hora&lt;/label&gt;&lt;input id=&quot;c-cph&quot; data-k=&quot;cph&quot; inputmode=&quot;decimal&quot; value=&quot;${d.cph}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-ocup&quot;&gt;Agenda preenchida (%)&lt;/label&gt;&lt;input id=&quot;c-ocup&quot; data-k=&quot;ocup&quot; inputmode=&quot;decimal&quot; value=&quot;${d.ocup}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-faltas&quot;&gt;Faltas (%)&lt;/label&gt;&lt;input id=&quot;c-faltas&quot; data-k=&quot;faltas&quot; inputmode=&quot;decimal&quot; value=&quot;${d.faltas}&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h3&gt;Descontos sobre o que entra (%)&lt;/h3&gt;
+    &lt;div class=&quot;grid2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-imp&quot;&gt;Impostos&lt;/label&gt;&lt;input id=&quot;c-imp&quot; data-k=&quot;imp&quot; inputmode=&quot;decimal&quot; value=&quot;${d.imp}&quot;&gt;&lt;p class=&quot;hint&quot;&gt;Confirme a sua alíquota com o contador.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;c-cartao&quot;&gt;Taxa de cartão/maquininha&lt;/label&gt;&lt;input id=&quot;c-cartao&quot; data-k=&quot;cartao&quot; inputmode=&quot;decimal&quot; value=&quot;${d.cartao}&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;aside class=&quot;res&quot; aria-live=&quot;polite&quot; id=&quot;cr&quot;&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const calc=()=&gt;{
+    const v={};main.querySelectorAll('[data-k]').forEach(i=&gt;v[i.dataset.k]=num(i.value));ls.set('axl_cobrar',v);
+    const fixos=F.reduce((s,[k])=&gt;s+v[k],0);const horasMes=v.horas*4.33;
+    const consultas=horasMes*v.cph*(v.ocup/100)*(1-v.faltas/100);
+    const desc=(v.imp+v.cartao)/100;const fat=(fixos+v.prolabore)/Math.max(.01,1-desc);
+    const preco=consultas&gt;0?fat/consultas:NaN;const custoH=horasMes&gt;0?fixos/horasMes:NaN;const empate=consultas&gt;0?(fixos/Math.max(.01,1-desc))/consultas:NaN;
+    $('#cr').innerHTML=`&lt;div class=&quot;lbl&quot;&gt;Preço mínimo por consulta&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${brl(Math.ceil(preco/10)*10)}&lt;/div&gt;
+      &lt;p class=&quot;note&quot;&gt;Abaixo disso você não chega ao ganho que definiu.&lt;/p&gt;
+      &lt;div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Consultas realizadas por mês&lt;/span&gt;&lt;b&gt;${Math.round(consultas)||0}&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Custos fixos por mês&lt;/span&gt;&lt;b&gt;${brl(fixos)}&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Custo de cada hora aberta&lt;/span&gt;&lt;b&gt;${brl(custoH)}&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Preço só para pagar as contas&lt;/span&gt;&lt;b&gt;${brl(empate)}&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;&lt;span&gt;Faturamento necessário&lt;/span&gt;&lt;b&gt;${brl(fat)}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;p class=&quot;note&quot;&gt;Cada 10% a menos de faltas reduz o preço mínimo em cerca de ${brl(preco-(fat/(horasMes*v.cph*(v.ocup/100)*(1-Math.max(0,v.faltas-10)/100))))}. Confirmação de consulta ajuda aqui.&lt;/p&gt;`;
+  };
+  main.addEventListener('input',calc);calc();
+}
+
+/* ---------- convênios ---------- */
+function convenios(){
+  const d=ls.get('axl_conv',{part:400,cphPart:2,imp:12,taxa:1,rows:[{n:'Convênio A',v:110,dias:60,g:5,cph:3},{n:'Convênio B',v:180,dias:45,g:8,cph:2},{n:'Convênio C',v:90,dias:90,g:12,cph:3}]});
+  main.innerHTML=head('Quanto cada convênio paga de verdade','Coloque o valor que cada convênio paga por consulta. A conta desconta glosa, imposto e o custo de esperar o pagamento.')+`
+  &lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;form-col card form-sec&quot;&gt;
+    &lt;h3&gt;Particular&lt;/h3&gt;
+    &lt;div class=&quot;grid3&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;v-part&quot;&gt;Valor da consulta (R$)&lt;/label&gt;&lt;input id=&quot;v-part&quot; inputmode=&quot;decimal&quot; value=&quot;${d.part}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;v-cphp&quot;&gt;Consultas por hora&lt;/label&gt;&lt;input id=&quot;v-cphp&quot; inputmode=&quot;decimal&quot; value=&quot;${d.cphPart}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;v-imp&quot;&gt;Impostos (%)&lt;/label&gt;&lt;input id=&quot;v-imp&quot; inputmode=&quot;decimal&quot; value=&quot;${d.imp}&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h3&gt;Convênios&lt;/h3&gt;
+    &lt;div class=&quot;cv&quot; id=&quot;cv&quot;&gt;&lt;/div&gt;
+    &lt;div style=&quot;display:flex;gap:10px;flex-wrap:wrap&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; id=&quot;cvAdd&quot;&gt;+ Adicionar convênio&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot; style=&quot;max-width:260px&quot;&gt;&lt;label for=&quot;v-taxa&quot;&gt;Custo do dinheiro parado (% ao mês)&lt;/label&gt;&lt;input id=&quot;v-taxa&quot; inputmode=&quot;decimal&quot; value=&quot;${d.taxa}&quot;&gt;&lt;p class=&quot;hint&quot;&gt;Quanto o atraso no pagamento custa para você.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;aside class=&quot;res&quot; id=&quot;vr&quot; aria-live=&quot;polite&quot;&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const cv=$('#cv');
+  const rowH=(r,i)=&gt;`&lt;div class=&quot;cv-row&quot; data-i=&quot;${i}&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Convênio&lt;/label&gt;&lt;input data-f=&quot;n&quot; value=&quot;${esc(r.n)}&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;R$ por consulta&lt;/label&gt;&lt;input data-f=&quot;v&quot; inputmode=&quot;decimal&quot; value=&quot;${r.v}&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Glosa (%)&lt;/label&gt;&lt;input data-f=&quot;g&quot; inputmode=&quot;decimal&quot; value=&quot;${r.g}&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Paga em (dias)&lt;/label&gt;&lt;input data-f=&quot;dias&quot; inputmode=&quot;decimal&quot; value=&quot;${r.dias}&quot;&gt;&lt;/div&gt;
+    &lt;button class=&quot;x&quot; type=&quot;button&quot; aria-label=&quot;Remover ${esc(r.n)}&quot; data-del=&quot;${i}&quot;&gt;×&lt;/button&gt;
+    &lt;div class=&quot;field&quot; style=&quot;grid-column:1/-1;max-width:220px&quot;&gt;&lt;label&gt;Consultas por hora neste convênio&lt;/label&gt;&lt;input data-f=&quot;cph&quot; inputmode=&quot;decimal&quot; value=&quot;${r.cph}&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const draw=()=&gt;{cv.innerHTML=d.rows.map(rowH).join('');calc()};
+  const read=()=&gt;{d.part=num($('#v-part').value);d.cphPart=num($('#v-cphp').value);d.imp=num($('#v-imp').value);d.taxa=num($('#v-taxa').value);
+    cv.querySelectorAll('.cv-row').forEach(el=&gt;{const r=d.rows[+el.dataset.i];el.querySelectorAll('[data-f]').forEach(i=&gt;r[i.dataset.f]=i.dataset.f==='n'?i.value:num(i.value))});ls.set('axl_conv',d)};
+  const calc=()=&gt;{read();
+    const imp=d.imp/100;const partH=d.part*(1-imp)*d.cphPart;
+    const list=d.rows.map(r=&gt;{const liq=r.v*(1-r.g/100)*(1-imp)*(1-(d.taxa/100)*(r.dias/30));return{n:r.n||'Sem nome',liq,h:liq*r.cph}}).sort((a,b)=&gt;b.h-a.h);
+    const max=Math.max(partH,...list.map(x=&gt;x.h),1);
+    $('#vr').innerHTML=`&lt;div class=&quot;lbl&quot;&gt;Quanto entra por hora de agenda&lt;/div&gt;
+    &lt;div class=&quot;bars&quot;&gt;&lt;div class=&quot;barrow&quot;&gt;&lt;div class=&quot;t&quot;&gt;&lt;b&gt;Particular&lt;/b&gt;&lt;span&gt;${brl(partH)}/h&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:${partH/max*100}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    ${list.map(x=&gt;`&lt;div class=&quot;barrow&quot;&gt;&lt;div class=&quot;t&quot;&gt;&lt;b&gt;${esc(x.n)}&lt;/b&gt;&lt;span&gt;${brl(x.h)}/h · ${brl2(x.liq)} líq./consulta&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill ${x.h&lt;partH*.5?'bad':''}&quot; style=&quot;width:${Math.max(2,x.h/max*100)}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;
+    ${list.length?`&lt;p class=&quot;note&quot;&gt;${esc(list[list.length-1].n)} rende ${brl(list[list.length-1].h)} por hora, ${Math.round((1-list[list.length-1].h/Math.max(partH,1))*100)}% menos que uma hora de particular. Vale avaliar se a agenda dele não deveria virar horário particular.&lt;/p&gt;`:''}
+    &lt;p class=&quot;note&quot;&gt;Conta simplificada: valor × (1 − glosa) × (1 − imposto) × (1 − custo do prazo).&lt;/p&gt;`;
+  };
+  main.addEventListener('input',calc);
+  cv.addEventListener('click',e=&gt;{const i=e.target.dataset.del;if(i!==undefined){read();d.rows.splice(+i,1);draw()}});
+  $('#cvAdd').addEventListener('click',()=&gt;{read();d.rows.push({n:'Novo convênio',v:100,dias:60,g:5,cph:3});draw()});
+  draw();
+}
+
+/* ---------- documentos ---------- */
+function documentos(p){
+  const today=new Date().toISOString().slice(0,10);
+  main.innerHTML=head('Gerador de documentos','Preencha, confira e imprima ou salve em PDF. Os dados do paciente não são guardados.')+`
+  &lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;form-col card form-sec&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-tipo&quot;&gt;Documento&lt;/label&gt;&lt;select id=&quot;d-tipo&quot;&gt;
+      &lt;option value=&quot;atestado&quot;&gt;Atestado médico&lt;/option&gt;&lt;option value=&quot;comparecimento&quot;&gt;Declaração de comparecimento&lt;/option&gt;
+      &lt;option value=&quot;encaminhamento&quot;&gt;Encaminhamento&lt;/option&gt;&lt;option value=&quot;orientacoes&quot;&gt;Orientações ao paciente&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-med&quot;&gt;Médico(a)&lt;/label&gt;&lt;input id=&quot;d-med&quot; value=&quot;${esc(p.nome||'')}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-crm&quot;&gt;CRM / RQE&lt;/label&gt;&lt;input id=&quot;d-crm&quot; value=&quot;${esc(p.crm?('CRM '+p.crm):'')}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-esp&quot;&gt;Especialidade&lt;/label&gt;&lt;input id=&quot;d-esp&quot; value=&quot;${esc(p.especialidade||'')}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-cid&quot;&gt;Cidade&lt;/label&gt;&lt;input id=&quot;d-cid&quot; value=&quot;${esc(p.cidade||'')}&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-pac&quot;&gt;Nome do paciente&lt;/label&gt;&lt;input id=&quot;d-pac&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;d-data&quot;&gt;Data do atendimento&lt;/label&gt;&lt;input id=&quot;d-data&quot; type=&quot;date&quot; value=&quot;${today}&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot; data-for=&quot;comparecimento&quot;&gt;&lt;label for=&quot;d-hora&quot;&gt;Horário (das … às …)&lt;/label&gt;&lt;input id=&quot;d-hora&quot; placeholder=&quot;14h00 às 15h00&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot; data-for=&quot;atestado&quot;&gt;&lt;label for=&quot;d-dias&quot;&gt;Dias de afastamento&lt;/label&gt;&lt;input id=&quot;d-dias&quot; inputmode=&quot;numeric&quot; value=&quot;1&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot; data-for=&quot;atestado&quot;&gt;&lt;label for=&quot;d-cid10&quot;&gt;CID (opcional)&lt;/label&gt;&lt;input id=&quot;d-cid10&quot; placeholder=&quot;Só com autorização do paciente&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot; data-for=&quot;encaminhamento&quot;&gt;&lt;label for=&quot;d-para&quot;&gt;Encaminhar para&lt;/label&gt;&lt;input id=&quot;d-para&quot; placeholder=&quot;Cardiologia&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot; data-for=&quot;encaminhamento orientacoes&quot;&gt;&lt;label for=&quot;d-txt&quot; id=&quot;d-txtl&quot;&gt;Motivo / resumo&lt;/label&gt;&lt;textarea id=&quot;d-txt&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+    &lt;div style=&quot;display:flex;gap:10px;flex-wrap:wrap&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; onclick=&quot;print()&quot;&gt;Imprimir ou salvar PDF&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; type=&quot;button&quot; id=&quot;d-copy&quot;&gt;Copiar texto&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;&lt;article class=&quot;doc&quot; id=&quot;doc&quot; aria-label=&quot;Pré-visualização do documento&quot;&gt;&lt;/article&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const g=id=&gt;$('#'+id).value.trim();
+  const fmt=s=&gt;{if(!s)return'___/___/____';const[y,m,dd]=s.split('-');return`${dd}/${m}/${y}`};
+  const ext=s=&gt;{const n=new Date(s+'T12:00:00');return isNaN(n)?'':n.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
+  const draw=()=&gt;{
+    const t=g('d-tipo');main.querySelectorAll('[data-for]').forEach(el=&gt;el.hidden=!el.dataset.for.split(' ').includes(t));
+    $('#d-txtl').textContent=t==='orientacoes'?'Orientações (uma por linha)':'Motivo / resumo clínico';
+    const pac=g('d-pac')||'[nome do paciente]',data=fmt(g('d-data'));let T='',B='';
+    if(t==='atestado'){const d=parseInt(g('d-dias'))||1;T='Atestado médico';B=`Atesto, para os devidos fins, que ${pac} esteve sob meus cuidados em ${data}, necessitando de afastamento de suas atividades por ${d} (${d===1?'um':d}) dia${d&gt;1?'s':''} a partir desta data.${g('d-cid10')?`\n\nCID: ${g('d-cid10')} (informado com autorização do paciente).`:''}`}
+    if(t==='comparecimento'){T='Declaração de comparecimento';B=`Declaro, para os devidos fins, que ${pac} compareceu a consulta médica neste consultório em ${data}${g('d-hora')?`, no horário de ${g('d-hora')}`:''}.`}
+    if(t==='encaminhamento'){T='Encaminhamento';B=`Ao(À) colega de ${g('d-para')||'[especialidade]'},\n\nEncaminho o(a) paciente ${pac} para avaliação e conduta.\n\n${g('d-txt')||'[motivo do encaminhamento e resumo clínico]'}\n\nAgradeço a atenção e coloco-me à disposição.`}
+    if(t==='orientacoes'){T='Orientações';const it=(g('d-txt')||'[escreva cada orientação em uma linha]').split('\n').filter(Boolean);B=`${pac},\n\n`+it.map(x=&gt;'• '+x).join('\n')+`\n\nEm caso de piora ou dúvida, entre em contato com o consultório ou procure atendimento de urgência.`}
+    $('#doc').innerHTML=`&lt;div class=&quot;dh&quot;&gt;&lt;b&gt;${esc(g('d-med')||'[nome do médico]')}&lt;/b&gt;&lt;small&gt;${esc([g('d-esp'),g('d-crm')].filter(Boolean).join(' · '))}&lt;/small&gt;&lt;/div&gt;&lt;h2&gt;${T}&lt;/h2&gt;&lt;div class=&quot;body&quot;&gt;${esc(B)}&lt;/div&gt;
+      &lt;div class=&quot;sign&quot;&gt;&lt;p style=&quot;margin-bottom:46px&quot;&gt;${esc(g('d-cid')||'')}${g('d-cid')?', ':''}${ext(g('d-data'))}&lt;/p&gt;&lt;i&gt;&lt;/i&gt;${esc(g('d-med')||'')}&lt;br&gt;${esc(g('d-crm')||'')}&lt;/div&gt;`;
+  };
+  main.addEventListener('input',draw);main.addEventListener('change',draw);
+  $('#d-copy').addEventListener('click',()=&gt;{navigator.clipboard?.writeText($('#doc').innerText).then(()=&gt;toast('Texto copiado'))});
+  draw();
+}
+
+/* ---------- raio-x ---------- */
+const RX=[
+ ['Google','Seu perfil no Google (Perfil da Empresa) está verificado e com fotos reais do consultório?'],
+ ['Google','Você tem mais de 30 avaliações no Google e responde a elas?'],
+ ['Google','Horário, telefone/WhatsApp e link de agendamento estão corretos no Google?'],
+ ['Instagram','Você posta pelo menos 2 vezes por semana no Instagram?'],
+ ['Instagram','A bio diz claramente sua especialidade, cidade e como marcar?'],
+ ['Instagram','Seu conteúdo explica e tira dúvidas (não só divulga)?'],
+ ['Site','Você tem site próprio que abre bem no celular?'],
+ ['Site','O site mostra CRM/RQE e tem botão direto para o WhatsApp?'],
+ ['Atendimento','O WhatsApp responde novos contatos em menos de 15 minutos, inclusive à noite?'],
+ ['Atendimento','A secretária confirma as consultas na véspera?'],
+ ['Atendimento','Você sabe quantos contatos chegam por mês e quantos viram consulta?'],
+ ['Atendimento','Pacientes que somem recebem uma mensagem de retorno?']
+];
+const RXR={Google:'Complete o Perfil da Empresa no Google com fotos reais, horários e link de agendamento, e peça avaliações depois de cada consulta.',Instagram:'Tenha uma rotina de conteúdo educativo (2 a 3 por semana) e uma bio com especialidade, cidade e link para marcar.',Site:'Um site simples, rápido no celular, com CRM/RQE e botão de WhatsApp, passa confiança para quem pesquisa você.',Atendimento:'Responder rápido e confirmar consultas é o que mais aumenta a agenda. Uma secretária de IA atende em segundos, a qualquer hora.'};
+function raiox(p){
+  const a=ls.get('axl_rx',{});
+  let h=head('Raio-X do consultório','Responda com sinceridade. A nota mostra onde o paciente se perde entre encontrar você e marcar a consulta.')+'&lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;form-col card&quot;&gt;';
+  let last='';RX.forEach(([ar,q],i)=&gt;{if(ar!==last){h+=`&lt;div class=&quot;area&quot;&gt;${ar}&lt;/div&gt;`;last=ar}
+    h+=`&lt;div class=&quot;q&quot; role=&quot;group&quot; aria-label=&quot;${esc(q)}&quot;&gt;&lt;b&gt;${q}&lt;/b&gt;&lt;div class=&quot;opts&quot;&gt;${[['2','Sim'],['1','Em parte'],['0','Não']].map(([v,l])=&gt;`&lt;button type=&quot;button&quot; class=&quot;opt&quot; data-q=&quot;${i}&quot; data-v=&quot;${v}&quot; aria-pressed=&quot;${a[i]===v}&quot;&gt;${l}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`});
+  h+='&lt;/div&gt;&lt;aside class=&quot;res&quot; id=&quot;rr&quot; aria-live=&quot;polite&quot;&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/div&gt;';main.innerHTML=h;
+  const calc=()=&gt;{
+    const done=Object.keys(a).length;const areas={};RX.forEach(([ar],i)=&gt;{areas[ar]=areas[ar]||{s:0,n:0};areas[ar].n+=2;areas[ar].s+=+(a[i]??0)});
+    const score=Math.round(RX.reduce((s,_,i)=&gt;s+ +(a[i]??0),0)/(RX.length*2)*100);
+    const weak=Object.entries(areas).sort((x,y)=&gt;x[1].s/x[1].n-y[1].s/y[1].n).slice(0,2);
+    $('#rr').innerHTML=done&lt;RX.length?`&lt;div class=&quot;lbl&quot;&gt;Sua nota&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${done}/${RX.length}&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;Responda todas as perguntas para ver a nota e o que priorizar.&lt;/p&gt;`:
+    `&lt;div class=&quot;lbl&quot;&gt;Nota do consultório&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${score}&lt;span style=&quot;font-size:20px;opacity:.6&quot;&gt;/100&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;note&quot;&gt;${score&gt;=80?'Muito bom. Agora é manter a constância.':score&gt;=50?'Base boa, mas tem pacientes escapando no caminho.':'Tem muito paciente procurando e não chegando até você.'}&lt;/p&gt;
+    &lt;div class=&quot;bars&quot;&gt;${Object.entries(areas).map(([k,v])=&gt;`&lt;div class=&quot;barrow&quot;&gt;&lt;div class=&quot;t&quot;&gt;&lt;b&gt;${k}&lt;/b&gt;&lt;span&gt;${Math.round(v.s/v.n*100)}%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill ${v.s/v.n&lt;.5?'bad':''}&quot; style=&quot;width:${Math.max(3,v.s/v.n*100)}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;
+    &lt;div class=&quot;lbl&quot; style=&quot;margin-top:6px&quot;&gt;Por onde começar&lt;/div&gt;&lt;ul class=&quot;recs&quot;&gt;${weak.map(([k])=&gt;`&lt;li&gt;${RXR[k]}&lt;/li&gt;`).join('')}&lt;/ul&gt;
+    &lt;a class=&quot;btn&quot; href=&quot;https://instagram.com/axismed_marketing&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Quero ajuda da AXIS com isso&lt;/a&gt;`;
+    if(done===RX.length&amp;&amp;!ls.get('axl_rx_sent',false)){ls.set('axl_rx_sent',true);api({type:'raiox',nota:score,...p})}
+  };
+  main.addEventListener('click',e=&gt;{const b=e.target.closest('.opt');if(!b)return;a[b.dataset.q]=b.dataset.v;ls.set('axl_rx',a);ls.set('axl_rx_sent',false);
+    main.querySelectorAll(`.opt[data-q=&quot;${b.dataset.q}&quot;]`).forEach(x=&gt;x.setAttribute('aria-pressed',x===b));calc()});
+  calc();
+}
+
+/* ---------- scripts ---------- */
+const SC={
+ 'Primeiro contato':[['Boas-vindas','Olá, [Nome]! Aqui é a [Secretária], do consultório da [Dra./Dr. Nome]. Que bom que você entrou em contato 😊\nPara eu te ajudar a marcar, a consulta seria particular ou por convênio?'],['Valor da consulta (particular)','A consulta particular com a [Dra./Dr. Nome] é R$ [valor] e dura cerca de [tempo]. Ela inclui [retorno em até X dias, se houver].\nTenho horários na [dia] às [hora] ou na [dia] às [hora]. Qual fica melhor para você?']],
+ 'Confirmação':[['Véspera da consulta','Olá, [Nome]! Passando para confirmar sua consulta com a [Dra./Dr. Nome] amanhã, [dia], às [hora].\nResponda 1 para confirmar ou 2 se precisar remarcar.\nEndereço: [endereço]'],['No dia','Bom dia, [Nome]! Te esperamos hoje às [hora]. Se tiver exames anteriores, traga para a consulta. Até já!']],
+ 'Faltas e remarcação':[['Paciente faltou','Olá, [Nome]! Sentimos sua falta hoje na consulta das [hora]. Aconteceu alguma coisa?\nSe quiser, já te passo novos horários para remarcar.'],['Remarcação pelo consultório','Olá, [Nome]! Precisamos remarcar sua consulta de [dia] por um imprevisto da agenda. Pedimos desculpas.\nTenho [opção 1] ou [opção 2]. Qual fica melhor?']],
+ 'Retorno e avaliação':[['Lembrete de retorno','Olá, [Nome]! A [Dra./Dr. Nome] pediu para lembrar do seu retorno, previsto para [período].\nQuer que eu já reserve um horário?'],['Pedido de avaliação no Google','Olá, [Nome]! Obrigada pela confiança na consulta de hoje.\nSe puder, deixe sua avaliação sobre o atendimento no Google, isso ajuda outras pessoas a nos encontrarem: [link]\n(Não precisa contar nada sobre a consulta, só como foi ser atendido(a).)']],
+ 'Cobrança':[['Lembrete gentil','Olá, [Nome]! Tudo bem? Identificamos que o pagamento referente a [serviço] de [data] ficou em aberto.\nSe já pagou, por favor desconsidere. Se preferir, envio a chave Pix: [chave].']]
+};
+function scripts(){
+  const cats=Object.keys(SC);let cur=cats[0];
+  main.innerHTML=head('Scripts para a secretária','Mensagens prontas para o WhatsApp. Troque o que está entre colchetes e copie.')+`&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;${cats.map(c=&gt;`&lt;button class=&quot;opt&quot; type=&quot;button&quot; role=&quot;tab&quot; data-c=&quot;${c}&quot; aria-pressed=&quot;${c===cur}&quot;&gt;${c}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;div class=&quot;scr&quot; id=&quot;sc&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const draw=()=&gt;{$('#sc').innerHTML=SC[cur].map(([t,x],i)=&gt;`&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;top&quot;&gt;&lt;h3&gt;${t}&lt;/h3&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-cp=&quot;${i}&quot;&gt;Copiar&lt;/button&gt;&lt;/div&gt;&lt;p&gt;${esc(x)}&lt;/p&gt;&lt;/div&gt;`).join('')};
+  main.addEventListener('click',e=&gt;{const c=e.target.closest('[data-c]');if(c){cur=c.dataset.c;main.querySelectorAll('[data-c]').forEach(b=&gt;b.setAttribute('aria-pressed',b===c));draw()}
+    const k=e.target.closest('[data-cp]');if(k){navigator.clipboard?.writeText(SC[cur][+k.dataset.cp][1]).then(()=&gt;toast('Mensagem copiada'))}});
+  draw();
+}
+
+/* ---------- lgpd ---------- */
+const LG=[
+ ['Prontuários com acesso por usuário e senha individual','Cada pessoa da equipe tem o próprio login, nada de senha compartilhada.'],
+ ['Termo de sigilo assinado pela equipe','Secretária e assistentes assinam compromisso de confidencialidade.'],
+ ['Aviso de privacidade disponível ao paciente','Na recepção ou no site: quais dados você coleta e para quê.'],
+ ['Consentimento para fotos e uso de imagem','Por escrito, antes de qualquer foto, e separado para uso em redes sociais.'],
+ ['Nada de dados de paciente em grupos de WhatsApp pessoais','Exames e laudos circulam só por canal do consultório.'],
+ ['Computadores com senha e bloqueio automático de tela','E antivírus atualizado.'],
+ ['Backup automático e testado dos dados','Pelo menos semanal, guardado fora do consultório.'],
+ ['Papéis com dados descartados de forma segura','Fragmentadora, nunca no lixo comum.'],
+ ['Contratos com fornecedores que acessam dados','Sistema de prontuário, laboratório e contador com cláusula de proteção de dados.'],
+ ['Responsável definido para pedidos de pacientes','Quem responde se um paciente pedir cópia ou exclusão dos dados.'],
+ ['Plano para incidente de vazamento','Saber o que fazer e a quem avisar se algo vazar.'],
+ ['Avaliações respondidas sem citar o atendimento','Nunca confirmar que a pessoa é paciente nem falar do caso em público.']
+];
+function lgpd(){
+  const a=ls.get('axl_lgpd',{});
+  main.innerHTML=head('Checklist LGPD do consultório','Marque o que já está em ordem. Fica salvo neste aparelho para você voltar depois.')+`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:16px&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;align-items:baseline&quot;&gt;&lt;b id=&quot;lgN&quot;&gt;&lt;/b&gt;&lt;span class=&quot;muted&quot; style=&quot;font-size:14px&quot;&gt;Orientação geral, não substitui assessoria jurídica.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;lgP&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;ck&quot;&gt;${LG.map(([t,s],i)=&gt;`&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-i=&quot;${i}&quot; ${a[i]?'checked':''}&gt;&lt;span&gt;${t}&lt;small&gt;${s}&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`;
+  const upd=()=&gt;{const n=Object.values(a).filter(Boolean).length;$('#lgN').textContent=`${n} de ${LG.length} itens em ordem`;$('#lgP').style.width=(n/LG.length*100)+'%'};
+  main.addEventListener('change',e=&gt;{const i=e.target.dataset.i;if(i!==undefined){a[i]=e.target.checked;ls.set('axl_lgpd',a);upd()}});upd();
+}
+
+&lt;/script&gt;
+&lt;script&gt;/* Calculadoras clínicas (sem IA, funcionam offline). Fórmulas de referência citadas em cada tela. */
+function calcPage(title, sub, fields, compute, ref){
+  main.innerHTML=head(title,sub)+`&lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;form-col card form-sec&quot;&gt;${fields}&lt;/div&gt;&lt;aside class=&quot;res&quot; id=&quot;cres&quot; aria-live=&quot;polite&quot;&gt;&lt;/aside&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot; style=&quot;padding-bottom:40px&quot;&gt;Referência: ${ref}. Ferramenta de apoio; a decisão clínica é do médico.&lt;/p&gt;&lt;/div&gt;`;
+  const run=()=&gt;{const v={};main.querySelectorAll('[data-k]').forEach(i=&gt;v[i.dataset.k]=i.type==='checkbox'?i.checked:(i.tagName==='SELECT'||i.type==='date'?i.value:num(i.value)));$('#cres').innerHTML=compute(v)};
+  main.addEventListener('input',run);main.addEventListener('change',run);run();
+}
+const fld=(k,l,v='',extra='')=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;k-${k}&quot;&gt;${l}&lt;/label&gt;&lt;input id=&quot;k-${k}&quot; data-k=&quot;${k}&quot; inputmode=&quot;decimal&quot; value=&quot;${v}&quot; ${extra}&gt;&lt;/div&gt;`;
+const sel=(k,l,opts)=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;k-${k}&quot;&gt;${l}&lt;/label&gt;&lt;select id=&quot;k-${k}&quot; data-k=&quot;${k}&quot;&gt;${opts.map(([v,t])=&gt;`&lt;option value=&quot;${v}&quot;&gt;${t}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/div&gt;`;
+const chk=(k,l)=&gt;`&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; data-k=&quot;${k}&quot;&gt; &lt;span&gt;${l}&lt;/span&gt;&lt;/label&gt;`;
+const R=(lbl,big,note,rows=[])=&gt;`&lt;div class=&quot;lbl&quot;&gt;${lbl}&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${big}&lt;/div&gt;${note?`&lt;p class=&quot;note&quot;&gt;${note}&lt;/p&gt;`:''}&lt;div&gt;${rows.map(([a,b])=&gt;`&lt;div class=&quot;row&quot;&gt;&lt;span&gt;${a}&lt;/span&gt;&lt;b&gt;${b}&lt;/b&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`;
+const f1=(n,d=1)=&gt;isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
+
+window.cIMC=()=&gt;calcPage('IMC e superfície corporal','Peso e altura do paciente.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('p','Peso (kg)',70)}${fld('a','Altura (cm)',170)}&lt;/div&gt;`,
+ v=&gt;{const m=v.a/100,imc=v.p/(m*m),sc=Math.sqrt(v.a*v.p/3600);
+  const c=imc&lt;18.5?'Baixo peso':imc&lt;25?'Eutrofia':imc&lt;30?'Sobrepeso':imc&lt;35?'Obesidade grau I':imc&lt;40?'Obesidade grau II':'Obesidade grau III';
+  const pmin=18.5*m*m,pmax=24.9*m*m;
+  return R('IMC',f1(imc),c,[['Faixa de peso com IMC 18,5–24,9',`${f1(pmin,0)} a ${f1(pmax,0)} kg`],['Superfície corporal (Mosteller)',`${f1(sc,2)} m²`]])},
+ 'OMS (classificação do IMC); Mosteller, NEJM 1987');
+
+window.cRenal=()=&gt;calcPage('Função renal','Creatinina sérica, idade, sexo e peso.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('cr','Creatinina (mg/dL)',1)}${fld('id','Idade (anos)',60)}${fld('p','Peso (kg)',70)}${sel('s','Sexo',[['f','Feminino'],['m','Masculino']])}&lt;/div&gt;`,
+ v=&gt;{const f=v.s==='f',k=f?.7:.9,a=f?-.241:-.302,r=v.cr/k;
+  const ckd=142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(.9938,v.id)*(f?1.012:1);
+  const cg=((140-v.id)*v.p)/(72*v.cr)*(f?.85:1);
+  const st=ckd&gt;=90?'G1':ckd&gt;=60?'G2':ckd&gt;=45?'G3a':ckd&gt;=30?'G3b':ckd&gt;=15?'G4':'G5';
+  return R('TFGe CKD-EPI 2021',`${f1(ckd,0)}&lt;span style=&quot;font-size:18px;opacity:.6&quot;&gt; mL/min/1,73m²&lt;/span&gt;`,`Estágio KDIGO ${st}`,[['Clearance Cockcroft-Gault',`${f1(cg,0)} mL/min`]])},
+ 'CKD-EPI 2021 sem raça (Inker, NEJM 2021); Cockcroft-Gault (1976); KDIGO 2012');
+
+window.cIG=()=&gt;{const t=new Date().toISOString().slice(0,10);calcPage('Idade gestacional','Pela data da última menstruação ou por um ultrassom anterior.',
+ `${sel('m','Calcular por',[['dum','DUM'],['usg','Ultrassom']])}&lt;div class=&quot;grid2&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;k-d&quot;&gt;Data (DUM ou do ultrassom)&lt;/label&gt;&lt;input id=&quot;k-d&quot; data-k=&quot;d&quot; type=&quot;date&quot; value=&quot;${t}&quot;&gt;&lt;/div&gt;${fld('sw','IG no ultrassom: semanas',0)}${fld('sd','IG no ultrassom: dias',0)}&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Na opção DUM, os campos do ultrassom são ignorados.&lt;/p&gt;`,
+ v=&gt;{if(!v.d)return R('Idade gestacional','—','Informe a data.');const d=new Date(v.d+'T12:00:00'),now=new Date();now.setHours(12,0,0,0);
+  let dum=new Date(d);if(v.m==='usg')dum=new Date(d.getTime()-((v.sw*7)+v.sd)*864e5);
+  const days=Math.round((now-dum)/864e5),dpp=new Date(dum.getTime()+280*864e5);
+  if(days&lt;0)return R('Idade gestacional','—','A data está no futuro.');
+  const tri=days&lt;14*7?'1º trimestre':days&lt;28*7?'2º trimestre':'3º trimestre';
+  return R('Idade gestacional hoje',`${Math.floor(days/7)}s ${days%7}d`,tri,[['Data provável do parto',dpp.toLocaleDateString('pt-BR')],['DUM considerada',dum.toLocaleDateString('pt-BR')],['Dias de gestação',days]])},
+ 'Regra de Naegele (DPP = DUM + 280 dias)')};
+
+window.cDose=()=&gt;calcPage('Dose por peso','Para qualquer medicamento: informe a dose de referência que você usa. A calculadora não sugere medicamento nem dose.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('p','Peso (kg)',20)}${fld('mgkg','Dose (mg/kg por dose)',10)}${fld('x','Doses por dia',3)}${fld('max','Dose máxima por dose (mg, opcional)',0)}${fld('conc','Concentração (mg/mL, opcional)',0)}&lt;/div&gt;`,
+ v=&gt;{let dose=v.p*v.mgkg;const capped=v.max&gt;0&amp;&amp;dose&gt;v.max;if(capped)dose=v.max;const ml=v.conc&gt;0?dose/v.conc:NaN;
+  return R('Dose por tomada',`${f1(dose)} mg`,capped?'Limitada pela dose máxima informada.':'',[['Volume por tomada',isFinite(ml)?f1(ml,1)+' mL':'informe a concentração'],['Total por dia',`${f1(dose*v.x)} mg`]])},
+ 'cálculo aritmético a partir dos valores informados; confira sempre a bula e a literatura');
+
+window.cEscores=()=&gt;calcPage('Escores clínicos','Marque o que se aplica.',
+ `${sel('e','Escore',[['cha','CHA₂DS₂-VASc (FA)'],['curb','CURB-65 (pneumonia)']])}
+ &lt;div data-sc=&quot;cha&quot; class=&quot;form-sec&quot;&gt;${chk('icc','Insuficiência cardíaca')}${chk('has','Hipertensão')}${chk('dm','Diabetes')}${chk('avc','AVC/AIT/tromboembolismo prévio (+2)')}${chk('vasc','Doença vascular')}${sel('ida','Idade',[['0','&lt; 65'],['1','65–74'],['2','≥ 75']])}${sel('sx','Sexo',[['0','Masculino'],['1','Feminino']])}&lt;/div&gt;
+ &lt;div data-sc=&quot;curb&quot; class=&quot;form-sec&quot;&gt;${chk('conf','Confusão mental')}${chk('ur','Ureia &gt; 50 mg/dL (≈ BUN &gt; 19)')}${chk('fr','FR ≥ 30 irpm')}${chk('pa','PAS &lt; 90 ou PAD ≤ 60 mmHg')}${chk('i65','Idade ≥ 65 anos')}&lt;/div&gt;`,
+ v=&gt;{main.querySelectorAll('[data-sc]').forEach(e=&gt;e.hidden=e.dataset.sc!==v.e);
+  if(v.e==='cha'){const s=(v.icc?1:0)+(v.has?1:0)+(v.dm?1:0)+(v.avc?2:0)+(v.vasc?1:0)+num(v.ida)+num(v.sx);
+   return R('CHA₂DS₂-VASc',s,s===0?'Baixo risco':s===1?'Risco baixo a intermediário':'Risco aumentado de AVC',[['Pontos de sexo feminino',num(v.sx)?'incluídos (+1)':'—']])}
+  const s=(v.conf?1:0)+(v.ur?1:0)+(v.fr?1:0)+(v.pa?1:0)+(v.i65?1:0);
+  return R('CURB-65',s,s&lt;=1?'Baixo risco (mortalidade ~1,5%)':s===2?'Risco intermediário (~9%)':'Alto risco (15–40%)')},
+ 'Lip et al., Chest 2010 (CHA₂DS₂-VASc); Lim et al., Thorax 2003 (CURB-65)');
+
+window.cConv=()=&gt;calcPage('Conversões de unidades','Digite o valor e escolha a conversão.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('v','Valor',100)}${sel('t','Conversão',[['gli','Glicose mg/dL → mmol/L'],['gli2','Glicose mmol/L → mg/dL'],['col','Colesterol mg/dL → mmol/L'],['tg','Triglicerídeos mg/dL → mmol/L'],['cr','Creatinina mg/dL → µmol/L'],['tc','Temperatura °C → °F'],['tf','Temperatura °F → °C'],['lb','Peso lb → kg']])}&lt;/div&gt;`,
+ v=&gt;{const F={gli:[x=&gt;x/18.016,'mmol/L'],gli2:[x=&gt;x*18.016,'mg/dL'],col:[x=&gt;x/38.67,'mmol/L'],tg:[x=&gt;x/88.57,'mmol/L'],cr:[x=&gt;x*88.42,'µmol/L'],tc:[x=&gt;x*9/5+32,'°F'],tf:[x=&gt;(x-32)*5/9,'°C'],lb:[x=&gt;x*.4536,'kg']}[v.t];
+  return R('Resultado',`${f1(F[0](v.v),2)} &lt;span style=&quot;font-size:18px;opacity:.6&quot;&gt;${F[1]}&lt;/span&gt;`,'')},
+ 'fatores de conversão padrão (SI)');
+&lt;/script&gt;
+&lt;script&gt;/* Financeiro: meta do mês, PF x PJ, reajuste, equipamento (usa calcPage/fld/sel/chk/R de m-calc.js) */
+const BR=n=&gt;brl(n);
+
+window.fMeta=()=&gt;calcPage('Meta do mês','Quanto falta para bater o faturamento do mês e quantas consultas por dia isso exige.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('meta','Meta de faturamento (R$)',40000)}${fld('feito','Já faturado no mês (R$)',18000)}${fld('ticket','Valor médio por atendimento (R$)',300)}${fld('dias','Dias de atendimento que faltam',10)}${fld('faltas','Faltas esperadas (%)',10)}&lt;/div&gt;`,
+ v=&gt;{const falta=Math.max(0,v.meta-v.feito),cons=v.ticket&gt;0?falta/v.ticket:NaN,agend=cons/(1-v.faltas/100);
+  return R('Consultas que faltam',isFinite(cons)?Math.ceil(cons):'—',falta===0?'Meta batida. Parabéns!':`Faltam ${BR(falta)} para a meta.`,
+  [['Agendar (contando faltas)',isFinite(agend)?Math.ceil(agend):'—'],['Por dia de atendimento',v.dias&gt;0&amp;&amp;isFinite(agend)?f1(agend/v.dias,1):'—'],['Progresso',v.meta&gt;0?f1(Math.min(100,v.feito/v.meta*100),0)+'%':'—']])},
+ 'cálculo simples a partir dos seus números');
+
+/* IRPF mensal (tabela vigente desde mai/2025) + redutor da Lei 15.270/2025 (a partir de 2026) */
+function irpfMensal(base,redutor){
+  const T=[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]];
+  const [,a,d]=T.find(t=&gt;base&lt;=t[0]);let ir=Math.max(0,base*a-d);
+  if(redutor){if(base&lt;=5000)ir=0;else if(base&lt;=7350)ir=Math.max(0,ir-(978.62-0.133145*base))}
+  return ir;
+}
+function simplesIII(rbt12){
+  const F=[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]];
+  const [,a,d]=F.find(f=&gt;rbt12&lt;=f[0])||F[5];return rbt12&gt;0?(rbt12*a-d)/rbt12:0;
+}
+window.fPFPJ=()=&gt;calcPage('PF ou PJ: quanto você pagaria','Estimativa simplificada para comparar formatos. Confirme sempre com o seu contador.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('fat','Faturamento mensal (R$)',30000)}${fld('desp','Despesas do consultório (R$/mês)',8000)}${fld('iss','ISS do município (%)',3)}${fld('cont','Contador no PJ (R$/mês)',600)}&lt;/div&gt;${chk('red','Aplicar redutor do IR de 2026 (Lei 15.270/2025)')}`,
+ v=&gt;{
+  const teto=8475.55,inssPF=Math.min(v.fat-v.desp,teto)*.2;
+  const basePF=Math.max(0,v.fat-v.desp-inssPF);const irPF=irpfMensal(basePF,v.red);const issPF=0;
+  const liqPF=v.fat-v.desp-inssPF-irPF-issPF;
+  // Simples Anexo III com Fator R (pró-labore = 28% do faturamento)
+  const pro=v.fat*.28,inssPro=Math.min(pro,teto)*.11,irPro=irpfMensal(pro-inssPro,v.red);
+  const das=v.fat*simplesIII(v.fat*12);
+  const liqSN=v.fat-v.desp-das-inssPro-irPro-v.cont;
+  // Lucro presumido (serviços): IRPJ+CSLL sobre 32%, PIS 0,65%, COFINS 3%, ISS
+  const pres=v.fat*.32,irpj=pres*.15+Math.max(0,pres-20000)*.10,csll=pres*.09,pc=v.fat*.0365,iss=v.fat*v.iss/100;
+  const proLP=1621,cpp=proLP*.2,inssLP=proLP*.11;
+  const liqLP=v.fat-v.desp-irpj-csll-pc-iss-cpp-inssLP-v.cont;
+  const L=[['Pessoa física (carnê-leão)',liqPF],['PJ Simples (Anexo III, Fator R)',liqSN],['PJ Lucro Presumido',liqLP]].sort((a,b)=&gt;b[1]-a[1]);
+  return R('Formato com mais dinheiro no bolso',L[0][0],`Diferença para o segundo: ${BR(L[0][1]-L[1][1])} por mês`,L.map(([n,x])=&gt;[n,BR(x)+'/mês']))
+   +`&lt;p class=&quot;note&quot;&gt;Premissas: PF com livro-caixa e INSS 20% até o teto; Simples com pró-labore de 28% (Fator R) e alíquota efetiva do Anexo III; Presumido com pró-labore de um salário mínimo e ISS informado. Lucros acima de R$ 50 mil/mês distribuídos podem ter retenção de 10% a partir de 2026. Não considera ISS fixo de sociedade uniprofissional.&lt;/p&gt;`},
+ 'tabela mensal do IRPF (mai/2025), Lei 15.270/2025, LC 123/2006 (Anexo III); valores aproximados');
+
+window.fReajuste=()=&gt;calcPage('Simulador de reajuste','Quanto você ganha subindo o valor da consulta, mesmo que alguns pacientes não fiquem.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('p0','Valor atual (R$)',350)}${fld('p1','Novo valor (R$)',420)}${fld('n','Consultas particulares por mês',80)}${fld('perda','Pacientes que podem sair (%)',10)}&lt;/div&gt;`,
+ v=&gt;{const f0=v.p0*v.n,n1=v.n*(1-v.perda/100),f1v=v.p1*n1,emp=v.p1&gt;0?(1-v.p0/v.p1)*100:NaN;
+  return R('Diferença no mês',(f1v-f0&gt;=0?'+':'')+BR(f1v-f0),`Você só perde dinheiro se mais de ${f1(emp,0)}% dos pacientes saírem.`,[['Hoje',BR(f0)],['Depois do reajuste',BR(f1v)],['Consultas depois',f1(n1,0)],['No ano',BR((f1v-f0)*12)]])},
+ 'cálculo de elasticidade simples');
+
+window.fEquip=()=&gt;calcPage('Vale a pena comprar o equipamento?','Em quanto tempo ele se paga.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('custo','Valor do equipamento (R$)',60000)}${fld('preco','Cobrado por procedimento (R$)',400)}${fld('var','Custo por procedimento (R$)',60)}${fld('n','Procedimentos por mês',15)}${fld('fixo','Custo fixo mensal (manutenção etc.)',300)}&lt;/div&gt;`,
+ v=&gt;{const mc=(v.preco-v.var)*v.n-v.fixo,meses=mc&gt;0?v.custo/mc:Infinity,proc=v.preco-v.var&gt;0?Math.ceil(v.custo/(v.preco-v.var)):NaN;
+  return R('Tempo para se pagar',isFinite(meses)?`${f1(meses,1)} meses`:'não se paga',mc&gt;0?`Depois disso, sobra ${BR(mc)} por mês.`:'A margem mensal não cobre os custos.',[['Procedimentos para pagar',isFinite(proc)?proc:'—'],['Margem por procedimento',BR(v.preco-v.var)],['Lucro em 3 anos',BR(mc*36-v.custo)]])},
+ 'payback simples, sem juros');
+&lt;/script&gt;
+&lt;script&gt;/* Módulos com IA (Cloudflare Workers AI via /api/ai) + auxiliares */
+const ta=(k,l,ph='',rows=6)=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;a-${k}&quot;&gt;${l}&lt;/label&gt;&lt;textarea id=&quot;a-${k}&quot; data-a=&quot;${k}&quot; rows=&quot;${rows}&quot; placeholder=&quot;${esc(ph)}&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;`;
+const inp=(k,l,ph='',v='')=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;a-${k}&quot;&gt;${l}&lt;/label&gt;&lt;input id=&quot;a-${k}&quot; data-a=&quot;${k}&quot; placeholder=&quot;${esc(ph)}&quot; value=&quot;${esc(v)}&quot;&gt;&lt;/div&gt;`;
+const opt=(k,l,opts)=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;a-${k}&quot;&gt;${l}&lt;/label&gt;&lt;select id=&quot;a-${k}&quot; data-a=&quot;${k}&quot;&gt;${opts.map(o=&gt;`&lt;option&gt;${esc(o)}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/div&gt;`;
+function vals(root){const v={};root.querySelectorAll('[data-a]').forEach(i=&gt;v[i.dataset.a]=i.value.trim());return v}
+
+/* página padrão: formulário + botão + resultado */
+function aiPage(title,sub,fields,task,o={}){
+  main.innerHTML=head(title,sub)+`&lt;form class=&quot;card form-sec aiform noprint&quot; id=&quot;aif&quot;&gt;${fields}&lt;div class=&quot;airow&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;${o.btn||'Gerar'}&lt;/button&gt;${o.extra||''}&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;${o.hint||'Não coloque nome, CPF ou outros dados que identifiquem o paciente.'}&lt;/p&gt;&lt;/form&gt;${aiBox('aio')}&lt;/div&gt;`;
+  const f=$('#aif'),out=$('#aio');
+  f.addEventListener('submit',async e=&gt;{e.preventDefault();const v=o.collect?await o.collect(f):vals(f);if(!v)return;
+    const b=f.querySelector('[type=submit]');b.disabled=true;aiLoading(out,o.loading);
+    try{const j=await ai(task,v);aiResult(out,j.text,{print:o.print});o.after&amp;&amp;o.after(j,out)}catch(err){aiError(out,err)}finally{b.disabled=false}});
+  o.init&amp;&amp;o.init(f);
+}
+
+/* ---------- 1. Consulta IA ---------- */
+/* áudio -&gt; PCM 16 kHz mono -&gt; trechos WAV de 30 s -&gt; /api/ai (stt) em paralelo */
+async function toChunks(blob,sec=30){
+  const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();
+  const buf=await new Promise((ok,no)=&gt;{blob.arrayBuffer().then(ab=&gt;{const p=ac.decodeAudioData(ab,ok,no);if(p&amp;&amp;p.then)p.then(ok,no)},no)});
+  ac.close&amp;&amp;ac.close();
+  const n=Math.ceil(buf.duration*16000);const oc=new OfflineAudioContext(1,n,16000);const src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();
+  const pcm=(await oc.startRendering()).getChannelData(0);const per=sec*16000,out=[];
+  for(let i=0;i&lt;pcm.length;i+=per){const sl=pcm.subarray(i,i+per);if(sl.length&lt;16000*0.8)break;out.push(wav(sl))}
+  return out;
+}
+function wav(f){const b=new ArrayBuffer(44+f.length*2),v=new DataView(b),w=(o,s)=&gt;[...s].forEach((c,i)=&gt;v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+f.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,f.length*2,true);
+  for(let i=0;i&lt;f.length;i++){const x=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,x&lt;0?x*0x8000:x*0x7fff,true)}
+  let s='';const u=new Uint8Array(b);for(let i=0;i&lt;u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+async function transcribe(blob,onp){
+  const parts=await toChunks(blob);if(!parts.length)throw new Error('A gravação ficou curta demais.');
+  const res=new Array(parts.length);let done=0,next=0;
+  const worker=async()=&gt;{while(next&lt;parts.length){const i=next++;let t=2;while(t--){try{res[i]=(await ai('stt',{audio:parts[i]})).text;break}catch(e){if(!t)throw e}}onp(++done,parts.length)}};
+  await Promise.all([worker(),worker(),worker()]);
+  return res.filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+}
+window.mConsulta=p=&gt;{
+  let rec=null,chunks=[],t0=0,tick=null;
+  aiPage('Consulta IA','Grave a consulta (com o consentimento do paciente) ou cole suas anotações. A IA devolve a evolução em SOAP, as orientações ao paciente e os documentos sugeridos. O áudio não é guardado.',
+  `&lt;div class=&quot;recbox&quot;&gt;&lt;button class=&quot;recbtn&quot; type=&quot;button&quot; id=&quot;recB&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span id=&quot;recL&quot;&gt;Gravar consulta&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;rect&quot; id=&quot;recT&quot;&gt;00:00&lt;/div&gt;&lt;/div&gt;
+   &lt;p class=&quot;hint&quot; id=&quot;recS&quot;&gt;Toque para gravar. Toque de novo para parar: a transcrição aparece abaixo e a documentação é gerada.&lt;/p&gt;
+   ${ta('texto','Transcrição e anotações (pode editar)','Ex.: Paciente 54 anos, refere cefaleia há 2 semanas…',7)}`,
+  'consulta',{btn:'Gerar documentação',print:true,loading:'Organizando a consulta…',
+   hint:'Peça autorização ao paciente antes de gravar. Revise tudo antes de colar no prontuário.',
+   collect:async f=&gt;{const v=vals(f);if(!v.texto){toast('Grave ou escreva algo antes');return null}return v},
+   init:f=&gt;{const B=$('#recB'),L=$('#recL'),T=$('#recT'),S=$('#recS'),X=$('#a-texto');
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){B.disabled=true;S.textContent='Este navegador não grava áudio. Use a caixa de texto (o teclado do celular tem ditado).';return}
+    B.onclick=async()=&gt;{
+      if(rec&amp;&amp;rec.state==='recording'){rec.stop();return}
+      try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});chunks=[];
+        const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=&gt;MediaRecorder.isTypeSupported?.(m))||'';
+        rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined);
+        rec.ondataavailable=e=&gt;e.data.size&amp;&amp;chunks.push(e.data);
+        rec.onstop=async()=&gt;{st.getTracks().forEach(x=&gt;x.stop());clearInterval(tick);B.setAttribute('aria-pressed','false');L.textContent='Gravar de novo';B.disabled=true;
+          S.textContent='Preparando o áudio…';
+          try{const txt=await transcribe(new Blob(chunks,{type:rec.mimeType||'audio/webm'}),(d,n)=&gt;S.textContent=`Transcrevendo… ${Math.round(d/n*100)}%`);
+            if(!txt)throw new Error('Não consegui entender o áudio. Tente gravar mais perto do microfone.');
+            X.value=(X.value?X.value+'\n\n':'')+txt;S.textContent='Transcrição pronta. Gerando a documentação…';f.requestSubmit()}
+          catch(e){S.textContent=e.message||'Não consegui transcrever. Tente de novo.'}finally{B.disabled=false;chunks=[]}};
+        rec.start(1000);t0=Date.now();B.setAttribute('aria-pressed','true');L.textContent='Parar e gerar';S.textContent='Gravando…';
+        tick=setInterval(()=&gt;{const s=Math.floor((Date.now()-t0)/1000);T.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s&gt;=3600)rec.stop()},500);
+      }catch{S.textContent='Sem acesso ao microfone. Libere a permissão no navegador.'}
+    }}});
+};
+
+/* ---------- 2. Documentos com IA ---------- */
+window.mDocIA=p=&gt;aiPage('Escrever documento com IA','Diga o que precisa e a IA redige no padrão formal. Os campos do paciente ficam entre colchetes para você completar.',
+ `${opt('tipo','Documento',['Relatório médico','Laudo','Justificativa para convênio (OPME/procedimento)','Termo de consentimento livre e esclarecido','Encaminhamento','Declaração','Carta para outro médico','Recusa de procedimento'])}${ta('contexto','O que precisa constar','Ex.: justificar ressonância de joelho para convênio, dor há 3 meses, falha do tratamento conservador…')}`,
+ 'doc',{print:true});
+
+/* ---------- 4. Radar Médico ---------- */
+window.mRadar=p=&gt;aiPage('Novidades da sua especialidade','A IA busca no PubMed os estudos dos últimos 90 dias e resume o que muda na prática.',
+ `&lt;div class=&quot;grid2&quot;&gt;${inp('especialidade','Especialidade','',p.especialidade||'')}${inp('tema','Tema (opcional)','Ex.: insuficiência cardíaca, GLP-1')}&lt;/div&gt;`,
+ 'radar',{btn:'Buscar novidades',loading:'Buscando no PubMed e resumindo…',hint:'Fonte: PubMed (NCBI). Confira o artigo original antes de mudar condutas.',
+  after:(j,out)=&gt;{if(j.links){const d=document.createElement('div');d.className='card';d.style.marginTop='12px';d.innerHTML=`&lt;div class=&quot;eyebrow&quot;&gt;Artigos usados&lt;/div&gt;&lt;ul style=&quot;margin:10px 0 0;padding-left:18px&quot;&gt;${j.links.map(l=&gt;`&lt;li&gt;&lt;a href=&quot;${l}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${l.replace('https://','')}&lt;/a&gt;&lt;/li&gt;`).join('')}&lt;/ul&gt;&lt;p class=&quot;hint&quot;&gt;Busca: ${esc(j.busca||'')}&lt;/p&gt;`;out.append(d)}}});
+
+window.mArtigo=p=&gt;aiPage('Resumir artigo','Cole o texto do artigo (ou só o resumo) e receba uma leitura crítica pronta.',
+ `${ta('texto','Texto do artigo','Cole aqui o abstract ou o artigo completo',10)}&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;pdfi&quot;&gt;Ou envie o PDF&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;pdfi&quot; accept=&quot;application/pdf&quot;&gt;&lt;/div&gt;`,
+ 'artigo',{btn:'Resumir',hint:'Artigos muito longos são cortados nas primeiras páginas.',init:f=&gt;{$('#pdfi').onchange=async e=&gt;{const file=e.target.files[0];if(!file)return;toast('Lendo o PDF…');
+   try{const t=await pdfText(file);$('#a-texto').value=t.slice(0,16000);toast('PDF carregado')}catch{toast('Não consegui ler esse PDF. Cole o texto.')}}}});
+
+async function pdfText(file){
+  if(!window.pdfjsLib){await new Promise((ok,no)=&gt;{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let t='';
+  for(let i=1;i&lt;=Math.min(doc.numPages,15);i++){const pg=await doc.getPage(i);const c=await pg.getTextContent();t+=c.items.map(x=&gt;x.str).join(' ')+'\n'}
+  return t;
+}
+
+window.mRevisao=p=&gt;aiPage('Revisão para prova','Resumo do essencial, questões comentadas e pegadinhas sobre qualquer tema.',
+ `${inp('tema','Tema','Ex.: manejo da cetoacidose diabética')}${opt('nivel','Nível',['Residência','Título de especialista','Atualização'])}`,'revisao',{btn:'Montar revisão',print:true});
+
+/* ---------- 6. Auditor de Convênios ---------- */
+window.mGlosas=p=&gt;aiPage('Glosas e recurso','Cole o demonstrativo de pagamento ou a lista de glosas (ou envie o PDF). Você recebe o resumo por motivo, o que corrigir e o recurso pronto.',
+ `${ta('texto','Demonstrativo / glosas','Cole aqui as linhas do demonstrativo (guia, procedimento, valor, código e motivo da glosa)',10)}&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;pdfi&quot;&gt;Ou envie o PDF do demonstrativo&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;pdfi&quot; accept=&quot;application/pdf&quot;&gt;&lt;/div&gt;`,
+ 'glosas',{btn:'Analisar glosas',print:true,hint:'Antes de colar, apague nomes e carteirinhas de pacientes.',init:f=&gt;{$('#pdfi').onchange=async e=&gt;{const file=e.target.files[0];if(!file)return;toast('Lendo o PDF…');try{$('#a-texto').value=(await pdfText(file)).slice(0,14000);toast('PDF carregado')}catch{toast('Não consegui ler esse PDF.')}}}});
+
+window.mReceber=()=&gt;{
+  const L=ls.get('axl_receber',[]);
+  main.innerHTML=head('A receber dos convênios','Anote o que foi faturado e quando deve cair. Fica salvo só neste aparelho.')+`&lt;form class=&quot;card form-sec&quot; id=&quot;rf&quot;&gt;&lt;div class=&quot;grid3&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;r-c&quot;&gt;Convênio&lt;/label&gt;&lt;input id=&quot;r-c&quot; required&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;r-v&quot;&gt;Valor (R$)&lt;/label&gt;&lt;input id=&quot;r-v&quot; inputmode=&quot;decimal&quot; required&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;r-d&quot;&gt;Previsão de pagamento&lt;/label&gt;&lt;input id=&quot;r-d&quot; type=&quot;date&quot; required&gt;&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Adicionar&lt;/button&gt;&lt;/form&gt;&lt;div id=&quot;rl&quot; style=&quot;margin:16px 0 48px&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const draw=()=&gt;{const hoje=new Date().toISOString().slice(0,10);L.sort((a,b)=&gt;a.d.localeCompare(b.d));
+    const ab=L.filter(x=&gt;!x.ok),tot=ab.reduce((s,x)=&gt;s+x.v,0),atr=ab.filter(x=&gt;x.d&lt;hoje);
+    $('#rl').innerHTML=`&lt;div class=&quot;res&quot; style=&quot;position:static;margin-bottom:14px&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Dinheiro parado&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${brl(tot)}&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;${atr.length?`${atr.length} pagamento(s) atrasado(s): ${brl(atr.reduce((s,x)=&gt;s+x.v,0))}`:'Nada atrasado.'}&lt;/p&gt;&lt;/div&gt;`+
+     (L.length?L.map((x,i)=&gt;`&lt;div class=&quot;card rrow${x.ok?' done':''}${!x.ok&amp;&amp;x.d&lt;hoje?' late':''}&quot;&gt;&lt;div&gt;&lt;b&gt;${esc(x.c)}&lt;/b&gt;&lt;small&gt;${new Date(x.d+'T12:00').toLocaleDateString('pt-BR')}${!x.ok&amp;&amp;x.d&lt;hoje?' · atrasado':''}&lt;/small&gt;&lt;/div&gt;&lt;b&gt;${brl2(x.v)}&lt;/b&gt;&lt;div class=&quot;airow&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-ok=&quot;${i}&quot;&gt;${x.ok?'Desfazer':'Recebido'}&lt;/button&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-del=&quot;${i}&quot; aria-label=&quot;Remover&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(''):'&lt;p class=&quot;muted&quot;&gt;Nenhum lançamento ainda.&lt;/p&gt;')};
+  $('#rf').onsubmit=e=&gt;{e.preventDefault();L.push({c:$('#r-c').value.trim(),v:num($('#r-v').value),d:$('#r-d').value,ok:false});ls.set('axl_receber',L);e.target.reset();draw()};
+  $('#rl').onclick=e=&gt;{const o=e.target.closest('[data-ok]'),d=e.target.closest('[data-del]');if(o){L[+o.dataset.ok].ok=!L[+o.dataset.ok].ok}else if(d){L.splice(+d.dataset.del,1)}else return;ls.set('axl_receber',L);draw()};
+  draw();
+};
+
+/* ---------- 7. Estúdio de Marketing Ético ---------- */
+window.mPosts=p=&gt;aiPage('Ideias de posts','Descreva o que quer comunicar e receba 5 ideias com roteiro, legenda e chamada, dentro das regras do CFM.',
+ `${ta('pedido','O que você quer comunicar','Ex.: explicar quando a dor no peito é emergência, para público leigo',4)}${opt('formato','Formato',['Carrossel','Reels (roteiro de vídeo)','Post único','Stories'])}`,'posts',{btn:'Gerar ideias'});
+window.mCFM=p=&gt;aiPage('Verificador CFM','Cole o texto do post ou anúncio. A IA aponta os riscos pela Resolução CFM 2.336/2023 e devolve uma versão segura.',
+ ta('texto','Texto do post / anúncio','Cole a legenda, o texto dos slides ou do anúncio',8),'cfm',{btn:'Verificar'});
+window.mAval=p=&gt;aiPage('Responder avaliação','Respostas para Google e Doctoralia que não confirmam que a pessoa é paciente (sigilo e LGPD).',
+ `${ta('texto','Avaliação recebida','Cole o texto da avaliação',5)}&lt;div class=&quot;grid2&quot;&gt;${opt('nota','Nota',['5','4','3','2','1'])}${opt('tom','Tom',['Acolhedor','Formal','Breve'])}&lt;/div&gt;`,'aval',{btn:'Escrever resposta'});
+
+const DATAS=[['01','Janeiro Branco (saúde mental) · Janeiro Roxo (hanseníase)',[['04','Dia Mundial do Braille'],['20','Dia do Farmacêutico'],['30','Dia Mundial de Combate à Hanseníase (último domingo)']]],
+ ['02','Fevereiro Roxo e Laranja (lúpus, Alzheimer, fibromialgia e leucemia)',[['04','Dia Mundial do Câncer'],['28','Dia das Doenças Raras (último dia)']]],
+ ['03','Março Lilás (câncer de colo do útero) · Março Azul-Marinho (câncer colorretal)',[['08','Dia da Mulher'],['21','Dia da Síndrome de Down'],['24','Dia Mundial da Tuberculose'],['2ª qui','Dia Mundial do Rim']]],
+ ['04','Abril Azul (autismo) · Abril Verde (segurança no trabalho)',[['02','Dia da Conscientização do Autismo'],['07','Dia Mundial da Saúde'],['11','Dia do Parkinson']]],
+ ['05','Maio Amarelo (trânsito) · Maio Roxo (doenças inflamatórias intestinais)',[['05','Dia da Higiene das Mãos'],['17','Dia Mundial da Hipertensão'],['31','Dia Mundial sem Tabaco']]],
+ ['06','Junho Vermelho (doação de sangue) · Junho Laranja (anemia e leucemia)',[['14','Dia do Doador de Sangue']]],
+ ['07','Julho Amarelo (hepatites) · Julho Verde (câncer de cabeça e pescoço)',[['28','Dia Mundial das Hepatites']]],
+ ['08','Agosto Dourado (aleitamento) · Agosto Lilás',[['1ª semana','Semana Mundial do Aleitamento']]],
+ ['09','Setembro Amarelo (prevenção do suicídio) · Setembro Verde (doação de órgãos)',[['10','Dia de Prevenção do Suicídio'],['21','Dia do Alzheimer'],['29','Dia Mundial do Coração']]],
+ ['10','Outubro Rosa (câncer de mama)',[['10','Dia Mundial da Saúde Mental'],['18','Dia do Médico'],['20','Dia Mundial da Osteoporose']]],
+ ['11','Novembro Azul (saúde do homem) · Novembro Roxo (prematuridade)',[['14','Dia Mundial do Diabetes'],['17','Dia Mundial da Prematuridade']]],
+ ['12','Dezembro Vermelho (HIV/aids) · Dezembro Laranja (câncer de pele)',[['01','Dia Mundial de Luta contra a Aids']]]];
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+window.mDatas=()=&gt;{const m=new Date().getMonth();const ord=[...DATAS.slice(m),...DATAS.slice(0,m)];
+  main.innerHTML=head('Datas da saúde','Campanhas e datas para planejar o conteúdo. Começa pelo mês atual.')+`&lt;div class=&quot;scr&quot;&gt;${ord.map(([n,camp,ds],i)=&gt;`&lt;div class=&quot;card&quot;${i===0?' style=&quot;border-color:var(--sage-d)&quot;':''}&gt;&lt;div class=&quot;top&quot;&gt;&lt;h3&gt;${MES[+n-1]}${i===0?' · agora':''}&lt;/h3&gt;&lt;a class=&quot;btn ghost sm&quot; href=&quot;#/estudio/posts&quot;&gt;Criar post&lt;/a&gt;&lt;/div&gt;&lt;p class=&quot;muted&quot; style=&quot;margin-bottom:8px&quot;&gt;${camp}&lt;/p&gt;${ds.map(([d,t])=&gt;`&lt;div class=&quot;row2&quot;&gt;&lt;b&gt;${d}&lt;/b&gt;&lt;span&gt;${t}&lt;/span&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`};
+
+/* ---------- 8. Central da Secretária (IA) ---------- */
+const CEN=['Paciente irritado porque o médico atrasou 1 hora','Paciente pedindo desconto na consulta particular','Paciente querendo encaixe para hoje com a agenda cheia','Paciente pedindo resultado de exame pelo WhatsApp','Paciente que quer remarcar pela terceira vez','Paciente perguntando se o convênio cobre um procedimento','Paciente que ainda não decidiu se marca (está comparando preços)'];
+window.mTreino=p=&gt;{
+  let msgs=[],cen=CEN[0];
+  main.innerHTML=head('Treino com paciente difícil','A IA faz o papel do paciente, como no WhatsApp. Responda como a secretária. Quando terminar, escreva FIM para receber nota e dicas.')+`&lt;div class=&quot;card form-sec&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;tc&quot;&gt;Cenário&lt;/label&gt;&lt;select id=&quot;tc&quot;&gt;${CEN.map(c=&gt;`&lt;option&gt;${c}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/div&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; id=&quot;tgo&quot; style=&quot;justify-self:start&quot;&gt;Começar treino&lt;/button&gt;&lt;/div&gt;
+   &lt;div class=&quot;chatbox&quot; id=&quot;chat&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;form class=&quot;chatin&quot; id=&quot;cf&quot; hidden&gt;&lt;input id=&quot;cm&quot; placeholder=&quot;Sua resposta como secretária…&quot; autocomplete=&quot;off&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; type=&quot;button&quot; id=&quot;cfim&quot;&gt;FIM&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;`;
+  const C=$('#chat'),draw=()=&gt;{C.innerHTML=msgs.map(m=&gt;`&lt;div class=&quot;bub ${m.role==='assistant'?'pt':'me'}&quot;&gt;${m.role==='assistant'?md(m.content):esc(m.content)}&lt;/div&gt;`).join('');C.scrollTop=C.scrollHeight};
+  const send=async()=&gt;{const w=document.createElement('div');w.className='bub pt';w.innerHTML='&lt;span class=&quot;spin&quot;&gt;&lt;/span&gt;';C.append(w);
+    try{const j=await ai('treino',{cenario:cen,msgs});msgs.push({role:'assistant',content:j.text})}catch(e){msgs.push({role:'assistant',content:'('+e.message+')'})}draw()};
+  $('#tgo').onclick=()=&gt;{cen=$('#tc').value;msgs=[];$('#cf').hidden=false;$('#tgo').textContent='Recomeçar';draw();send()};
+  $('#cf').onsubmit=e=&gt;{e.preventDefault();const v=$('#cm').value.trim();if(!v)return;msgs.push({role:'user',content:v});$('#cm').value='';draw();send()};
+  $('#cfim').onclick=()=&gt;{msgs.push({role:'user',content:'FIM'});draw();send()};
+};
+window.mMsg=p=&gt;aiPage('Mensagem difícil','Descreva a situação e receba a mensagem pronta para o WhatsApp.',
+ `${ta('situacao','Situação','Ex.: avisar que o médico teve uma emergência e a consulta de amanhã precisa ser remarcada',4)}${opt('tom','Tom',['Acolhedor','Formal','Direto'])}`,'msg',{btn:'Escrever mensagem'});
+
+/* ---------- 9. Escudo Jurídico (IA) ---------- */
+window.mPosso=p=&gt;aiPage('Posso fazer isso?','Tire dúvidas sobre publicidade médica, telemedicina, LGPD e relação com o paciente.',
+ ta('pergunta','Sua dúvida','Ex.: posso postar foto de antes e depois de um paciente no Instagram?',4),'posso',{btn:'Perguntar',hint:'Orientação geral. Para casos concretos, consulte um advogado.'});
+
+/* ---------- 10. Vida do Médico (IA) ---------- */
+window.vCardapio=p=&gt;aiPage('Cardápio da semana','Cardápio simples para a sua rotina, incluindo o que levar para o plantão.',
+ `${opt('objetivo','Objetivo',['Comer melhor sem complicar','Perder peso com saúde','Ganhar massa muscular','Mais energia nos plantões'])}${inp('rotina','Rotina','Ex.: consultório 8h–18h, 2 plantões noturnos por semana')}${inp('restricoes','Restrições ou preferências','Ex.: sem lactose, não gosto de peixe')}`,'cardapio',{btn:'Montar cardápio',print:true,hint:'Sugestão geral. Com alguma condição de saúde, procure um nutricionista.'});
+window.vTreino=p=&gt;aiPage('Corrida e treino','Plano de 4 semanas que cabe na sua agenda e se ajusta nas semanas de plantão.',
+ `&lt;div class=&quot;grid2&quot;&gt;${opt('modalidade','Modalidade',['Corrida','Musculação','Corrida + musculação','Caminhada','Treino em casa (sem equipamento)'])}${opt('nivel','Nível',['Iniciante','Intermediário','Avançado'])}&lt;/div&gt;${inp('objetivo','Objetivo','Ex.: correr 5 km, voltar a treinar, prova de 10 km')}${inp('dias','Dias e tempo','Ex.: 3 vezes por semana, 40 minutos')}`,'fisico',{btn:'Montar plano',print:true});
+&lt;/script&gt;
+&lt;script&gt;/* Vida do Médico: plantões, sono, pausa, liberdade financeira (sem IA) */
+window.vPlantoes=()=&gt;{
+  const L=ls.get('axl_plantoes',[]);const hoje=new Date().toISOString().slice(0,10);
+  main.innerHTML=head('Plantões','Controle seus plantões, quanto vai receber e quanto já recebeu. Fica salvo só neste aparelho.')+`&lt;form class=&quot;card form-sec&quot; id=&quot;pf&quot;&gt;&lt;div class=&quot;grid3&quot;&gt;
+   &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p-d&quot;&gt;Data&lt;/label&gt;&lt;input id=&quot;p-d&quot; type=&quot;date&quot; value=&quot;${hoje}&quot; required&gt;&lt;/div&gt;
+   &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p-l&quot;&gt;Local&lt;/label&gt;&lt;input id=&quot;p-l&quot; placeholder=&quot;Hospital / UPA&quot; required&gt;&lt;/div&gt;
+   &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p-h&quot;&gt;Horas&lt;/label&gt;&lt;input id=&quot;p-h&quot; inputmode=&quot;decimal&quot; value=&quot;12&quot; required&gt;&lt;/div&gt;
+   &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p-v&quot;&gt;Valor (R$)&lt;/label&gt;&lt;input id=&quot;p-v&quot; inputmode=&quot;decimal&quot; required&gt;&lt;/div&gt;
+   &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p-pg&quot;&gt;Previsão de pagamento&lt;/label&gt;&lt;input id=&quot;p-pg&quot; type=&quot;date&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;button class=&quot;btn&quot; type=&quot;submit&quot; style=&quot;justify-self:start&quot;&gt;Adicionar plantão&lt;/button&gt;&lt;/form&gt;&lt;div id=&quot;pl&quot; style=&quot;margin:16px 0 48px&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const draw=()=&gt;{L.sort((a,b)=&gt;b.d.localeCompare(a.d));const mes=hoje.slice(0,7),dm=L.filter(x=&gt;x.d.startsWith(mes));
+    const aR=L.filter(x=&gt;!x.ok),h=dm.reduce((s,x)=&gt;s+x.h,0);
+    $('#pl').innerHTML=`&lt;div class=&quot;res&quot; style=&quot;position:static;margin-bottom:14px&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Este mês&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${brl(dm.reduce((s,x)=&gt;s+x.v,0))}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Plantões / horas&lt;/span&gt;&lt;b&gt;${dm.length} / ${f1(h,0)}h&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Valor médio por hora&lt;/span&gt;&lt;b&gt;${h?brl2(dm.reduce((s,x)=&gt;s+x.v,0)/h):'—'}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;A receber (total)&lt;/span&gt;&lt;b&gt;${brl(aR.reduce((s,x)=&gt;s+x.v,0))}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Horas nos últimos 7 dias&lt;/span&gt;&lt;b&gt;${f1(L.filter(x=&gt;(new Date(hoje)-new Date(x.d))/864e5&lt;7&amp;&amp;x.d&lt;=hoje).reduce((s,x)=&gt;s+x.h,0),0)}h&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`+
+     (L.length?L.map((x,i)=&gt;`&lt;div class=&quot;card rrow${x.ok?' done':''}${!x.ok&amp;&amp;x.pg&amp;&amp;x.pg&lt;hoje?' late':''}&quot;&gt;&lt;div&gt;&lt;b&gt;${esc(x.l)}&lt;/b&gt;&lt;small&gt;${new Date(x.d+'T12:00').toLocaleDateString('pt-BR')} · ${f1(x.h,0)}h${x.pg&amp;&amp;!x.ok?` · paga em ${new Date(x.pg+'T12:00').toLocaleDateString('pt-BR')}`:''}&lt;/small&gt;&lt;/div&gt;&lt;b&gt;${brl2(x.v)}&lt;/b&gt;&lt;div class=&quot;airow&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-ok=&quot;${i}&quot;&gt;${x.ok?'Desfazer':'Recebido'}&lt;/button&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-del=&quot;${i}&quot; aria-label=&quot;Remover&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(''):'&lt;p class=&quot;muted&quot;&gt;Nenhum plantão ainda.&lt;/p&gt;')};
+  $('#pf').onsubmit=e=&gt;{e.preventDefault();L.push({d:$('#p-d').value,l:$('#p-l').value.trim(),h:num($('#p-h').value),v:num($('#p-v').value),pg:$('#p-pg').value,ok:false});ls.set('axl_plantoes',L);$('#p-l').value='';$('#p-v').value='';draw()};
+  $('#pl').onclick=e=&gt;{const o=e.target.closest('[data-ok]'),d=e.target.closest('[data-del]');if(o)L[+o.dataset.ok].ok=!L[+o.dataset.ok].ok;else if(d)L.splice(+d.dataset.del,1);else return;ls.set('axl_plantoes',L);draw()};
+  draw();
+};
+
+window.vSono=()=&gt;{
+  main.innerHTML=head('Sono e plantão','Guia prático para dormir melhor antes e depois do plantão noturno, e calculadora de horário.')+`&lt;div class=&quot;split&quot;&gt;&lt;div class=&quot;card form-sec&quot;&gt;
+   &lt;div class=&quot;grid2&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;s-a&quot;&gt;Acordar às&lt;/label&gt;&lt;input id=&quot;s-a&quot; type=&quot;time&quot; value=&quot;06:30&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;s-f&quot;&gt;Ou: plantão termina às&lt;/label&gt;&lt;input id=&quot;s-f&quot; type=&quot;time&quot; value=&quot;07:00&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;p class=&quot;hint&quot;&gt;Ciclos de sono de cerca de 90 minutos, mais 15 minutos para adormecer.&lt;/p&gt;&lt;/div&gt;&lt;aside class=&quot;res&quot; id=&quot;sr&quot;&gt;&lt;/aside&gt;&lt;/div&gt;
+   &lt;div class=&quot;scr&quot;&gt;${[
+    ['Antes do plantão noturno','Cochilo de 90 minutos no fim da tarde (por volta das 16h–18h).\nCafeína só no início do plantão; evite depois das 3h da manhã.\nRefeição leve antes de sair.'],
+    ['Durante o plantão','Se puder, cochilo de 20 a 25 minutos entre 2h e 4h (não passe de 30 para não acordar grogue).\nLuz forte nas primeiras horas, mais fraca perto do fim.\nÁgua e lanche com proteína em vez de doce.'],
+    ['Depois do plantão','Óculos escuros na volta para casa, para o cérebro não &quot;acordar&quot;.\nDurma logo ao chegar, por no máximo 4 a 5 horas, e levante.\nQuarto escuro, frio e sem celular. À noite, durma no horário normal para voltar ao ritmo.'],
+    ['Se dirigir depois do plantão','Sono ao volante é tão perigoso quanto álcool. Se estiver bocejando ou piscando pesado, cochile 20 minutos antes de dirigir ou use transporte por aplicativo.']
+   ].map(([t,x])=&gt;`&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;top&quot;&gt;&lt;h3&gt;${t}&lt;/h3&gt;&lt;/div&gt;&lt;p&gt;${x}&lt;/p&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`;
+  const hm=v=&gt;{const [h,m]=v.split(':').map(Number);return h*60+m},fmt=m=&gt;{m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+  const run=()=&gt;{const a=hm($('#s-a').value||'06:30'),f=hm($('#s-f').value||'07:00');
+    $('#sr').innerHTML=`&lt;div class=&quot;lbl&quot;&gt;Para acordar às ${fmt(a)}, deite às&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;${fmt(a-6*90-15)}&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;ou ${fmt(a-5*90-15)} (5 ciclos) · ${fmt(a-4*90-15)} (4 ciclos)&lt;/p&gt;&lt;div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Pós-plantão: dormir até&lt;/span&gt;&lt;b&gt;${fmt(f+45+3*90)}&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;Cochilo curto pós-plantão&lt;/span&gt;&lt;b&gt;até ${fmt(f+45+90)}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;`};
+  main.addEventListener('input',run);run();
+};
+
+window.vPausa=()=&gt;{
+  main.innerHTML=head('Pausa de 3 minutos','Respiração guiada para entre um paciente e outro. Siga o círculo.')+`&lt;div class=&quot;card pausa&quot;&gt;&lt;div class=&quot;breath&quot; id=&quot;br&quot;&gt;&lt;span id=&quot;bt&quot;&gt;Toque em começar&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;airow&quot; style=&quot;justify-content:center&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; id=&quot;bgo&quot;&gt;Começar&lt;/button&gt;${'&lt;select id=&quot;bm&quot; aria-label=&quot;Ritmo&quot; style=&quot;width:auto&quot;&gt;&lt;option value=&quot;4,4,4,4&quot;&gt;Respiração quadrada (4-4-4-4)&lt;/option&gt;&lt;option value=&quot;4,7,8,0&quot;&gt;Relaxar (4-7-8)&lt;/option&gt;&lt;option value=&quot;5,0,5,0&quot;&gt;Coerência (5-5)&lt;/option&gt;&lt;/select&gt;'}&lt;/div&gt;&lt;p class=&quot;muted&quot; id=&quot;bc&quot; style=&quot;text-align:center&quot;&gt;3:00&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
+  let on=false,tm=[];const B=$('#br'),T=$('#bt'),C=$('#bc'),G=$('#bgo');
+  const stop=()=&gt;{on=false;tm.forEach(clearTimeout);tm=[];B.style.transform='scale(.6)';T.textContent='Pronto. Bom atendimento!';G.textContent='Começar';};
+  G.onclick=()=&gt;{if(on){stop();return}on=true;G.textContent='Parar';const [i,h1,e,h2]=$('#bm').value.split(',').map(Number);const end=Date.now()+180000;
+    const step=()=&gt;{if(!on)return;if(Date.now()&gt;=end){stop();return}
+      const seq=[['Inspire',i,'scale(1)'],['Segure',h1,null],['Expire',e,'scale(.6)'],['Segure',h2,null]].filter(s=&gt;s[1]&gt;0);let t=0;
+      seq.forEach(([lbl,s,tr])=&gt;{tm.push(setTimeout(()=&gt;{if(!on)return;T.textContent=lbl;if(tr){B.style.transition=`transform ${s}s ease-in-out`;B.style.transform=tr}},t*1000));t+=s});
+      tm.push(setTimeout(step,t*1000))};
+    const clk=()=&gt;{if(!on)return;const r=Math.max(0,Math.ceil((end-Date.now())/1000));C.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;tm.push(setTimeout(clk,500))};
+    step();clk()};
+  addEventListener('hashchange',stop,{once:true});
+};
+
+window.vFuturo=()=&gt;calcPage('Liberdade financeira','Quanto você precisa juntar para viver de renda e em quanto tempo chega lá.',
+ `&lt;div class=&quot;grid2&quot;&gt;${fld('gasto','Gasto mensal desejado (R$)',25000)}${fld('tem','Já investido (R$)',300000)}${fld('aporte','Investe por mês (R$)',10000)}${fld('juros','Rendimento real ao ano (%, acima da inflação)',5)}${fld('saque','Taxa de retirada segura (%/ano)',4)}${fld('idade','Sua idade',38)}&lt;/div&gt;`,
+ v=&gt;{const alvo=v.gasto*12/(v.saque/100),r=Math.pow(1+v.juros/100,1/12)-1;let s=v.tem,m=0;
+  while(s&lt;alvo&amp;&amp;m&lt;720){s=s*(1+r)+v.aporte;m++}
+  const ok=m&lt;720;
+  return R('Patrimônio necessário',brl(alvo),ok?`Você chega lá em ${f1(m/12,1)} anos, com ${f1(v.idade+m/12,0)} anos de idade.`:'Com esses números, não chega em 60 anos. Aumente o aporte.',
+   [['Progresso hoje',f1(Math.min(100,v.tem/alvo*100),0)+'%'],['Renda passiva hoje',brl(v.tem*v.saque/100/12)+'/mês'],['Com +R$ 2 mil/mês de aporte',(()=&gt;{let s2=v.tem,k=0;while(s2&lt;alvo&amp;&amp;k&lt;720){s2=s2*(1+r)+v.aporte+2000;k++}return k&lt;720?f1(k/12,1)+' anos':'—'})()]])},
+ 'juros compostos em valores reais; regra dos 4% (Trinity Study). Não é recomendação de investimento');
+&lt;/script&gt;
+&lt;script&gt;/* Escudo Jurídico (modelos) e Central da Secretária (rotinas) — sem IA */
+const MJ=[
+ ['Termo de consentimento para uso de imagem','TERMO DE AUTORIZAÇÃO DE USO DE IMAGEM\n\nEu, [nome completo], portador(a) do documento [RG/CPF], autorizo [Dr(a). nome], CRM [número], a registrar imagens [fotos/vídeos] de [região/procedimento] para fins de:\n( ) prontuário médico\n( ) ensino e publicações científicas, sem identificação\n( ) divulgação educativa em redes sociais, sem identificação\n\nEstou ciente de que:\n1. Posso revogar esta autorização a qualquer momento, por escrito.\n2. As imagens não serão usadas com promessa de resultado.\n3. Meus dados serão tratados conforme a Lei 13.709/2018 (LGPD).\n\n[Cidade], [data].\n\n_______________________\nAssinatura do(a) paciente'],
+ ['Termo de confidencialidade da equipe','TERMO DE CONFIDENCIALIDADE\n\nEu, [nome], [função] no consultório de [Dr(a). nome], comprometo-me a manter sigilo absoluto sobre todas as informações de pacientes a que tiver acesso, incluindo dados pessoais, prontuários, exames e conversas, durante e após o meu vínculo.\n\nComprometo-me a:\n1. Não compartilhar dados de pacientes por meios pessoais (WhatsApp pessoal, e-mail pessoal, redes sociais).\n2. Usar apenas o meu próprio login nos sistemas.\n3. Comunicar imediatamente qualquer suspeita de vazamento.\n\nEstou ciente de que a violação pode gerar responsabilização civil, trabalhista e criminal (art. 154 do Código Penal; LGPD).\n\n[Cidade], [data].\n\n_______________________\n[Nome]'],
+ ['Aviso de privacidade (recepção ou site)','AVISO DE PRIVACIDADE\n\nO consultório de [Dr(a). nome] coleta seus dados (nome, contato, documentos, convênio e informações de saúde) para: agendar e realizar seu atendimento, manter o prontuário médico exigido por lei, faturar convênios e enviar lembretes de consulta.\n\nSeus dados são compartilhados apenas com: seu convênio, laboratórios solicitados e prestadores de sistema, todos com obrigação de sigilo.\n\nO prontuário é guardado por no mínimo 20 anos (Lei 13.787/2018).\n\nVocê pode pedir acesso, correção ou cópia dos seus dados pelo [WhatsApp/e-mail]. Responsável: [nome].'],
+ ['Política de faltas e cancelamentos','POLÍTICA DE AGENDAMENTO\n\nPara respeitar quem está na lista de espera:\n1. Confirmamos sua consulta [24/48] horas antes pelo WhatsApp.\n2. Cancelamentos ou remarcações devem ser avisados com pelo menos [24] horas de antecedência.\n3. Atrasos acima de [15] minutos podem exigir remarcação.\n4. [Opcional] Faltas sem aviso em consultas particulares podem ter cobrança de [valor], conforme combinado no agendamento.\n\nObrigado pela compreensão.'],
+ ['Contrato simples de prestação de serviço (particular)','CONTRATO DE PRESTAÇÃO DE SERVIÇOS MÉDICOS\n\nCONTRATANTE: [nome], CPF [número].\nCONTRATADO: [Dr(a). nome / razão social], CRM [número], CNPJ/CPF [número].\n\n1. OBJETO: [consulta / procedimento / acompanhamento], conforme plano apresentado.\n2. VALOR: R$ [valor], pago por [forma], em [condições].\n3. O CONTRATADO se obriga a empregar os meios técnicos adequados, sem garantia de resultado, por se tratar de obrigação de meio.\n4. O CONTRATANTE declara ter recebido as informações sobre riscos, benefícios e alternativas.\n5. Cancelamento: [regras e prazos].\n6. Foro: [comarca].\n\n[Cidade], [data].\n\n_______________________   _______________________\nContratante                         Contratado']
+];
+window.mModelosJur=()=&gt;{
+  main.innerHTML=head('Modelos jurídicos','Modelos para adaptar ao seu consultório. Troque o que está entre colchetes, copie ou imprima.')+`&lt;p class=&quot;hint&quot; style=&quot;margin:-6px 0 14px&quot;&gt;Modelos de referência. Revise com o seu advogado antes de usar.&lt;/p&gt;&lt;div class=&quot;scr&quot;&gt;${MJ.map(([t,x],i)=&gt;`&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;/summary&gt;&lt;p style=&quot;margin-top:12px&quot;&gt;${esc(x)}&lt;/p&gt;&lt;div class=&quot;airow&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; type=&quot;button&quot; data-cp=&quot;${i}&quot;&gt;Copiar&lt;/button&gt;&lt;/div&gt;&lt;/details&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`;
+  main.addEventListener('click',e=&gt;{const k=e.target.closest('[data-cp]');if(k)navigator.clipboard?.writeText(MJ[+k.dataset.cp][1]).then(()=&gt;toast('Modelo copiado'))});
+};
+
+const ROT={
+ 'Abertura':[['Ligar computador, sistema e impressora','Testar se a agenda carrega.'],['Conferir a agenda do dia','Primeiros horários confirmados? Algum encaixe?'],['Responder mensagens da noite','WhatsApp e e-mail, antes do primeiro paciente.'],['Separar fichas e guias','Convênios do dia: guias e senhas autorizadas.'],['Recepção organizada','Água, álcool em gel, ar-condicionado, TV.']],
+ 'Durante o dia':[['Confirmar consultas de amanhã','Mensagem até às 14h; ligar para quem não respondeu.'],['Avisar atrasos','Se o médico atrasar mais de 20 min, avisar quem está chegando.'],['Preencher encaixes','Usar a lista de espera quando alguém cancelar.'],['Pedir avaliação no Google','Para pacientes satisfeitos, com o link curto.']],
+ 'Fechamento':[['Fechar o caixa','Conferir particulares, cartão e Pix com a agenda.'],['Guias do dia conferidas','Assinaturas, senhas e carimbos para faturar.'],['Agenda de amanhã revisada','Confirmados marcados, faltas reagendadas.'],['Arquivar papéis com dados','Nada de documentos de paciente sobre a mesa.'],['Desligar e trancar','Computador bloqueado, ar, luzes e porta.']],
+ 'Semanal':[['Faturamento dos convênios','Enviar lotes dentro do prazo de cada convênio.'],['Conferir pagamentos recebidos','Comparar com o que foi faturado; anotar glosas.'],['Backup do sistema','Confirmar que rodou.'],['Estoque','Material de escritório, descartáveis e café.']]
+};
+window.mRotina=()=&gt;{
+  const cats=Object.keys(ROT);let cur=cats[0];const dia=new Date().toISOString().slice(0,10);
+  main.innerHTML=head('Abertura e fechamento','Checklists da secretária. Zeram sozinhos a cada dia (o semanal, toda segunda).')+`&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;${cats.map((c,i)=&gt;`&lt;button class=&quot;opt&quot; type=&quot;button&quot; data-c=&quot;${c}&quot; aria-pressed=&quot;${i===0}&quot;&gt;${c}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;div class=&quot;card&quot; style=&quot;margin-bottom:16px&quot;&gt;&lt;b id=&quot;rN&quot;&gt;&lt;/b&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;rP&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ck&quot; id=&quot;rk&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const key=()=&gt;{if(cur!=='Semanal')return 'axl_rot_'+cur+'_'+dia;const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return 'axl_rot_sem_'+d.toISOString().slice(0,10)};
+  const draw=()=&gt;{const a=ls.get(key(),{});$('#rk').innerHTML=ROT[cur].map(([t,s],i)=&gt;`&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-i=&quot;${i}&quot; ${a[i]?'checked':''}&gt;&lt;span&gt;${t}&lt;small&gt;${s}&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;`).join('');upd(a)};
+  const upd=a=&gt;{const n=Object.values(a).filter(Boolean).length,T=ROT[cur].length;$('#rN').textContent=n===T?'Tudo feito ✓':`${n} de ${T} feitos`;$('#rP').style.width=(n/T*100)+'%'};
+  main.addEventListener('click',e=&gt;{const c=e.target.closest('[data-c]');if(c){cur=c.dataset.c;main.querySelectorAll('[data-c]').forEach(b=&gt;b.setAttribute('aria-pressed',b===c));draw()}});
+  main.addEventListener('change',e=&gt;{const i=e.target.dataset.i;if(i===undefined)return;const a=ls.get(key(),{});a[i]=e.target.checked;ls.set(key(),a);upd(a)});
+  draw();
+};
+&lt;/script&gt;&lt;script&gt;document.addEventListener('click',e=&gt;{const a=e.target.closest('a');if(!a)return;let h=a.getAttribute('href')||'';if(h.startsWith('#')){e.preventDefault();location.hash=h;}else if(h.startsWith('/')){e.preventDefault();location.hash='#/';}else if(h){e.preventDefault();toast('Prévia: link externo desativado.');}},true);&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></body></html>
