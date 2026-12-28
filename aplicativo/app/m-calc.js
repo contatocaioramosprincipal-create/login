@@ -47,7 +47,7 @@ window.cEscores=()=>calcPage('Escores clínicos','Marque o que se aplica.',
  `${sel('e','Escore',[['cha','CHA₂DS₂-VASc (FA)'],['curb','CURB-65 (pneumonia)']])}
  <div data-sc="cha" class="form-sec">${chk('icc','Insuficiência cardíaca')}${chk('has','Hipertensão')}${chk('dm','Diabetes')}${chk('avc','AVC/AIT/tromboembolismo prévio (+2)')}${chk('vasc','Doença vascular')}${sel('ida','Idade',[['0','< 65'],['1','65–74'],['2','≥ 75']])}${sel('sx','Sexo',[['0','Masculino'],['1','Feminino']])}</div>
  <div data-sc="curb" class="form-sec">${chk('conf','Confusão mental')}${chk('ur','Ureia > 50 mg/dL (≈ BUN > 19)')}${chk('fr','FR ≥ 30 irpm')}${chk('pa','PAS < 90 ou PAD ≤ 60 mmHg')}${chk('i65','Idade ≥ 65 anos')}</div>`,
- v=>{main.querySelectorAll('[data-sc]').forEach(e=>e.hidden=e.dataset.sc!==v.e);
+ v=>{main.querySelectorAll('[data-sc]').forEach(e=>{const on=e.dataset.sc===v.e;e.hidden=!on;e.style.display=on?'':'none'});
   if(v.e==='cha'){const s=(v.icc?1:0)+(v.has?1:0)+(v.dm?1:0)+(v.avc?2:0)+(v.vasc?1:0)+num(v.ida)+num(v.sx);
    return R('CHA₂DS₂-VASc',s,s===0?'Baixo risco':s===1?'Risco baixo a intermediário':'Risco aumentado de AVC',[['Pontos de sexo feminino',num(v.sx)?'incluídos (+1)':'—']])}
   const s=(v.conf?1:0)+(v.ur?1:0)+(v.fr?1:0)+(v.pa?1:0)+(v.i65?1:0);

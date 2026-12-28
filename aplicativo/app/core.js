@@ -109,16 +109,21 @@ async function ai(task, payload){
   if(!r.ok||!j.ok)throw new Error(j.error||'A IA não respondeu agora. Tente de novo em instantes.');
   return j;
 }
-function md(s){ // markdown simples -> html seguro
-  const lines=esc(s||'').split('\n');let out='',ul=false;
+function md(s){ // markdown simples -> html seguro (com tabelas)
+  const lines=esc(s||'').split('\n');let out='',ul=false,tbl=null;
+  const flushTbl=()=>{if(!tbl||!tbl.length)return;const head=tbl[0],rows=tbl.slice(1);out+='<div class="tscroll"><table class="mdt"><thead><tr>'+head.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,i)=>`<td>${r[i]||''}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';tbl=null};
+  const flushUl=()=>{if(ul){out+='</ul>';ul=false}};
   for(let l of lines){
     l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    if(/^\s*\|.*\|\s*$/.test(l)){flushUl();const cells=l.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());if(cells.every(x=>/^:?-{2,}:?$/.test(x)))continue;(tbl=tbl||[]).push(cells);continue}
+    flushTbl();
     if(/^\s*[-•*]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+l.replace(/^\s*[-•*]\s+/,'')+'</li>';continue}
-    if(ul){out+='</ul>';ul=false}
+    flushUl();
     if(/^#{1,4}\s/.test(l))out+='<h4>'+l.replace(/^#{1,4}\s/,'')+'</h4>';
     else if(l.trim())out+='<p>'+l+'</p>';
   }
-  return out+(ul?'</ul>':'');
+  flushTbl();flushUl();
+  return out;
 }
 function aiBox(id){return `<div class="aiout" id="${id}" aria-live="polite"></div>`}
 function aiLoading(el,txt){el.innerHTML=`<div class="aiload"><span class="spin" aria-hidden="true"></span>${txt||'A IA está trabalhando…'}</div>`}
@@ -195,6 +200,8 @@ async function route(){
   {const nx=new URLSearchParams(location.search).get('next');if(nx&&/^\/[a-z]/.test(nx)){location.replace(nx);return}}
   $('#bar').hidden=false;$('#foot').hidden=false;
   const [tid,mid]=location.hash.replace(/^#\/?/,'').split('/');
+  const ALIAS={calculadoras:'calc',calculadora:'calc',financas:'financeiro',financa:'financeiro',marketing:'estudio',escudo:'juridico',ferramentas:'tools',glosas:'auditor'};
+  if(ALIAS[tid]){location.replace('#/'+ALIAS[tid]+(mid?'/'+mid:''));return}
   if(tid==='admin' && user.is_admin){CUR={tool:null,mod:null};adminInvites();return}
   const tool=TOOLS.find(t=>t.id===tid);
   if(!tool){CUR={tool:null,mod:null};home(user);document.title='Axis';scrollTo(0,0);return}

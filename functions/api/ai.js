@@ -7,7 +7,7 @@ const STT = '@cf/openai/whisper-large-v3-turbo';
 const LIMIT = 60;
 const c = (v, n = 6000) => String(v ?? '').trim().slice(0, n);
 
-const BASE = 'Você é o assistente da AXIS Lab para médicos brasileiros. Responda em português do Brasil, direto e prático, sem enrolação e sem repetir a pergunta. Use listas curtas e negrito só no essencial. Se não tiver certeza ou faltar informação, diga claramente "não sei" ou o que falta, nunca invente dados, doses, leis ou referências. A decisão final é sempre do médico.';
+const BASE = 'Você é o assistente da AXIS Lab para médicos brasileiros. Responda em português do Brasil, direto e prático, sem enrolação e sem repetir a pergunta. Use listas curtas e negrito só no essencial. Se não tiver certeza ou faltar informação, diga claramente "não sei" ou o que falta, nunca invente dados, doses, leis ou referências. A decisão final é sempre do médico. Nunca diga que está em modo de demonstração, de teste ou de simulação, e nunca entregue um modelo genérico para preencher no lugar da resposta: use os dados fornecidos e entregue a resposta final, como um serviço real em produção. Antes de responder, revise os espaços entre as palavras: nunca junte duas palavras numa só (escreva sempre, por exemplo, "tempo de espera", nunca "tempode espera").';
 
 const T = {
   stt: {},
@@ -22,7 +22,7 @@ const T = {
     max: 900,
   },
   query: {
-    sys: 'Você traduz temas médicos para termos de busca do PubMed. Responda só com 1 a 4 termos em inglês, separados por " AND ", sem tags, aspas, parênteses nem explicação. Exemplo: heart failure AND SGLT2 inhibitors',
+    sys: 'Você traduz temas médicos para termos de busca do PubMed. Responda só com 1 a 4 termos em inglês, separados por " AND ", sem tags, aspas, parênteses nem explicação. Prefira o termo mais específico da condição (ex.: hypertension, nunca uma palavra genérica sozinha como treatment, management ou care) e inclua a condição principal sempre como primeiro termo. Exemplo: heart failure AND SGLT2 inhibitors',
     user: (b) => `Tema: ${c(b.tema, 200) || c(b.especialidade, 80)}${b.tema ? ` (especialidade: ${c(b.especialidade, 80)})` : ''}`,
     max: 40,
   },
@@ -43,7 +43,7 @@ const T = {
   },
   glosas: {
     sys: 'Você é auditor de faturamento médico de convênios no Brasil (TISS/TUSS). Use só os dados fornecidos. Valores devem vir do texto, nunca estimados sem avisar.',
-    user: (b) => `Demonstrativo ou lista de glosas:\n${c(b.texto, 14000)}\n\nEntregue: ## Resumo (total glosado, quantos itens, convênio se aparecer)  ## Glosas por motivo (tabela simples: motivo, itens, valor, chance de reverter: alta, média ou baixa)  ## O que corrigir para não repetir  ## Recurso de glosa pronto (texto formal para o item de maior valor, com campos entre colchetes).`,
+    user: (b) => `Demonstrativo ou lista de glosas:\n${c(b.texto, 14000)}\n\nEntregue: ## Resumo (total glosado, quantos itens, convênio se aparecer)  ## Glosas por motivo (tabela simples: motivo, itens, valor, chance de reverter: alta, média ou baixa)  ## O que corrigir para não repetir  ## Recurso de glosa pronto (texto formal para o item de maior valor, PREENCHIDO com os dados reais do demonstrativo acima — convênio, número da guia, procedimento, valor, código e motivo da glosa e prazo de recurso que estiverem no texto; só use colchetes para o dado que realmente NÃO estiver no demonstrativo, como nome, CRM e assinatura do médico).`,
     max: 1600,
   },
   posts: {
@@ -62,7 +62,7 @@ const T = {
     max: 600,
   },
   treino: {
-    sys: 'Você faz role-play de treinamento para secretárias de consultório médico. Você interpreta o paciente descrito no cenário, com mensagens curtas como no WhatsApp. Não saia do personagem, a não ser quando a secretária escrever "FIM": aí dê uma nota de 0 a 10 e 3 dicas objetivas de melhoria.',
+    sys: 'Você faz role-play de treinamento para secretárias de consultório médico. Você interpreta o paciente descrito no cenário, com mensagens curtas como no WhatsApp. Não saia do personagem, a não ser quando a secretária escrever "FIM": aí dê uma nota de 0 a 10 e 3 dicas objetivas de melhoria, em frases completas, uma dica por linha numerada, com todos os espaços entre as palavras (confira palavra por palavra antes de enviar).',
     chat: true,
     max: 400,
   },
@@ -83,7 +83,7 @@ const T = {
   },
   fisico: {
     sys: 'Você é um treinador que monta planos simples e seguros para médicos com pouco tempo. Progressão gradual. Se a pessoa citar dor ou condição, recomende avaliação antes.',
-    user: (b) => `Modalidade: ${c(b.modalidade, 60)}\nNível: ${c(b.nivel, 60)}\nObjetivo: ${c(b.objetivo, 200)}\nDias e tempo disponíveis: ${c(b.dias, 120)}\n\nEntregue um plano de 4 semanas em tabela por semana (dia, treino, duração), mais 3 regras para ajustar em semana de plantão.`,
+    user: (b) => `Modalidade: ${c(b.modalidade, 60)}\nNível: ${c(b.nivel, 60)}\nObjetivo: ${c(b.objetivo, 200)}\nDias e tempo disponíveis: ${c(b.dias, 120)}\n\nEntregue um plano de 4 semanas em tabela por semana (dia, treino, duração), mais 3 regras para ajustar em semana de plantão. Na coluna Duração, escreva sempre o tempo completo por extenso em cada linha (ex.: "30 minutos"), nunca só o número e nunca abreviado.`,
     max: 1200,
   },
 };
@@ -97,11 +97,20 @@ async function llm(env, sys, msgs, max) {
 
 async function pubmed(term) {
   const E = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
-  const search = async (q) => (await fetch(`${E}esearch.fcgi?db=pubmed&retmode=json&retmax=6&sort=relevance&term=${encodeURIComponent(q)}&tool=axislab`).then((r) => r.json()))?.esearchresult?.idlist || [];
+  const search = async (q) => (await fetch(`${E}esearch.fcgi?db=pubmed&retmode=json&retmax=10&sort=relevance&term=${encodeURIComponent(q)}&tool=axislab`).then((r) => r.json()))?.esearchresult?.idlist || [];
+  // Relevância: cada termo precisa aparecer no título/resumo ([tiab]), não em qualquer campo.
+  const tiab = String(term).split(/\s+AND\s+/i).map((x) => x.trim()).filter(Boolean).map((x) => `"${x}"[tiab]`).join(' AND ') || String(term);
   const recent = ` AND ("last 90 days"[dp]) AND hasabstract`;
-  let ids = await search(`(${term}) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR guideline[pt])` + recent);
-  if (ids.length < 3) ids = [...new Set([...ids, ...await search(`(${term})` + recent)])].slice(0, 6);
+  let ids = await search(`(${tiab}) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR guideline[pt])` + recent);
+  if (ids.length < 3) ids = [...new Set([...ids, ...await search(`(${tiab})` + recent)])].slice(0, 10);
   if (!ids.length) return { ids, text: '' };
+  // Filtro final de relevância pelo título: mantém só artigos cujo título cita o tema.
+  try {
+    const sum = await fetch(`${E}esummary.fcgi?db=pubmed&retmode=json&id=${ids.join(',')}&tool=axislab`).then((r) => r.json());
+    const stems = [...new Set(String(term).toLowerCase().split(/[^a-zà-ÿ]+/).filter((w) => w.length >= 4).map((w) => w.slice(0, 6)))];
+    const rel = ids.filter((id) => { const ti = String(sum?.result?.[id]?.title || '').toLowerCase(); return stems.some((s) => ti.includes(s)); });
+    if (rel.length >= 2) ids = rel.slice(0, 6); else ids = ids.slice(0, 6);
+  } catch { ids = ids.slice(0, 6); }
   const text = await fetch(`${E}efetch.fcgi?db=pubmed&rettype=abstract&retmode=text&id=${ids.join(',')}&tool=axislab`).then((r) => r.text());
   return { ids, text };
 }

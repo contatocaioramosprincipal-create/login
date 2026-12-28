@@ -111,7 +111,7 @@ window.mReceber=()=>{
 
 /* ---------- 7. Estúdio de Marketing Ético ---------- */
 window.mPosts=p=>aiPage('Ideias de posts','Descreva o que quer comunicar e receba 5 ideias com roteiro, legenda e chamada, dentro das regras do CFM.',
- `${ta('pedido','O que você quer comunicar','Ex.: explicar quando a dor no peito é emergência, para público leigo',4)}${opt('formato','Formato',['Carrossel','Reels (roteiro de vídeo)','Post único','Stories'])}`,'posts',{btn:'Gerar ideias'});
+ `${ta('pedido','O que você quer comunicar','Ex.: explicar quando a dor no peito é emergência, para público leigo',4)}${opt('formato','Formato',['Carrossel','Reels (roteiro de vídeo)','Post único','Stories'])}`,'posts',{btn:'Gerar ideias',init:f=>{const t=ls.get('axl_post_tema','');if(t){const c=document.querySelector('#a-pedido');if(c&&!c.value)c.value='Quero um post sobre: '+t;ls.del('axl_post_tema')}}});
 window.mCFM=p=>aiPage('Verificador CFM','Cole o texto do post ou anúncio. A IA aponta os riscos pela Resolução CFM 2.336/2023 e devolve uma versão segura.',
  ta('texto','Texto do post / anúncio','Cole a legenda, o texto dos slides ou do anúncio',8),'cfm',{btn:'Verificar'});
 window.mAval=p=>aiPage('Responder avaliação','Respostas para Google e Doctoralia que não confirmam que a pessoa é paciente (sigilo e LGPD).',
@@ -131,7 +131,7 @@ const DATAS=[['01','Janeiro Branco (saúde mental) · Janeiro Roxo (hanseníase)
  ['12','Dezembro Vermelho (HIV/aids) · Dezembro Laranja (câncer de pele)',[['01','Dia Mundial de Luta contra a Aids']]]];
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 window.mDatas=()=>{const m=new Date().getMonth();const ord=[...DATAS.slice(m),...DATAS.slice(0,m)];
-  main.innerHTML=head('Datas da saúde','Campanhas e datas para planejar o conteúdo. Começa pelo mês atual.')+`<div class="scr">${ord.map(([n,camp,ds],i)=>`<div class="card"${i===0?' style="border-color:var(--sage-d)"':''}><div class="top"><h3>${MES[+n-1]}${i===0?' · agora':''}</h3><a class="btn ghost sm" href="#/estudio/posts">Criar post</a></div><p class="muted" style="margin-bottom:8px">${camp}</p>${ds.map(([d,t])=>`<div class="row2"><b>${d}</b><span>${t}</span></div>`).join('')}</div>`).join('')}</div></div>`};
+  main.innerHTML=head('Datas da saúde','Campanhas e datas para planejar o conteúdo. Começa pelo mês atual.')+`<div class="scr">${ord.map(([n,camp,ds],i)=>`<div class="card"${i===0?' style="border-color:var(--sage-d)"':''}><div class="top"><h3>${MES[+n-1]}${i===0?' · agora':''}</h3><a class="btn ghost sm" href="#/estudio/posts" data-tema="${esc(camp)}">Criar post</a></div><p class="muted" style="margin-bottom:8px">${camp}</p>${ds.map(([d,t])=>`<div class="row2"><b>${d}</b><span>${t}</span></div>`).join('')}</div>`).join('')}</div></div>`;main.querySelectorAll('[data-tema]').forEach(a=>a.addEventListener('click',()=>ls.set('axl_post_tema',a.dataset.tema)))};
 
 /* ---------- 8. Central da Secretária (IA) ---------- */
 const CEN=['Paciente irritado porque o médico atrasou 1 hora','Paciente pedindo desconto na consulta particular','Paciente querendo encaixe para hoje com a agenda cheia','Paciente pedindo resultado de exame pelo WhatsApp','Paciente que quer remarcar pela terceira vez','Paciente perguntando se o convênio cobre um procedimento','Paciente que ainda não decidiu se marca (está comparando preços)'];
