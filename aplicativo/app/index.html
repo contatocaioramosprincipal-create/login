@@ -88,13 +88,13 @@ textarea{min-height:110px;resize:vertical}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:20px}
 .tool{display:flex;flex-direction:column;gap:12px;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:22px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
 .tool:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(15,42,34,.45);border-color:#cfc6b4}
-.tool .ic{width:44px;height:44px;border-radius:12px;background:#E6F1EA;color:var(--sage-d);display:grid;place-items:center}
-.tool .ic svg{width:22px;height:22px}
+.tool .ic{width:56px;height:56px;display:grid;place-items:center;background:transparent}
+.tool .ic svg{width:56px;height:56px;filter:drop-shadow(0 8px 12px rgba(15,42,34,.30))}
 .tool h3{font-size:19px}
 .tool p{font-size:14.5px;color:var(--mute)}
 .tool .tag{font-size:13.5px;font-weight:600;color:var(--sage-d);margin-top:auto}
 .tool.soon{background:transparent;border-style:dashed}
-.tool.soon .ic{background:#efe9dd;color:#8a7a55}
+.tool.soon .ic{opacity:.55;filter:grayscale(.35)}
 .sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 14px}
 .sec-t h2{font-size:22px}
 
@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(9,32,26,.6)}
 .chk input{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--sage-d)}
 .res .note+div,.res .note{margin-top:-6px}
 .tool.hero-tool{grid-column:span 2;background:var(--forest);color:var(--cream);border-color:var(--forest)}
-.tool.hero-tool p{color:rgba(242,235,221,.75)}.tool.hero-tool .ic{background:rgba(127,184,154,.18);color:var(--sage-2)}.tool.hero-tool .tag{color:var(--sage-2)}
+.tool.hero-tool p{color:rgba(242,235,221,.75)}.tool.hero-tool .ic{background:transparent}.tool.hero-tool .tag{color:var(--sage-2)}
 .aiform{margin-bottom:16px}
 .airow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .aiout{padding-bottom:48px}
@@ -242,9 +242,9 @@ details summary{cursor:pointer;min-height:28px}
 body{font-size:16.5px}
 .brand b{font-weight:700;letter-spacing:.32em}
 .tool{border:0;box-shadow:0 1px 0 var(--rule),0 0 0 1px rgba(220,214,200,.7)}
-.tool .ic{background:var(--forest);color:var(--sage);border-radius:14px}
+.tool .ic{background:transparent;border-radius:16px}
 .tool h3{font-size:20px;letter-spacing:-.025em}
-.tool.hero-tool .ic{background:var(--sage);color:var(--forest)}
+.tool.hero-tool .ic{background:transparent}
 .tool.hero-tool .tag{color:var(--sage)}
 .hello{padding:40px 0 22px}
 .hello h1{font-size:clamp(30px,3.6vw,44px)}
@@ -266,7 +266,8 @@ body{font-size:16.5px}
   .tool{padding:16px;gap:10px;border-radius:18px}
   .tool:not(.hero-tool) p{display:none}
   .tool h3{font-size:16.5px;line-height:1.15}
-  .tool .ic{width:40px;height:40px}
+  .tool .ic{width:48px;height:48px}
+  .tool .ic svg{width:48px;height:48px}
   .tool .tag{font-size:12.5px}
   .tool.hero-tool{grid-column:span 2}
   .onb-l{padding:28px 22px 30px;gap:22px}
