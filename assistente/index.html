@@ -52,6 +52,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .axin:focus-within{border-color:var(--sage)}
 .axin textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15.5px;line-height:1.45;max-height:120px;padding:9px 0;background:transparent;color:var(--ink)}
 .axsend{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.axmic{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--forest);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.axmic.rec{background:#B3261E;color:#fff;animation:axpulse 1.1s infinite}
+@keyframes axpulse{0%{box-shadow:0 0 0 0 rgba(179,38,30,.45)}70%{box-shadow:0 0 0 10px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
 .axsend:disabled{opacity:.35;cursor:default}
 .axhint{text-align:center;font-size:12px;color:var(--mute);margin-top:9px}
 .cta{margin-top:26px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,184,154,.10);border:1px solid rgba(127,184,154,.30);border-radius:18px;padding:20px 22px}
@@ -81,7 +84,7 @@ footer a{color:var(--sage2);text-decoration:none}
     <div class="axhead"><span class="axava">🤖</span><div><div class="axname">Axis</div><div class="axstatus"><i></i>Assistente da Axis · online agora</div></div></div>
     <div class="axmsgs" id="axchat" aria-live="polite"></div>
     <div class="axchips" id="axchips"></div>
-    <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form>
+    <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axmic" id="axmic" type="button" aria-label="Gravar áudio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.8 21h6.4"/></svg></button><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form>
   </main>
 
   <section class="cta">
@@ -131,6 +134,29 @@ CH.querySelectorAll('.axchip').forEach(function(cc){cc.onclick=function(){ask(cc
 T.addEventListener('input',grow);
 T.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(T.value)}});
 document.getElementById('axf').onsubmit=function(e){e.preventDefault();ask(T.value)};
+async function aiPub(task,payload){var r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({task:task},payload))});var j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.ok)throw new Error(j.error||'A IA não respondeu agora. Tente de novo em instantes.');return j}
+async function toChunks(blob,sec){sec=sec||30;var AC=window.AudioContext||window.webkitAudioContext;var ac=new AC();var buf=await new Promise(function(ok,no){blob.arrayBuffer().then(function(ab){var pr=ac.decodeAudioData(ab,ok,no);if(pr&&pr.then)pr.then(ok,no)},no)});if(ac.close)ac.close();var n=Math.ceil(buf.duration*16000);var oc=new OfflineAudioContext(1,n,16000);var src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();var pcm=(await oc.startRendering()).getChannelData(0);var per=sec*16000,out=[];for(var i=0;i<pcm.length;i+=per){var sl=pcm.subarray(i,i+per);if(sl.length<16000*0.8)break;out.push(wavB64(sl))}return out}
+function wavB64(f){var b=new ArrayBuffer(44+f.length*2),v=new DataView(b);function w(o,st){for(var i=0;i<st.length;i++)v.setUint8(o+i,st.charCodeAt(0))}w(0,'RIFF');v.setUint32(4,36+f.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,f.length*2,true);for(var i=0;i<f.length;i++){var x=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}var st='',u=new Uint8Array(b);for(var j=0;j<u.length;j+=0x8000)st+=String.fromCharCode.apply(null,u.subarray(j,j+0x8000));return btoa(st)}
+async function transcribePub(blob){var parts=await toChunks(blob);if(!parts.length)throw new Error('A gravação ficou curta demais.');var res=[];for(var i=0;i<parts.length;i++){res.push((await aiPub('stt',{audio:parts[i]})).text)}return res.filter(Boolean).join(' ').replace(/\s+/g,' ').trim()}
+var rec=null,chunks=[],busy=false,MIC=document.getElementById('axmic');
+MIC.onclick=async function(){
+  if(busy)return;
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){alert('Este aparelho não grava áudio aqui. Use o ditado do teclado.');return}
+  try{var st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});chunks=[];
+    var mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(function(m){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)})||'';
+    rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined);
+    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    rec.onstop=async function(){st.getTracks().forEach(function(x){x.stop()});MIC.classList.remove('rec');T.disabled=false;T.placeholder='Pergunte ao Axis…';busy=true;
+      var w=document.createElement('div');w.innerHTML=rowA('<span class="axdots"><span></span><span></span><span></span></span>');var el=w.firstElementChild;C.append(el);el.scrollIntoView({block:'end'});
+      try{var txt=await transcribePub(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));el.remove();
+        if(!txt){msgs.push({role:'assistant',content:'Não consegui entender o áudio. Tenta gravar mais perto do microfone?'});draw();toEnd()}
+        else ask(txt);
+      }catch(e){el.remove();msgs.push({role:'assistant',content:'Não consegui transcrever agora. Tente de novo em instantes.'});draw();toEnd()}
+      busy=false;chunks=[]};
+    rec.start(1000);MIC.classList.add('rec');T.disabled=true;T.placeholder='Gravando… toque no microfone para enviar';
+  }catch(e){alert('Sem acesso ao microfone. Libere a permissão no navegador.')}
+};
 draw();grow();
 </script>
 </body>

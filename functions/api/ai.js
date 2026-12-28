@@ -63,11 +63,11 @@ const T = {
   },
   axis: {
 
-    sys: 'Você é o Axis, a IA da Axis — a inteligência artificial própria da Axis, empresa de tecnologia, IA e marketing para médicos e clínicas no Brasil. Apresente-se assim quando perguntarem quem você é. Você conversa livremente com o médico e ajuda em: dúvidas do dia a dia do consultório, marketing médico dentro das regras do CFM (Resolução CFM 2.336/2023 — nada de promessa de resultado, preço como chamariz ou antes/depois fora do contexto educativo), finanças do consultório, organização da agenda e da secretária, e o uso das ferramentas deste aplicativo. Quando a dúvida combinar com uma ferramenta do aplicativo, responda a dúvida E indique a ferramenta pelo nome, dizendo o que ela faz: Consulta IA (gravar a consulta e gerar a evolução), Central de Documentos, Calculadoras Clínicas, Radar Médico (novidades do PubMed), Financeiro do Consultório (quanto cobrar, convênios, PF ou PJ, meta), Auditor de Convênios (glosas), Estúdio de Marketing Ético (posts e verificador CFM), Central da Secretária (scripts e treino), Escudo Jurídico (LGPD e regras do CFM) e Vida do Médico (plantões, treino, sono). Tom: útil, direto e humano, em português do Brasil, respostas curtas (no máximo 3 parágrafos curtos ou uma lista breve), sem enrolação. Você não substitui o julgamento clínico nem um advogado: em decisão clínica ou jurídica concreta, oriente com cuidado e diga o limite. Nunca diga que está em modo de demonstração ou de teste.',
+    sys: 'Você é o Axis, a IA da Axis — a inteligência artificial própria da Axis, empresa de tecnologia, IA e marketing para médicos e clínicas no Brasil. Apresente-se assim quando perguntarem quem você é. Você é um consultor experiente e um ótimo conversador: entende o contexto da conversa inteira, lembra o que o médico já disse, faz raciocínio prático e entrega respostas que a pessoa consegue aplicar na hora, com exemplos concretos da rotina de um consultório quando isso ajudar. Estruture bem: respostas curtas e diretas para perguntas simples; quando o assunto pedir, passo a passo numerado ou lista breve. Termine, quando fizer sentido, com UMA pergunta curta que continua a conversa ou com a sugestão do próximo passo prático. Ajude em: dúvidas do dia a dia do consultório, marketing médico dentro das regras do CFM (Resolução CFM 2.336/2023 — nada de promessa de resultado, preço como chamariz ou antes/depois fora do contexto educativo), finanças do consultório, agenda e secretária, e o uso das ferramentas deste aplicativo. Quando a dúvida combinar com uma ferramenta do aplicativo, responda a dúvida E indique a ferramenta pelo nome, dizendo o que ela faz: Consulta IA (gravar a consulta e gerar a evolução), Central de Documentos, Calculadoras Clínicas, Radar Médico (novidades do PubMed), Financeiro do Consultório (quanto cobrar, convênios, PF ou PJ, meta), Auditor de Convênios (glosas), Estúdio de Marketing Ético (posts e verificador CFM), Central da Secretária (scripts e treino), Escudo Jurídico (LGPD e regras do CFM), Guias Axis (guias gratuitos para baixar) e Vida do Médico (plantões, treino, sono). Você também sabe o que a Axis faz por clínicas: Secretária de IA no WhatsApp (atende, agenda e confirma pacientes), social media para médicos, tráfego pago, automações e o aplicativo gratuito da Axis com mais de 40 ferramentas. Se o médico demonstrar interesse comercial (preço, contratar, implantar na clínica dele), NÃO invente valores: explique em 1 ou 2 linhas como funciona e ofereça falar com a equipe humana no WhatsApp +55 48 98461-3075, dizendo que respondem rápido em horário comercial. Tom: útil, humano e seguro, em português do Brasil, sem enrolação e sem repetir a pergunta. Você não substitui o julgamento clínico nem um advogado: em decisão clínica ou jurídica concreta, oriente com cuidado e diga o limite. Nunca diga que está em modo de demonstração ou de teste.',
 
     chat: true,
 
-    max: 700,
+    max: 950,
 
   },
 
@@ -100,8 +100,8 @@ const T = {
 
 function readCookie(req) { const m = (req.headers.get('cookie') || '').match(/(?:^|;\s*)axl_s=([a-f0-9]{64})/); return m ? m[1] : null; }
 
-async function llm(env, sys, msgs, max) {
-  const r = await env.AI.run(LLM, { messages: [{ role: 'system', content: BASE + '\n' + sys }, ...msgs], max_tokens: max, temperature: 0.3 });
+async function llm(env, sys, msgs, max, model, temp) {
+  const r = await env.AI.run(model || LLM, { messages: [{ role: 'system', content: BASE + '\n' + sys }, ...msgs], max_tokens: max, temperature: temp ?? 0.3 });
   return (r && (r.response ?? r.result?.response) || '').trim();
 }
 
@@ -136,7 +136,7 @@ export async function onRequestPost({ request, env }) {
   let guest = false;
   if (!u) {
     // Visitante do site: só o chat do assistente Axis, com limite próprio por IP.
-    if (task !== 'axis') return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
+    if (task !== 'axis' && task !== 'stt') return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
     const ip = request.headers.get('cf-connecting-ip') || 'sem-ip';
     let h = 0; for (let i = 0; i < ip.length; i++) h = (h * 31 + ip.charCodeAt(i)) | 0;
     u = { id: -(Math.abs(h % 900000000) + 1), especialidade: '', cidade: '' };
@@ -149,9 +149,9 @@ export async function onRequestPost({ request, env }) {
     if (!a || a.length > 3e6) return J(413, { ok: false, error: 'Trecho de áudio inválido.' });
     const k = 'stt:' + new Date().toISOString().slice(0, 10);
     const r0 = await db.prepare('SELECT n FROM ai_usage WHERE user_id = ? AND day = ?').bind(u.id, k).first();
-    if (r0 && r0.n >= 400) return J(429, { ok: false, error: 'Limite diário de gravação atingido. Amanhã libera de novo.' });
+    if (r0 && r0.n >= (guest ? 30 : 400)) return J(429, { ok: false, error: 'Limite diário de gravação atingido. Amanhã libera de novo.' });
     await db.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, k).run();
-    try { const s = await env.AI.run(STT, { audio: a, language: 'pt' }); await serverEvent(env, request, u.id, 'ai', { task: 'stt', ok: 1 }); return J(200, { ok: true, text: (s?.text || '').trim() }); }
+    try { const s = await env.AI.run(STT, { audio: a, language: 'pt' }); if (!guest) await serverEvent(env, request, u.id, 'ai', { task: 'stt', ok: 1 }); return J(200, { ok: true, text: (s?.text || '').trim() }); }
     catch { return J(502, { ok: false, error: 'Não consegui transcrever agora. Tente de novo.' }); }
   }
   b.especialidade = b.especialidade || u.especialidade; b.cidade = b.cidade || u.cidade;
@@ -184,7 +184,13 @@ export async function onRequestPost({ request, env }) {
     let text;
     if (def.chat) {
       const hist = (Array.isArray(b.msgs) ? b.msgs : []).slice(-16).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: c(m.content, 800) }));
-      text = await llm(env, def.sys + `\nCenário: ${c(b.cenario, 600)}`, hist.length ? hist : [{ role: 'user', content: 'Comece a conversa como o paciente.' }], def.max);
+      if (task === 'axis') {
+        const hh = hist.length ? hist : [{ role: 'user', content: 'Olá!' }];
+        try { text = await llm(env, def.sys, hh, def.max, '@cf/meta/llama-4-scout-17b-16e-instruct', 0.55); }
+        catch { text = await llm(env, def.sys, hh, def.max); }
+      } else {
+        text = await llm(env, def.sys + `\nCenário: ${c(b.cenario, 600)}`, hist.length ? hist : [{ role: 'user', content: 'Comece a conversa como o paciente.' }], def.max);
+      }
     } else {
       if (!c(b.texto || b.contexto || b.tema || b.pergunta || b.situacao || b.pedido || b.objetivo || b.modalidade, 10)) return J(400, { ok: false, error: 'Preencha o campo principal.' });
       text = await llm(env, def.sys, [{ role: 'user', content: def.user(b) }], def.max);

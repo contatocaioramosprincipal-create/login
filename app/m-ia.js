@@ -191,6 +191,7 @@ window.mAxis=p=>{
   .axsend{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .axsend:disabled{opacity:.35;cursor:default}
   .axhint{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+  .axmic{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--forest);display:flex;align-items:center;justify-content:center;cursor:pointer}.axmic.rec{background:#B3261E;color:#fff;animation:axpulse 1.1s infinite}@keyframes axpulse{0%{box-shadow:0 0 0 0 rgba(179,38,30,.45)}70%{box-shadow:0 0 0 10px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
   `;document.head.appendChild(st)}
   let msgs=window._axMsgs||(window._axMsgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas deste aplicativo. O que você quer resolver hoje?'}]);
   const SUGS=['Como divulgo meu consultório sem ferir o CFM?','Me dá ideias de posts pra esta semana','Quanto devo cobrar na consulta?','Escreve uma mensagem de confirmação de consulta'];
@@ -198,7 +199,7 @@ window.mAxis=p=>{
   <div class="axhead"><span class="axava">🤖</span><div><div class="axname">Axis</div><div class="axstatus"><i></i>IA da Axis · online agora</div></div></div>
   <div class="axmsgs" id="axchat" aria-live="polite"></div>
   <div class="axchips" id="axchips">${SUGS.map(s=>`<button type="button" class="axchip">${s}</button>`).join('')}</div>
-  <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form></div>`;
+  <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axmic" id="axmic" type="button" aria-label="Gravar áudio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.8 21h6.4"/></svg></button><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form></div>`;
   const C=$('#axchat'),T=$('#axm'),B=$('#axsend'),CH=$('#axchips');
   const rowA=h=>`<div class="axrow"><span class="axava sm">🤖</span><div class="axbody"><div class="axwho">Axis</div><div class="axtext">${h}</div></div></div>`;
   const draw=()=>{C.innerHTML=msgs.map(m=>m.role==='assistant'?rowA(md(m.content)):`<div class="axrow me"><div class="axbub">${esc(m.content)}</div></div>`).join('');CH.style.display=msgs.length<=1?'flex':'none'};
@@ -213,5 +214,25 @@ window.mAxis=p=>{
   T.addEventListener('input',grow);
   T.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(T.value)}});
   $('#axf').onsubmit=e=>{e.preventDefault();ask(T.value)};
+  let rec=null,chunks=[],busy=false;const MIC=$('#axmic');
+  MIC.onclick=async()=>{
+    if(busy)return;
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('Este aparelho não grava áudio aqui. Use o ditado do teclado.');return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});chunks=[];
+      const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported?.(m))||'';
+      rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined);
+      rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+      rec.onstop=async()=>{st.getTracks().forEach(x=>x.stop());MIC.classList.remove('rec');T.disabled=false;T.placeholder='Pergunte ao Axis…';busy=true;
+        const w=document.createElement('div');w.innerHTML=rowA('<span class="axdots"><span></span><span></span><span></span></span>');const el=w.firstElementChild;C.append(el);el.scrollIntoView({block:'end'});
+        try{const txt=await transcribe(new Blob(chunks,{type:rec.mimeType||'audio/webm'}),()=>{});
+          el.remove();
+          if(!txt){msgs.push({role:'assistant',content:'Não consegui entender o áudio. Tenta gravar mais perto do microfone?'});draw();toEnd()}
+          else ask(txt);
+        }catch(e){el.remove();msgs.push({role:'assistant',content:'Não consegui transcrever agora. Tente de novo em instantes.'});draw();toEnd()}
+        busy=false;chunks=[]};
+      rec.start(1000);MIC.classList.add('rec');T.disabled=true;T.placeholder='Gravando… toque no microfone para enviar';
+    }catch{toast('Sem acesso ao microfone. Libere a permissão no navegador.')}
+  };
   draw();grow();setTimeout(()=>T.focus(),60);
 };
