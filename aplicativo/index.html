@@ -16,8 +16,8 @@
 <script>
 /* Captura o prompt de instalação o quanto antes (1 clique no botão). */
 window.__axisPrompt = null;
-window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__axisPrompt = e; });
-window.addEventListener('appinstalled', function () { window.__axisPrompt = null; var b = document.getElementById('installBtn'); if (b) { b.textContent = 'Aplicativo já instalado — abrir ferramentas'; } });
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__axisPrompt = e; try { localStorage.removeItem('axisAppInstalled'); } catch (err) {} if (window.__axisOnInstallable) window.__axisOnInstallable(); });
+window.addEventListener('appinstalled', function () { window.__axisPrompt = null; try { localStorage.setItem('axisAppInstalled', '1'); } catch (err) {} if (window.__axisOnInstalled) window.__axisOnInstalled(); });
 </script>
 <style>
 :root{--night:#071410;--forest:#0F2A22;--pine:#123528;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#E9F2EC;--mut:#A7BCAF;--line:rgba(242,235,221,.12);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -41,6 +41,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .install p{color:var(--mut);font-size:14.5px;margin-top:5px;line-height:1.5}
 #installBtn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:var(--sage);color:var(--forest);border:0;cursor:pointer;font:700 17.5px/1 var(--f);letter-spacing:.02em;padding:19px 22px;border-radius:999px;text-transform:uppercase}
 #installBtn:active{transform:scale(.99)}
+#installBtn.installed{background:rgba(127,184,154,.16);color:var(--mint);border:1px solid rgba(127,184,154,.55)}
 #installNote{display:none;color:var(--mint);font-size:13.5px;line-height:1.5;margin-top:14px;text-align:center}
 #installNote.show{display:block}
 .free{color:var(--sage);font-weight:600;font-size:14px;margin-top:16px;text-align:center}
@@ -152,16 +153,40 @@ footer{color:#6E8377;font-size:12.5px;text-align:center;margin-top:40px;line-hei
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativo/sw.js', { scope: '/aplicativo/' }).catch(function () {}); }
 (function () {
   var btn = document.getElementById('installBtn'), note = document.getElementById('installNote');
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone;
+  var installed = !!standalone;
+  try { if (localStorage.getItem('axisAppInstalled') === '1') installed = true; } catch (e) {}
   function showNote(t) { note.textContent = t; note.classList.add('show'); }
-  if (standalone) { btn.textContent = 'Aplicativo já instalado — abrir ferramentas'; }
+  function markInstalled() {
+    installed = true;
+    try { localStorage.setItem('axisAppInstalled', '1'); } catch (e) {}
+    if (btn) { btn.textContent = '✓ Aplicativo instalado — abrir'; btn.classList.add('installed'); }
+    document.querySelectorAll('.installTrigger').forEach(function (b) { if (b !== btn) b.style.display = 'none'; });
+    var nav = document.querySelector('.opts'); if (nav) nav.style.gridTemplateColumns = '1fr 1fr';
+    var h1 = document.querySelector('.hero h1'); if (h1) h1.innerHTML = 'Aplicativo da Axis<br><em>já instalado</em>';
+    var fp = document.querySelector('#baixar .free'); if (fp) fp.textContent = 'Já está neste aparelho — é só tocar no ícone da Axis na tela inicial.';
+    showNote('O aplicativo já está instalado neste aparelho. Você não precisa baixar de novo.');
+  }
+  function markInstallable() {
+    if (standalone) return;
+    installed = false;
+    if (btn) { btn.textContent = '↓ Baixar o aplicativo'; btn.classList.remove('installed'); }
+    document.querySelectorAll('.installTrigger').forEach(function (b) { if (b !== btn) b.style.display = ''; });
+    var nav = document.querySelector('.opts'); if (nav) nav.style.gridTemplateColumns = '';
+    var h1 = document.querySelector('.hero h1'); if (h1) h1.innerHTML = 'Baixe o aplicativo<br><em>da Axis</em>';
+  }
+  window.__axisOnInstalled = markInstalled;
+  window.__axisOnInstallable = markInstallable;
+  window.addEventListener('appinstalled', markInstalled);
+  if (installed) markInstalled();
+  if (navigator.getInstalledRelatedApps) { navigator.getInstalledRelatedApps().then(function (apps) { if (apps && apps.length) markInstalled(); }).catch(function () {}); }
   try { var u = JSON.parse(localStorage.getItem('axisAppUser') || 'null'); if (u && u.nome) { var hb = document.getElementById('helloBar'); document.getElementById('helloTxt').innerHTML = 'Olá, <b>' + u.nome.split(' ')[0] + '</b> — você já está conectado. <a href="/aplicativo/app/" style="color:var(--sage);font-weight:700">Abrir as ferramentas →</a>'; var ab = document.getElementById('acessarBtn'); if (ab) { ab.href = '/aplicativo/app/'; } hb.style.display = 'flex'; document.getElementById('logoutBtn').addEventListener('click', function () { localStorage.removeItem('axisAppUser'); hb.style.display = 'none'; }); } } catch (e) {}
   function firePrompt() {
     var p = window.__axisPrompt;
     if (!p) return false;
     window.__axisPrompt = null;
     try { p.prompt(); } catch (e) { return false; }
-    if (p.userChoice) { p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { showNote('Instalando… o ícone da Axis vai aparecer na sua tela inicial.'); } else { fallbackNote(); } }).catch(function () {}); }
+    if (p.userChoice) { p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { markInstalled(); } else { fallbackNote(); } }).catch(function () {}); }
     return true;
   }
   function fallbackNote() {
@@ -173,7 +198,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   }
   var waitTimer = null;
   document.querySelectorAll('.installTrigger').forEach(function (b) { b.addEventListener('click', function () {
-    if (standalone) { location.href = '/aplicativo/app/'; return; }
+    if (installed) { location.href = '/aplicativo/app/'; return; }
     if (firePrompt()) return;
     /* O Chrome ainda nao entregou o beforeinstallprompt nesta visita: aguarda o
        evento chegar e dispara sozinho (sem novo clique) por ate ~8s; so entao

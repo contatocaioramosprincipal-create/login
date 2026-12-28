@@ -3,6 +3,10 @@
   "short_name": "Axis",
   "description": "Ferramentas gratuitas da Axis para médicos e clínicas: quanto cobrar, convênios, metas e mais.",
   "lang": "pt-BR",
+  "id": "/aplicativo/",
+  "related_applications": [
+    {"platform": "webapp", "url": "https://axismed.app.br/aplicativo/manifest.webmanifest"}
+  ],
   "start_url": "/aplicativo/",
   "scope": "/aplicativo/",
   "display": "standalone",
