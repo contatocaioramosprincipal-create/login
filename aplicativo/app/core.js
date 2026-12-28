@@ -52,11 +52,11 @@ function onboarding(mode){
       <button class="btn" type="submit">Entrar</button>
       <p class="hint">Esqueceu a senha? Fale com a AXIS no <a href="https://instagram.com/axismed_marketing" target="_blank" rel="noopener">Instagram</a> que liberamos um novo acesso.</p>
     </form>`:`<form id="authF" novalidate style="display:grid;gap:16px">
-      <div><h2 style="font-size:28px">${inviteToken?"Ative seu presente de 1 ano.":"Crie seu acesso."}</h2><p class="muted" style="margin-top:4px">${inviteToken?"Convite promocional Axis. Confirme seus dados abaixo.":"Leva menos de um minuto."}</p></div>
+      <div><h2 style="font-size:28px">${inviteToken?"Ative seu presente de 1 ano.":"Crie seu acesso."}</h2><p class="muted" style="margin-top:4px">${inviteToken?"Convite promocional Axis. Confirme seus dados abaixo.":"Leva menos de um minuto. Só nome, e-mail e senha são obrigatórios — telefone e Instagram você preenche se quiser."}</p></div>
       <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Dra. Ana Souza"></div>
-      <div class="field"><label for="f-wa">Telefone com DDD</label><input id="f-wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="(48) 99999-9999"></div>
+      <div class="field"><label for="f-wa">Telefone com DDD <span class="muted">(opcional)</span></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="(48) 99999-9999"></div>
       <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" required autocomplete="email" placeholder="voce@clinica.com.br"></div>
-      <div class="field"><label for="f-insta">Instagram do médico</label><input id="f-insta" name="instagram" required maxlength="80" placeholder="@seuperfil"></div>
+      <div class="field"><label for="f-insta">Instagram do médico <span class="muted">(opcional)</span></label><input id="f-insta" name="instagram" maxlength="80" placeholder="@seuperfil"></div>
       <div class="field"><label for="f-pw">Crie uma senha</label>${pw('f-pw','new-password')}</div>
       <label class="consent"><input type="checkbox" id="f-ok" name="consent"> <span>Concordo com o uso dos meus dados cadastrais para manter a conta e comunicar sobre o serviço. Não informe dados de pacientes.</span></label>
       <p class="hint" id="authErr" role="alert" style="color:var(--red)"></p>
@@ -78,8 +78,8 @@ function onboarding(mode){
     const btn=e.target.querySelector('[type=submit]');btn.disabled=true;const old=btn.textContent;btn.textContent='Aguarde…';
     try{
       if(mode==='signup'){
-        if(!f.nome||!f.whatsapp||!f.email||!f.instagram)throw new Error('Preencha nome, telefone, e-mail e Instagram.');
-        if(String(f.whatsapp).replace(/\D/g,'').length<10)throw new Error('Confira o WhatsApp com DDD.');
+        if(!f.nome||!f.email)throw new Error('Preencha seu nome e e-mail para criar o acesso.');
+        if(f.whatsapp&&String(f.whatsapp).replace(/\D/g,'').length<10)throw new Error('Confira o WhatsApp com DDD — ou apague o campo, ele é opcional.');
         if(String(f.senha||'').length<8)throw new Error('A senha precisa ter pelo menos 8 caracteres.');
         if(!$('#f-ok').checked)throw new Error('Marque a autorização para continuar.');
         f.consent=true;

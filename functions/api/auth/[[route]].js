@@ -118,8 +118,8 @@ export async function onRequest({ request, env, params }) {
 
   if (route === 'signup') {
     const p=Object.fromEntries(PROFILE.map(k=>[k,clean(b[k],k==='instagram'?80:120)]));
-    if(!p.nome || !p.whatsapp || !p.instagram) return J(400,{ok:false,error:'Preencha nome, telefone e Instagram.'});
-    if(String(p.whatsapp).replace(/\D/g,'').length<10) return J(400,{ok:false,error:'Confira o telefone com DDD.'});
+    if(!p.nome) return J(400,{ok:false,error:'Informe seu nome.'});
+    if(p.whatsapp && String(p.whatsapp).replace(/\D/g,'').length<10) return J(400,{ok:false,error:'Confira o telefone com DDD — ou deixe o campo vazio, ele é opcional.'});
     if(!emailOk(email))return J(400,{ok:false,error:'Confira o e-mail.'});
     if(senha.length<8)return J(400,{ok:false,error:'A senha precisa ter pelo menos 8 caracteres.'});
     if(!b.consent)return J(400,{ok:false,error:'Marque a autorização para continuar.'});

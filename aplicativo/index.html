@@ -107,6 +107,8 @@ footer{color:#6E8377;font-size:12.5px;text-align:center;margin-top:40px;line-hei
     </div>
     <button id="installBtn" class="installTrigger" type="button">↓ Baixar o aplicativo</button>
     <p id="installNote" role="status"></p>
+    <button id="iosDoneBtn" type="button" style="display:none;width:100%;align-items:center;justify-content:center;margin-top:14px;background:transparent;color:var(--mint);border:1px solid rgba(127,184,154,.55);cursor:pointer;font:600 15px var(--f);padding:14px 20px;border-radius:999px">Já adicionei à tela inicial ✓</button>
+    <p id="undoInstall" style="display:none;color:var(--mut);font-size:13px;margin-top:12px;text-align:center">Desinstalou o aplicativo? <a href="#" id="undoInstallLink" style="color:var(--sage);font-weight:600">Mostrar o botão de baixar de novo</a></p>
     <p class="free">Grátis · Funciona em Android e iPhone · Ocupa quase nada de memória</p>
   </section>
 
@@ -156,10 +158,15 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone;
   var installed = !!standalone;
   try { if (localStorage.getItem('axisAppInstalled') === '1') installed = true; } catch (e) {}
+  try { if (/(?:^|;\s*)axisAppInstalled=1(?:;|$)/.test(document.cookie)) installed = true; } catch (e) {}
   function showNote(t) { note.textContent = t; note.classList.add('show'); }
   function markInstalled() {
     installed = true;
     try { localStorage.setItem('axisAppInstalled', '1'); } catch (e) {}
+    try { document.cookie = 'axisAppInstalled=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure'; } catch (e) {}
+    try { fetch('/api/installed', { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {}
+    var ub = document.getElementById('undoInstall'); if (ub) ub.style.display = standalone ? 'none' : 'block';
+    var ib = document.getElementById('iosDoneBtn'); if (ib) ib.style.display = 'none';
     if (btn) { btn.textContent = '✓ Aplicativo instalado — abrir'; btn.classList.add('installed'); }
     document.querySelectorAll('.installTrigger').forEach(function (b) { if (b !== btn) b.style.display = 'none'; });
     var nav = document.querySelector('.opts'); if (nav) nav.style.gridTemplateColumns = '1fr 1fr';
@@ -174,6 +181,8 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
     document.querySelectorAll('.installTrigger').forEach(function (b) { if (b !== btn) b.style.display = ''; });
     var nav = document.querySelector('.opts'); if (nav) nav.style.gridTemplateColumns = '';
     var h1 = document.querySelector('.hero h1'); if (h1) h1.innerHTML = 'Baixe o aplicativo<br><em>da Axis</em>';
+    var ub2 = document.getElementById('undoInstall'); if (ub2) ub2.style.display = 'none';
+    var fp2 = document.querySelector('#baixar .free'); if (fp2) fp2.textContent = 'Grátis · Funciona em Android e iPhone · Ocupa quase nada de memória';
   }
   window.__axisOnInstalled = markInstalled;
   window.__axisOnInstallable = markInstallable;
@@ -193,13 +202,14 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var inApp = /instagram|fbav|fban/i.test(navigator.userAgent);
     if (inApp) { showNote('Você está dentro do Instagram: toque nos três pontinhos e em "Abrir no Chrome" para instalar em 1 clique.'); }
-    else if (ios) { showNote('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" — a Apple não permite instalação por botão.'); }
+    else if (ios) { showNote('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início". Feito isso, toque no botão abaixo — a gente não mostra mais a opção de baixar neste aparelho.'); var ib2 = document.getElementById('iosDoneBtn'); if (ib2) ib2.style.display = 'flex'; }
     else { showNote('Seu navegador não liberou a instalação automática agora — abra o menu do navegador (⋮) e toque em "Instalar aplicativo".'); }
   }
   var waitTimer = null;
   document.querySelectorAll('.installTrigger').forEach(function (b) { b.addEventListener('click', function () {
     if (installed) { location.href = '/aplicativo/app/'; return; }
     if (firePrompt()) return;
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { fallbackNote(); return; }
     /* O Chrome ainda nao entregou o beforeinstallprompt nesta visita: aguarda o
        evento chegar e dispara sozinho (sem novo clique) por ate ~8s; so entao
        mostra a orientacao manual. */
@@ -215,6 +225,17 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
       if (tries >= 16) { clearInterval(waitTimer); waitTimer = null; if (main) main.textContent = oldTxt; fallbackNote(); }
     }, 500);
   }); });
+  var iosBtn = document.getElementById('iosDoneBtn');
+  if (iosBtn) iosBtn.addEventListener('click', function () { markInstalled(); });
+  var undoLink = document.getElementById('undoInstallLink');
+  if (undoLink) undoLink.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    try { localStorage.removeItem('axisAppInstalled'); } catch (e) {}
+    try { document.cookie = 'axisAppInstalled=; Max-Age=0; Path=/; SameSite=Lax; Secure'; } catch (e) {}
+    try { fetch('/api/installed', { method: 'DELETE', keepalive: true }).catch(function () {}); } catch (e) {}
+    note.classList.remove('show');
+    markInstallable();
+  });
 })();
 </script>
 </body>
