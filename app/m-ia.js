@@ -159,13 +159,59 @@ window.vCardapio=p=>aiPage('Cardápio da semana','Cardápio simples para a sua r
 window.vTreino=p=>aiPage('Corrida e treino','Plano de 4 semanas que cabe na sua agenda e se ajusta nas semanas de plantão.',
  `<div class="grid2">${opt('modalidade','Modalidade',['Corrida','Musculação','Corrida + musculação','Caminhada','Treino em casa (sem equipamento)'])}${opt('nivel','Nível',['Iniciante','Intermediário','Avançado'])}</div>${inp('objetivo','Objetivo','Ex.: correr 5 km, voltar a treinar, prova de 10 km')}${inp('dias','Dias e tempo','Ex.: 3 vezes por semana, 40 minutos')}`,'fisico',{btn:'Montar plano',print:true});
 
-/* ---------- Axis: IA própria da Axis (chat livre, Workers AI via /api/ai) ---------- */
+/* ---------- Axis: IA própria da Axis (chat estilo ChatGPT, identidade Axis) ---------- */
 window.mAxis=p=>{
-  let msgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas deste aplicativo. O que você quer resolver hoje?'}];
-  main.innerHTML=head('Fale com o nosso robô Axis','A IA da Axis, dentro do seu aplicativo. Conversa livre: pergunte e ela responde — e indica a ferramenta certa do app quando for o caso.')+`<div class="chatbox" id="axchat" aria-live="polite"></div><form class="chatin" id="axf"><input id="axm" placeholder="Pergunte ao Axis…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form></div>`;
-  const C=$('#axchat'),draw=()=>{C.innerHTML=msgs.map(m=>`<div class="bub ${m.role==='assistant'?'pt':'me'}">${m.role==='assistant'?md(m.content):esc(m.content)}</div>`).join('');C.scrollTop=C.scrollHeight};
-  const send=async()=>{const w=document.createElement('div');w.className='bub pt';w.innerHTML='<span class="spin"></span>';C.append(w);C.scrollTop=C.scrollHeight;
-    try{const j=await ai('axis',{msgs});msgs.push({role:'assistant',content:j.text})}catch(e){msgs.push({role:'assistant',content:'('+e.message+')'})}draw()};
-  $('#axf').onsubmit=e=>{e.preventDefault();const v=$('#axm').value.trim();if(!v)return;msgs.push({role:'user',content:v});$('#axm').value='';draw();send()};
-  draw();
+  if(!document.getElementById('axcss')){const st=document.createElement('style');st.id='axcss';st.textContent=`
+  .axhead{display:flex;align-items:center;gap:13px;padding:14px 2px 14px;border-bottom:1px solid var(--line)}
+  .axava{width:46px;height:46px;flex:none;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(15,42,34,.25)}
+  .axava.sm{width:32px;height:32px;font-size:17px;box-shadow:none;margin-top:2px}
+  .axname{font-family:var(--display);font-size:21px;line-height:1.1;color:var(--ink)}
+  .axstatus{font-size:12.5px;color:var(--sage-d);display:flex;align-items:center;gap:6px;margin-top:3px}
+  .axstatus i{width:8px;height:8px;border-radius:50%;background:#2FA36B;display:inline-block}
+  .axmsgs{padding:20px 2px 6px;display:flex;flex-direction:column;gap:20px}
+  .axrow{display:flex;gap:10px;align-items:flex-start}
+  .axrow.me{justify-content:flex-end}
+  .axbody{max-width:86%;min-width:0}
+  .axwho{font-size:12px;font-weight:700;color:var(--sage-d);margin:3px 0 5px}
+  .axtext{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 15px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+  .axtext p{margin:0 0 9px}.axtext p:last-child{margin-bottom:0}
+  .axtext ul,.axtext ol{margin:0 0 9px;padding-left:20px}
+  .axbub{background:var(--forest);color:var(--cream);border-radius:16px 4px 16px 16px;padding:11px 15px;font-size:15.5px;line-height:1.55;max-width:86%;white-space:pre-wrap}
+  .axdots{display:inline-flex;gap:5px;padding:8px 2px 4px}
+  .axdots span{width:7px;height:7px;border-radius:50%;background:var(--sage-d);opacity:.35;animation:axb 1.2s infinite}
+  .axdots span:nth-child(2){animation-delay:.15s}.axdots span:nth-child(3){animation-delay:.3s}
+  @keyframes axb{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+  .axchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 2px 6px 42px}
+  .axchip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;text-align:left}
+  .axchip:active{background:var(--sage-2)}
+  .axbar{position:sticky;bottom:8px;padding-top:6px}
+  .axin{display:flex;gap:9px;align-items:flex-end;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:7px 7px 7px 18px;box-shadow:0 8px 28px rgba(15,42,34,.10)}
+  .axin:focus-within{border-color:var(--sage)}
+  .axin textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15.5px;line-height:1.45;max-height:120px;padding:9px 0;background:transparent;color:var(--ink)}
+  .axsend{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .axsend:disabled{opacity:.35;cursor:default}
+  .axhint{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+  `;document.head.appendChild(st)}
+  let msgs=window._axMsgs||(window._axMsgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas deste aplicativo. O que você quer resolver hoje?'}]);
+  const SUGS=['Como divulgo meu consultório sem ferir o CFM?','Me dá ideias de posts pra esta semana','Quanto devo cobrar na consulta?','Escreve uma mensagem de confirmação de consulta'];
+  main.innerHTML=`<div class="wrap"><div class="view-h noprint"><a class="back" href="#/">‹ Todas as ferramentas</a></div>
+  <div class="axhead"><span class="axava">🤖</span><div><div class="axname">Axis</div><div class="axstatus"><i></i>IA da Axis · online agora</div></div></div>
+  <div class="axmsgs" id="axchat" aria-live="polite"></div>
+  <div class="axchips" id="axchips">${SUGS.map(s=>`<button type="button" class="axchip">${s}</button>`).join('')}</div>
+  <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form></div>`;
+  const C=$('#axchat'),T=$('#axm'),B=$('#axsend'),CH=$('#axchips');
+  const rowA=h=>`<div class="axrow"><span class="axava sm">🤖</span><div class="axbody"><div class="axwho">Axis</div><div class="axtext">${h}</div></div></div>`;
+  const draw=()=>{C.innerHTML=msgs.map(m=>m.role==='assistant'?rowA(md(m.content)):`<div class="axrow me"><div class="axbub">${esc(m.content)}</div></div>`).join('');CH.style.display=msgs.length<=1?'flex':'none'};
+  const toEnd=()=>{const l=C.lastElementChild;if(l)l.scrollIntoView({block:'end'})};
+  const grow=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight,120)+'px';B.disabled=!T.value.trim()};
+  const send=async()=>{
+    const w=document.createElement('div');w.innerHTML=rowA('<span class="axdots"><span></span><span></span><span></span></span>');const el=w.firstElementChild;C.append(el);el.scrollIntoView({block:'end'});
+    try{const j=await ai('axis',{msgs});msgs.push({role:'assistant',content:j.text})}catch(e){msgs.push({role:'assistant',content:'('+e.message+')'})}
+    draw();toEnd()};
+  const ask=v=>{v=(v||'').trim();if(!v)return;msgs.push({role:'user',content:v});T.value='';grow();draw();toEnd();send()};
+  CH.querySelectorAll('.axchip').forEach(c=>c.onclick=()=>ask(c.textContent));
+  T.addEventListener('input',grow);
+  T.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(T.value)}});
+  $('#axf').onsubmit=e=>{e.preventDefault();ask(T.value)};
+  draw();grow();setTimeout(()=>T.focus(),60);
 };
