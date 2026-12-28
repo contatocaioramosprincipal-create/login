@@ -11,7 +11,6 @@
 <title>AXIS Lab · Plataforma para médicos</title>
 <meta name="description" content="AXIS Lab: 10 ferramentas para o médico. Consulta com IA, documentos, calculadoras clínicas, radar de estudos, financeiro, glosas, marketing ético, secretária, jurídico e vida do médico.">
 <meta name="theme-color" content="#0F2A22">
-<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -310,8 +309,6 @@ body{font-size:16.5px}
 </div></dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="/install.js"></script>
 <script src="/track.js?v=1" defer></script>
 <script src="/app/core.js?v=8"></script>
 <script src="/app/m-tools.js?v=1"></script>
@@ -321,6 +318,6 @@ body{font-size:16.5px}
 <script src="/app/m-ia.js?v=6"></script>
 <script src="/app/m-vida.js?v=6"></script>
 <script src="/app/m-jursec.js?v=6"></script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+<!-- AXIS: /app/ nao registra mais o SW da raiz (identidade instalavel unica = /aplicativo/) -->
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="Aplicativo gratuito da Axis para médicos: 41 ferramentas para o consultório. Instale em 1 clique, direto pelo site.">
 <link rel="manifest" href="/aplicativo/manifest.webmanifest">
 <meta name="theme-color" content="#0F2A22">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/aplicativo/icons/app-touch-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -98,7 +98,7 @@ footer{color:#6E8377;font-size:12.5px;text-align:center;margin-top:40px;line-hei
 
   <section class="card" id="baixar">
     <div class="install">
-      <img src="/icons/icon-512.png" alt="Ícone do aplicativo Axis">
+      <img src="/aplicativo/icons/app-icon-512.png" alt="Ícone do aplicativo Axis">
       <div>
         <h2>Axis — Aplicativo do Médico</h2>
         <p>AxisMed · Grátis · 41 ferramentas<br>Para médicos e clínicas</p>
@@ -155,7 +155,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   function showNote(t) { note.textContent = t; note.classList.add('show'); }
   if (standalone) { btn.textContent = 'Aplicativo já instalado — abrir ferramentas'; }
-  try { var u = JSON.parse(localStorage.getItem('axisAppUser') || 'null'); if (u && u.nome) { var hb = document.getElementById('helloBar'); document.getElementById('helloTxt').innerHTML = 'Olá, <b>' + u.nome.split(' ')[0] + '</b> — você já está conectado. <a href="/app/" style="color:var(--sage);font-weight:700">Abrir as ferramentas →</a>'; var ab = document.getElementById('acessarBtn'); if (ab) { ab.href = '/app/'; } hb.style.display = 'flex'; document.getElementById('logoutBtn').addEventListener('click', function () { localStorage.removeItem('axisAppUser'); hb.style.display = 'none'; }); } } catch (e) {}
+  try { var u = JSON.parse(localStorage.getItem('axisAppUser') || 'null'); if (u && u.nome) { var hb = document.getElementById('helloBar'); document.getElementById('helloTxt').innerHTML = 'Olá, <b>' + u.nome.split(' ')[0] + '</b> — você já está conectado. <a href="/aplicativo/app/" style="color:var(--sage);font-weight:700">Abrir as ferramentas →</a>'; var ab = document.getElementById('acessarBtn'); if (ab) { ab.href = '/aplicativo/app/'; } hb.style.display = 'flex'; document.getElementById('logoutBtn').addEventListener('click', function () { localStorage.removeItem('axisAppUser'); hb.style.display = 'none'; }); } } catch (e) {}
   function firePrompt() {
     var p = window.__axisPrompt;
     if (!p) return false;
@@ -173,7 +173,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   }
   var waitTimer = null;
   document.querySelectorAll('.installTrigger').forEach(function (b) { b.addEventListener('click', function () {
-    if (standalone) { location.href = '/app/'; return; }
+    if (standalone) { location.href = '/aplicativo/app/'; return; }
     if (firePrompt()) return;
     /* O Chrome ainda nao entregou o beforeinstallprompt nesta visita: aguarda o
        evento chegar e dispara sozinho (sem novo clique) por ate ~8s; so entao

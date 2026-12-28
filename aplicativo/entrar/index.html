@@ -7,7 +7,7 @@
 <meta name="description" content="Acesse o aplicativo gratuito da Axis para médicos: cadastro simples, sem senha.">
 <link rel="manifest" href="/aplicativo/manifest.webmanifest">
 <meta name="theme-color" content="#0F2A22">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/aplicativo/icons/app-touch-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Axis">
@@ -62,7 +62,7 @@ input:focus{border-color:var(--sage)}
 
   <main class="card">
     <div class="appbox">
-      <img src="/icons/icon-512.png" alt="Ícone do aplicativo Axis">
+      <img src="/aplicativo/icons/app-icon-512.png" alt="Ícone do aplicativo Axis">
       <div class="t"><b>Axis — Aplicativo do Médico</b><span>Grátis · 41 ferramentas · no seu celular</span></div>
       <button type="button" id="appInstall">Instalar</button>
     </div>
@@ -71,7 +71,7 @@ input:focus{border-color:var(--sage)}
     <div id="already">
       <h1>Você já está conectado</h1>
       <p id="alreadyTxt"></p>
-      <a href="/app/">Entrar no aplicativo →</a>
+      <a href="/aplicativo/app/">Entrar no aplicativo →</a>
       <button type="button" id="switchBtn">Sair e usar outra conta</button>
     </div>
 
@@ -169,7 +169,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
       fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ type: 'cadastro', nome: nome, crm: crm, whatsapp: tel, email: email, ferramenta: 'aplicativo' }) }).catch(function () {});
     } catch (e) {}
     submit.textContent = 'Entrando…';
-    setTimeout(function () { location.href = '/app/'; }, 450);
+    setTimeout(function () { location.href = '/aplicativo/app/'; }, 450);
   });
 })();
 </script>

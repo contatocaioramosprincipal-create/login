@@ -1,9 +1,12 @@
-const C='axislab-v5';
-const SHELL=['/app/','/install.js','/manifest.webmanifest','/favicon.svg','/icons/icon-192.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
-  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/app/'))));
+/* AXIS - service worker da raiz DESATIVADO (2026-12-28).
+   A identidade instalavel do dominio e uma so: "Axis - Aplicativo do Medico" (/aplicativo/, SW proprio).
+   Este worker limpa os caches antigos do AXIS Lab e se desregistra. */
+self.addEventListener('install', function (e) { self.skipWaiting(); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys()
+      .then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+      .then(function () { return self.clients.claim(); })
+      .then(function () { return self.registration.unregister(); })
+  );
 });
