@@ -156,20 +156,39 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   function showNote(t) { note.textContent = t; note.classList.add('show'); }
   if (standalone) { btn.textContent = 'Aplicativo já instalado — abrir ferramentas'; }
   try { var u = JSON.parse(localStorage.getItem('axisAppUser') || 'null'); if (u && u.nome) { var hb = document.getElementById('helloBar'); document.getElementById('helloTxt').innerHTML = 'Olá, <b>' + u.nome.split(' ')[0] + '</b> — você já está conectado. <a href="/app/" style="color:var(--sage);font-weight:700">Abrir as ferramentas →</a>'; var ab = document.getElementById('acessarBtn'); if (ab) { ab.href = '/app/'; } hb.style.display = 'flex'; document.getElementById('logoutBtn').addEventListener('click', function () { localStorage.removeItem('axisAppUser'); hb.style.display = 'none'; }); } } catch (e) {}
-  document.querySelectorAll('.installTrigger').forEach(function (b) { b.addEventListener('click', async function () {
-    if (standalone) { location.href = '/app/'; return; }
+  function firePrompt() {
     var p = window.__axisPrompt;
-    if (p) {
-      window.__axisPrompt = null;
-      p.prompt();
-      try { var c = await p.userChoice; showNote(c && c.outcome === 'accepted' ? 'Instalando… o ícone da Axis vai aparecer na sua tela inicial.' : 'Instalação cancelada — toque em Baixar quando quiser instalar.'); } catch (e) {}
-      return;
-    }
+    if (!p) return false;
+    window.__axisPrompt = null;
+    try { p.prompt(); } catch (e) { return false; }
+    if (p.userChoice) { p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { showNote('Instalando… o ícone da Axis vai aparecer na sua tela inicial.'); } else { fallbackNote(); } }).catch(function () {}); }
+    return true;
+  }
+  function fallbackNote() {
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var inApp = /instagram|fbav|fban/i.test(navigator.userAgent);
     if (inApp) { showNote('Você está dentro do Instagram: toque nos três pontinhos e em "Abrir no Chrome" para instalar em 1 clique.'); }
     else if (ios) { showNote('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" — a Apple não permite instalação por botão.'); }
     else { showNote('Seu navegador não liberou a instalação automática agora — abra o menu do navegador (⋮) e toque em "Instalar aplicativo".'); }
+  }
+  var waitTimer = null;
+  document.querySelectorAll('.installTrigger').forEach(function (b) { b.addEventListener('click', function () {
+    if (standalone) { location.href = '/app/'; return; }
+    if (firePrompt()) return;
+    /* O Chrome ainda nao entregou o beforeinstallprompt nesta visita: aguarda o
+       evento chegar e dispara sozinho (sem novo clique) por ate ~8s; so entao
+       mostra a orientacao manual. */
+    var main = document.getElementById('installBtn');
+    var oldTxt = main ? main.textContent : '';
+    if (main) main.textContent = 'Preparando instalação…';
+    showNote('Preparando a instalação…');
+    if (waitTimer) clearInterval(waitTimer);
+    var tries = 0;
+    waitTimer = setInterval(function () {
+      tries++;
+      if (firePrompt()) { clearInterval(waitTimer); waitTimer = null; if (main) main.textContent = oldTxt; return; }
+      if (tries >= 16) { clearInterval(waitTimer); waitTimer = null; if (main) main.textContent = oldTxt; fallbackNote(); }
+    }, 500);
   }); });
 })();
 </script>
