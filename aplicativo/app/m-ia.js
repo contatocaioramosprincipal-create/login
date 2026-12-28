@@ -39,13 +39,22 @@ async function transcribe(blob,onp){
 window.mConsulta=p=>{
   let rec=null,chunks=[],t0=0,tick=null;
   aiPage('Consulta IA','Grave a consulta (com o consentimento do paciente) ou cole suas anotações. A IA devolve a evolução em SOAP, as orientações ao paciente e os documentos sugeridos. O áudio não é guardado.',
-  `<div class="recbox"><button class="recbtn" type="button" id="recB" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="recL">Gravar consulta</span></button><div class="rect" id="recT">00:00</div></div>
-   <p class="hint" id="recS">Toque para gravar. Toque de novo para parar: a transcrição aparece abaixo e a documentação é gerada.</p>
-   ${ta('texto','Transcrição e anotações (pode editar)','Ex.: Paciente 54 anos, refere cefaleia há 2 semanas…',7)}`,
-  'consulta',{btn:'Gerar documentação',print:true,loading:'Organizando a consulta…',
+  `<div class="recpanel" id="recPanel">
+     <div class="recpanel-ic">${ic('mic')}</div>
+     <button class="recbtn2" type="button" id="recB" aria-pressed="false" aria-label="Gravar consulta"><span class="recpulse" aria-hidden="true"></span><svg class="recmic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.8 21h6.4"/></svg></button>
+     <div class="recmeta"><div class="rect" id="recT">00:00</div><span id="recL" class="reclabel">Gravar consulta</span></div>
+     <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <p class="hint recstatus" id="recS">Toque no microfone para gravar. Toque de novo para parar: a transcrição aparece abaixo e a documentação é gerada.</p>
+   <div class="editor3d">
+     <div class="editor3d-h"><span class="editor3d-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8.5 19.5 2 21l1.5-6.5z"/></svg>Transcrição e anotações</span><span class="editor3d-tag">Pode editar</span></div>
+     <textarea id="a-texto" data-a="texto" rows="7" placeholder="Ex.: Paciente 54 anos, refere cefaleia há 2 semanas…"></textarea>
+     <div class="editor3d-f">Dica: o teclado do celular também dita por voz — toque no microfone do teclado para falar em vez de digitar.</div>
+   </div>`,
+  'consulta',{btn:'<svg class="btnic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M18.6 14.4l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg> Gerar documentação',print:true,loading:'Organizando a consulta…',
    hint:'Peça autorização ao paciente antes de gravar. Revise tudo antes de colar no prontuário.',
    collect:async f=>{const v=vals(f);if(!v.texto){toast('Grave ou escreva algo antes');return null}return v},
-   init:f=>{const B=$('#recB'),L=$('#recL'),T=$('#recT'),S=$('#recS'),X=$('#a-texto');
+   init:f=>{const B=$('#recB'),L=$('#recL'),T=$('#recT'),S=$('#recS'),X=$('#a-texto'),P=$('#recPanel');
     if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){B.disabled=true;S.textContent='Este navegador não grava áudio. Use a caixa de texto (o teclado do celular tem ditado).';return}
     B.onclick=async()=>{
       if(rec&&rec.state==='recording'){rec.stop();return}
@@ -53,13 +62,13 @@ window.mConsulta=p=>{
         const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported?.(m))||'';
         rec=new MediaRecorder(st,mt?{mimeType:mt}:undefined);
         rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-        rec.onstop=async()=>{st.getTracks().forEach(x=>x.stop());clearInterval(tick);B.setAttribute('aria-pressed','false');L.textContent='Gravar de novo';B.disabled=true;
+        rec.onstop=async()=>{st.getTracks().forEach(x=>x.stop());clearInterval(tick);if(P)P.classList.remove('recording');B.setAttribute('aria-pressed','false');L.textContent='Gravar de novo';B.disabled=true;
           S.textContent='Preparando o áudio…';
           try{const txt=await transcribe(new Blob(chunks,{type:rec.mimeType||'audio/webm'}),(d,n)=>S.textContent=`Transcrevendo… ${Math.round(d/n*100)}%`);
             if(!txt)throw new Error('Não consegui entender o áudio. Tente gravar mais perto do microfone.');
             X.value=(X.value?X.value+'\n\n':'')+txt;S.textContent='Transcrição pronta. Gerando a documentação…';f.requestSubmit()}
           catch(e){S.textContent=e.message||'Não consegui transcrever. Tente de novo.'}finally{B.disabled=false;chunks=[]}};
-        rec.start(1000);t0=Date.now();B.setAttribute('aria-pressed','true');L.textContent='Parar e gerar';S.textContent='Gravando…';
+        rec.start(1000);t0=Date.now();if(P)P.classList.add('recording');B.setAttribute('aria-pressed','true');L.textContent='Parar e gerar';S.textContent='Gravando…';
         tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);T.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s>=3600)rec.stop()},500);
       }catch{S.textContent='Sem acesso ao microfone. Libere a permissão no navegador.'}
     }}});
