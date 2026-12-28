@@ -1,0 +1,16 @@
+{
+  "name": "Axis — Aplicativo do Médico",
+  "short_name": "Axis",
+  "description": "Ferramentas gratuitas da Axis para médicos e clínicas: quanto cobrar, convênios, metas e mais.",
+  "lang": "pt-BR",
+  "start_url": "/aplicativo/",
+  "scope": "/aplicativo/",
+  "display": "standalone",
+  "background_color": "#0F2A22",
+  "theme_color": "#0F2A22",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Axis — Aplicativo do Médico · Grátis</title>
+<meta name="description" content="Aplicativo gratuito da Axis para médicos: 41 ferramentas para o consultório. Instale em 1 clique, direto pelo site.">
+<link rel="manifest" href="/aplicativo/manifest.webmanifest">
+<meta name="theme-color" content="#0F2A22">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Axis">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Captura o prompt de instalação o quanto antes (1 clique no botão). */
+window.__axisPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__axisPrompt = e; });
+window.addEventListener('appinstalled', function () { window.__axisPrompt = null; var b = document.getElementById('installBtn'); if (b) { b.textContent = 'Aplicativo já instalado — abrir ferramentas'; } });
+</script>
+<style>
+:root{--night:#071410;--forest:#0F2A22;--pine:#123528;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#E9F2EC;--mut:#A7BCAF;--line:rgba(242,235,221,.12);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 600px at 50% -10%,#17402F 0%,var(--night) 55%);color:var(--txt);font-family:var(--f);min-height:100svh}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.logo b{font-weight:700;letter-spacing:.42em;font-size:15px}
+.top a.site{color:var(--mint);font-size:13.5px;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#E8C96A;color:#3A2E05;font-weight:700;font-size:12.5px;letter-spacing:.08em;padding:9px 16px;border-radius:999px;text-transform:uppercase}
+.hero{padding:26px 0 6px;text-align:left}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--sage)}
+.hero p{color:var(--mut);font-size:16.5px;line-height:1.55;max-width:560px}
+.hero p b{color:var(--txt)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:30px}
+.install{display:flex;gap:18px;align-items:center}
+.install img{width:84px;height:84px;border-radius:20px;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.install h2{font-size:21px;font-weight:650}
+.install p{color:var(--mut);font-size:14.5px;margin-top:5px;line-height:1.5}
+#installBtn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:var(--sage);color:var(--forest);border:0;cursor:pointer;font:700 17.5px/1 var(--f);letter-spacing:.02em;padding:19px 22px;border-radius:999px;text-transform:uppercase}
+#installBtn:active{transform:scale(.99)}
+#installNote{display:none;color:var(--mint);font-size:13.5px;line-height:1.5;margin-top:14px;text-align:center}
+#installNote.show{display:block}
+.free{color:var(--sage);font-weight:600;font-size:14px;margin-top:16px;text-align:center}
+h3.sec{font-size:13px;letter-spacing:.22em;color:var(--mint);text-transform:uppercase;margin:44px 0 6px}
+.tools-h{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.search{margin:18px 0 20px}
+.search input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--txt);font:500 16px var(--f);padding:15px 18px;outline:none}
+.search input:focus{border-color:var(--sage)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.install{align-items:flex-start}}
+.tool{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tool .ic{width:42px;height:42px;border-radius:12px;background:rgba(127,184,154,.14);display:flex;align-items:center;justify-content:center;color:var(--sage)}
+.tool .ic svg{width:22px;height:22px}
+.tool h4{font-size:17.5px;font-weight:650}
+.tool p{color:var(--mut);font-size:14px;line-height:1.5;flex:1}
+.tool a{align-self:flex-start;color:var(--forest);background:var(--sage);text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
+.nores{display:none;color:var(--mut);font-size:15px;padding:14px 2px}
+.cta{margin-top:36px;text-align:center;background:linear-gradient(160deg,rgba(127,184,154,.16),rgba(127,184,154,.05));border:1px solid rgba(127,184,154,.35);border-radius:20px;padding:28px 24px}
+.cta h4{font-size:21px;font-weight:650}
+.cta p{color:var(--mut);margin:8px 0 18px;font-size:15px}
+.cta a{display:inline-flex;background:#1FA855;color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px;font-size:15.5px}
+footer{color:#6E8377;font-size:12.5px;text-align:center;margin-top:40px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/" aria-label="AXIS, página inicial"><svg width="26" height="30" viewBox="0 0 44 50" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/><rect x="2" y="48" width="40" height="1.6" fill="#7FB89A"/></svg><b>AXIS</b></a>
+    <a class="site" href="/">axismed.app.br</a>
+  </header>
+
+  <section class="hero">
+    <span class="pill">Aplicativo para médicos — 100% gratuito</span>
+    <h1>Baixe o aplicativo<br><em>da Axis</em></h1>
+    <p>Além de usar direto pelo site, você pode <b>instalar o aplicativo</b> e deixar o ícone da Axis na tela inicial do seu celular: um toque e você entra nas <b>41 ferramentas</b>, sem abrir o navegador.</p>
+  </section>
+
+  <section class="card" id="baixar">
+    <div class="install">
+      <img src="/icons/icon-512.png" alt="Ícone do aplicativo Axis">
+      <div>
+        <h2>Axis — Aplicativo do Médico</h2>
+        <p>AxisMed · Grátis · 41 ferramentas<br>Para médicos e clínicas</p>
+      </div>
+    </div>
+    <button id="installBtn" type="button">↓ Baixar o aplicativo</button>
+    <p id="installNote" role="status"></p>
+    <p class="free">Grátis · Funciona em Android e iPhone · Ocupa quase nada de memória</p>
+  </section>
+
+  <h3 class="sec">Ferramentas do aplicativo</h3>
+  <p class="tools-h">Tudo na mesma página, direto:</p>
+  <div class="search"><input id="q" type="search" placeholder="Buscar ferramenta… (ex.: convênios, meta)" aria-label="Buscar ferramenta"></div>
+  <div class="grid" id="grid">
+    <article class="tool" data-name="quanto cobrar preço consulta valor">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 9.2c-.7-1-2-1.5-3.5-1.5-2 0-3.4 1-3.4 2.3 0 3 7 1.6 7 4.4 0 1.3-1.5 2.2-3.6 2.2-1.6 0-3-.6-3.7-1.6"/></svg></div>
+      <h4>Quanto cobrar</h4><p>Calcule o preço ideal da sua consulta com base nos seus custos e na sua meta.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+    <article class="tool" data-name="convênios planos operadoras credenciamento">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></div>
+      <h4>Convênios</h4><p>Compare convênios, valores pagos e veja quais valem a pena para o seu consultório.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+    <article class="tool" data-name="meta do mês faturamento objetivo receita">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+      <h4>Meta do mês</h4><p>Defina a meta de faturamento do mês e acompanhe quanto falta, dia a dia.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+    <article class="tool" data-name="pf ou pj pessoa física jurídica imposto regime">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg></div>
+      <h4>PF ou PJ</h4><p>Compare atuar como pessoa física ou jurídica e descubra onde você paga menos imposto.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+    <article class="tool" data-name="reajuste tabela honorários aumento">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 15l5-5 4 3 6-7M15 6h4v4"/></svg></div>
+      <h4>Reajuste</h4><p>Calcule o reajuste da sua tabela de honorários sem perder margem nem pacientes.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+    <article class="tool" data-name="equipamento comprar investimento retorno aparelho">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></div>
+      <h4>Equipamento</h4><p>Antes de comprar um equipamento, calcule em quantos atendimentos ele se paga.</p>
+      <a href="/app/">Abrir →</a>
+    </article>
+  </div>
+  <p class="nores" id="nores">Nenhuma ferramenta encontrada para essa busca.</p>
+
+  <section class="cta">
+    <h4>Quer o aplicativo com a identidade da sua clínica?</h4>
+    <p>Seu nome, sua marca, seus pacientes — a Axis monta pra você.</p>
+    <a href="https://wa.me/5548984613075?text=Ol%C3%A1!%20Quero%20meu%20aplicativo%20da%20Axis.">Quero meu aplicativo → no WhatsApp</a>
+  </section>
+
+  <footer>AXIS · Tecnologia para médicos — axismed.app.br<br>O aplicativo é gratuito e instalado direto pelo site, sem loja.</footer>
+</div>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativo/sw.js', { scope: '/aplicativo/' }).catch(function () {}); }
+(function () {
+  var btn = document.getElementById('installBtn'), note = document.getElementById('installNote');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  function showNote(t) { note.textContent = t; note.classList.add('show'); }
+  if (standalone) { btn.textContent = 'Aplicativo já instalado — abrir ferramentas'; }
+  btn.addEventListener('click', async function () {
+    if (standalone) { document.getElementById('grid').scrollIntoView({ behavior: 'smooth' }); return; }
+    var p = window.__axisPrompt;
+    if (p) {
+      window.__axisPrompt = null;
+      p.prompt();
+      try { var c = await p.userChoice; showNote(c && c.outcome === 'accepted' ? 'Instalando… o ícone da Axis vai aparecer na sua tela inicial.' : 'Instalação cancelada — toque em Baixar quando quiser instalar.'); } catch (e) {}
+      return;
+    }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var inApp = /instagram|fbav|fban/i.test(navigator.userAgent);
+    if (inApp) { showNote('Você está dentro do Instagram: toque nos três pontinhos e em "Abrir no Chrome" para instalar em 1 clique.'); }
+    else if (ios) { showNote('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" — a Apple não permite instalação por botão.'); }
+    else { showNote('Seu navegador não liberou a instalação automática agora — abra o menu do navegador (⋮) e toque em "Instalar aplicativo".'); }
+  });
+  var q = document.getElementById('q'), cards = Array.prototype.slice.call(document.querySelectorAll('.tool')), nores = document.getElementById('nores');
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase(), vis = 0;
+    cards.forEach(function (c) { var ok = !t || (c.getAttribute('data-name') + ' ' + c.querySelector('h4').textContent.toLowerCase()).indexOf(t) >= 0; c.style.display = ok ? '' : 'none'; if (ok) vis++; });
+    nores.style.display = vis ? 'none' : 'block';
+  });
+})();
+</script>
+</body>
+</html>
