@@ -29,6 +29,28 @@
   body>header.nav .menu-b{width:auto;white-space:nowrap}
   #axis-orbital-hero iframe{height:max(690px,calc(100svh - 64px - env(safe-area-inset-top,0px)))!important}
 }
+/* Header fit mobile (2026-12-28): logo + "App gratuito" + "Menu" inteiros, sem corte.
+   Antes (<=560px herdado do desktop): wrap padding 20px/lado, gap 12-20px, logo SVG 30px,
+   "AXIS" 16px/letter-spacing .42em, .btn padding 10px 20px, font 15px, gap 10px, icone 18px
+   => total aprox. 389px em viewport de 360px (Menu cortado). Desktop >=768px inalterado. */
+@media(max-width:560px){
+  body>header.nav .wrap{height:60px;gap:8px;padding-left:12px;padding-right:12px;min-width:0}
+  body>header.nav .logo{gap:6px;flex:0 1 auto;min-width:0}
+  body>header.nav .logo svg{width:24px;height:28px;flex:none}
+  body>header.nav .logo b{font-size:13px;letter-spacing:.30em;margin-right:-.30em}
+  body>header.nav .ctas{gap:8px;flex:0 1 auto;min-width:0;flex-wrap:nowrap}
+  body>header.nav .ctas .btn{min-height:38px;padding:8px 11px;font-size:13px;gap:6px;flex:0 1 auto;min-width:0;white-space:nowrap}
+  body>header.nav .ctas .btn svg{width:15px;height:15px}
+}
+@media(max-width:380px){
+  body>header.nav .wrap{gap:6px;padding-left:10px;padding-right:10px}
+  body>header.nav .logo{gap:5px}
+  body>header.nav .logo svg{width:22px;height:26px}
+  body>header.nav .logo b{font-size:12px;letter-spacing:.26em;margin-right:-.26em}
+  body>header.nav .ctas{gap:6px}
+  body>header.nav .ctas .btn{padding:7px 10px;font-size:12px;gap:5px}
+  body>header.nav .ctas .btn svg{width:14px;height:14px}
+}
 </style></head>
 <body>
 <header class="nav"><div class="wrap">
