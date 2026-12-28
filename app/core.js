@@ -19,6 +19,7 @@ const ICON={
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
  check:'<path d="M5 12l4 4 10-10"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+ book:'<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>'
 };
 const ic=k=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`;
@@ -135,6 +136,7 @@ const TOOLS=[
  {id:'estudio',ic:'scan',t:'Estúdio de Marketing Ético',d:'Raio-X, ideias de posts, roteiros, verificador CFM e respostas a avaliações.',mods:[['raiox','Raio-X',()=>raiox],['posts','Ideias de posts',()=>window.mPosts],['cfm','Verificador CFM',()=>window.mCFM],['avaliacoes','Responder avaliação',()=>window.mAval],['datas','Datas da saúde',()=>window.mDatas]]},
  {id:'secretaria',ic:'chat',t:'Central da Secretária',d:'Scripts, treino com paciente difícil, mensagens delicadas e rotinas.',mods:[['scripts','Scripts',()=>scripts],['treino','Treino com IA',()=>window.mTreino],['mensagem','Mensagem difícil',()=>window.mMsg],['rotina','Abertura e fechamento',()=>window.mRotina]]},
  {id:'juridico',ic:'shield',t:'Escudo Jurídico',d:'LGPD, termos, modelos de contrato e dúvidas sobre as regras do CFM.',mods:[['lgpd','Checklist LGPD',()=>lgpd],['posso','Posso fazer isso?',()=>window.mPosso],['modelos','Modelos',()=>window.mModelosJur]]},
+ {id:'guias',ic:'book',t:'Guias Axis',d:'Guias práticos para baixar: vídeo, Instagram, WhatsApp da clínica, Google e regras do CFM.',mods:[['baixar','Guias para baixar',()=>window.mGuias]]},
  {id:'vida',ic:'users',t:'Vida do Médico',d:'Plantões, cardápio, treino, sono pós-plantão, pausa e finanças pessoais.',mods:[['plantoes','Plantões',()=>window.vPlantoes],['cardapio','Cardápio',()=>window.vCardapio],['treino','Corrida e treino',()=>window.vTreino],['sono','Sono e plantão',()=>window.vSono],['pausa','Pausa de 3 minutos',()=>window.vPausa],['futuro','Liberdade financeira',()=>window.vFuturo]]}
 ];
 let CUR={tool:null,mod:null};
