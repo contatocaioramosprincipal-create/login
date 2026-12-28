@@ -167,3 +167,14 @@ window.vCardapio=p=>aiPage('Cardápio da semana','Cardápio simples para a sua r
  `${opt('objetivo','Objetivo',['Comer melhor sem complicar','Perder peso com saúde','Ganhar massa muscular','Mais energia nos plantões'])}${inp('rotina','Rotina','Ex.: consultório 8h–18h, 2 plantões noturnos por semana')}${inp('restricoes','Restrições ou preferências','Ex.: sem lactose, não gosto de peixe')}`,'cardapio',{btn:'Montar cardápio',print:true,hint:'Sugestão geral. Com alguma condição de saúde, procure um nutricionista.'});
 window.vTreino=p=>aiPage('Corrida e treino','Plano de 4 semanas que cabe na sua agenda e se ajusta nas semanas de plantão.',
  `<div class="grid2">${opt('modalidade','Modalidade',['Corrida','Musculação','Corrida + musculação','Caminhada','Treino em casa (sem equipamento)'])}${opt('nivel','Nível',['Iniciante','Intermediário','Avançado'])}</div>${inp('objetivo','Objetivo','Ex.: correr 5 km, voltar a treinar, prova de 10 km')}${inp('dias','Dias e tempo','Ex.: 3 vezes por semana, 40 minutos')}`,'fisico',{btn:'Montar plano',print:true});
+
+/* ---------- Axis: IA própria da Axis (chat livre, Workers AI via /api/ai) ---------- */
+window.mAxis=p=>{
+  let msgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas deste aplicativo. O que você quer resolver hoje?'}];
+  main.innerHTML=head('Fale com o nosso robô Axis','A IA da Axis, dentro do seu aplicativo. Conversa livre: pergunte e ela responde — e indica a ferramenta certa do app quando for o caso.')+`<div class="chatbox" id="axchat" aria-live="polite"></div><form class="chatin" id="axf"><input id="axm" placeholder="Pergunte ao Axis…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form></div>`;
+  const C=$('#axchat'),draw=()=>{C.innerHTML=msgs.map(m=>`<div class="bub ${m.role==='assistant'?'pt':'me'}">${m.role==='assistant'?md(m.content):esc(m.content)}</div>`).join('');C.scrollTop=C.scrollHeight};
+  const send=async()=>{const w=document.createElement('div');w.className='bub pt';w.innerHTML='<span class="spin"></span>';C.append(w);C.scrollTop=C.scrollHeight;
+    try{const j=await ai('axis',{msgs});msgs.push({role:'assistant',content:j.text})}catch(e){msgs.push({role:'assistant',content:'('+e.message+')'})}draw()};
+  $('#axf').onsubmit=e=>{e.preventDefault();const v=$('#axm').value.trim();if(!v)return;msgs.push({role:'user',content:v});$('#axm').value='';draw();send()};
+  draw();
+};

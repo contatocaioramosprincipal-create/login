@@ -145,6 +145,13 @@ function home(p){
   main.innerHTML=`<div class="wrap">
   <section class="hello"><h1>Olá, ${esc(first||'doutor(a)')}.</h1><p>O que vamos resolver hoje?</p></section>
   ${p.is_admin?'<div style="margin:0 0 20px"><a href="#/admin" class="btn" style="text-decoration:none;background:var(--forest);color:var(--cream)">Gerenciar convites promocionais</a></div>':''}
+  <a href="#/axis" style="display:flex;gap:16px;align-items:center;text-decoration:none;margin:0 0 20px;background:var(--forest);color:var(--cream);border-radius:22px;padding:22px 24px">
+    <span style="flex:none">${ic('chat')}</span>
+    <span><span class="eyebrow" style="color:var(--sage-2)">IA própria da Axis · grátis</span>
+    <span style="display:block;font-family:var(--display);font-size:24px;line-height:1.15;margin-top:4px">Fale com o nosso robô Axis</span>
+    <span style="display:block;opacity:.75;font-size:14.5px;margin-top:4px">Tire dúvidas do consultório, de marketing dentro do CFM e de finanças — e o Axis indica a ferramenta certa do app pra cada caso.</span></span>
+    <span style="margin-left:auto;flex:none" class="btn">Conversar</span>
+  </a>
   <div class="tools">${TOOLS.map((t,i)=>`<a class="tool${i===0?' hero-tool':''}" href="#/${t.id}">${ic(t.ic)}<h3>${t.t}</h3><p>${t.d}</p><span class="tag">${t.mods.length>1?t.mods.length+' ferramentas':'Abrir'}</span></a>`).join('')}</div>
   <div class="card" style="margin:20px 0 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border:0">
     <div style="max-width:560px"><div class="eyebrow" style="color:var(--sage-2)">Quer que a gente faça por você?</div><p style="margin-top:8px;font-size:17px">A AXIS cuida do site, do Google, do Instagram, dos anúncios e da secretária de IA do seu consultório.</p></div>
@@ -192,6 +199,7 @@ async function route(){
   const ALIAS={calculadoras:'calc',calculadora:'calc',financas:'financeiro',financa:'financeiro',marketing:'estudio',escudo:'juridico',ferramentas:'tools',glosas:'auditor'};
   if(ALIAS[tid]){location.replace('#/'+ALIAS[tid]+(mid?'/'+mid:''));return}
   if(tid==='admin' && user.is_admin){CUR={tool:null,mod:null};adminInvites();return}
+  if(tid==='axis'){CUR={tool:null,mod:null};window.mAxis(user);document.title='Axis · IA da Axis';scrollTo(0,0);return}
   const tool=TOOLS.find(t=>t.id===tid);
   if(!tool){CUR={tool:null,mod:null};home(user);document.title='AXIS Lab';scrollTo(0,0);return}
   const mod=tool.mods.find(m=>m[0]===mid)||tool.mods[0];
