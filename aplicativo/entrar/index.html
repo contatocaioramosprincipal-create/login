@@ -71,13 +71,14 @@ input:focus{border-color:var(--sage)}
     <div id="already">
       <h1>Você já está conectado</h1>
       <p id="alreadyTxt"></p>
-      <a href="/aplicativo/#ferramentas">Entrar no aplicativo →</a>
+      <a href="/app/">Entrar no aplicativo →</a>
       <button type="button" id="switchBtn">Sair e usar outra conta</button>
     </div>
 
     <div id="formWrap">
       <h1 id="ttl">Criar sua conta</h1>
       <p class="sub">Simples e sem senha: preencha e entre direto no aplicativo.</p>
+      <p class="sub" id="gateNote" style="display:none;color:var(--sage);font-weight:600">Para usar as ferramentas, faça seu cadastro grátis aqui — leva só alguns segundos.</p>
       <div class="tabs" role="tablist">
         <button type="button" id="tabCreate" class="on">Criar conta</button>
         <button type="button" id="tabAccess">Acessar conta</button>
@@ -115,6 +116,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
   document.getElementById('switchBtn').addEventListener('click', function () { localStorage.removeItem(KEY); already.style.display = 'none'; formWrap.style.display = 'block'; });
 
   var mode = 'criar', ttl = document.getElementById('ttl'), submit = document.getElementById('submit');
+  try { if (new URLSearchParams(location.search).get('motivo') === 'acesso') { document.getElementById('gateNote').style.display = 'block'; } } catch (e) {}
   var tc = document.getElementById('tabCreate'), ta = document.getElementById('tabAccess');
   function setMode(m) { mode = m; tc.classList.toggle('on', m === 'criar'); ta.classList.toggle('on', m !== 'criar'); ttl.textContent = m === 'criar' ? 'Criar sua conta' : 'Acessar sua conta'; submit.textContent = m === 'criar' ? 'Criar conta e entrar →' : 'Entrar no aplicativo →'; }
   tc.addEventListener('click', function () { setMode('criar'); });
@@ -148,7 +150,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativ
       fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ type: 'cadastro', nome: nome, crm: crm, whatsapp: tel, email: email, ferramenta: 'aplicativo' }) }).catch(function () {});
     } catch (e) {}
     submit.textContent = 'Entrando…';
-    setTimeout(function () { location.href = '/aplicativo/#ferramentas'; }, 450);
+    setTimeout(function () { location.href = '/app/'; }, 450);
   });
 })();
 </script>
