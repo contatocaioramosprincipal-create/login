@@ -23,9 +23,13 @@
 /* Home mobile: reserve real layout space for the navigation, not an overlay. */
 @media(max-width:720px){
   body>header.nav{position:relative;inset:auto;background:#040807;border-bottom:1px solid rgba(242,235,221,.09)}
-  body>header.nav .wrap{height:64px;gap:12px}
-  body>header.nav .logo{flex-shrink:0}
-  body>header.nav .ctas{flex-shrink:0;flex-wrap:nowrap}
+  body>header.nav .wrap{height:64px;gap:8px;width:100%;box-sizing:border-box;padding-left:12px;padding-right:12px}
+  body>header.nav .logo{flex-shrink:0;gap:8px}
+  body>header.nav .logo svg{width:25px;height:auto}
+  body>header.nav .logo b{font-size:14px;letter-spacing:.26em;margin-right:-.26em}
+  body>header.nav .ctas{flex-shrink:0;flex-wrap:nowrap;gap:8px}
+  body>header.nav .ctas .btn{min-height:40px;padding:8px 11px;font-size:13px;gap:6px}
+  body>header.nav .ctas .btn svg{width:15px;height:15px}
   body>header.nav .menu-b{width:auto;white-space:nowrap}
   #axis-orbital-hero iframe{height:max(690px,calc(100svh - 64px - env(safe-area-inset-top,0px)))!important}
 }
