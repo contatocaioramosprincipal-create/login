@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entrar — Axis, Aplicativo do Médico</title>
+<meta name="description" content="Acesse o aplicativo gratuito da Axis para médicos: cadastro simples, sem senha.">
+<link rel="manifest" href="/aplicativo/manifest.webmanifest">
+<meta name="theme-color" content="#0F2A22">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Axis">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+window.__axisPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__axisPrompt = e; });
+window.addEventListener('appinstalled', function () { window.__axisPrompt = null; });
+</script>
+<style>
+:root{--night:#071410;--forest:#0F2A22;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#E9F2EC;--mut:#A7BCAF;--line:rgba(242,235,221,.13);--err:#F2A49B;--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 560px at 50% -10%,#17402F 0%,var(--night) 58%);color:var(--txt);font-family:var(--f);min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:34px 18px 60px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--cream);margin-bottom:26px}
+.logo b{font-weight:700;letter-spacing:.42em;font-size:19px;margin-right:-.42em}
+.logo span{color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.card{width:100%;max-width:430px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.card h1{font-size:23px;font-weight:650;text-align:center}
+.card .sub{color:var(--mut);text-align:center;font-size:14.5px;margin:8px 0 22px;line-height:1.5}
+.appbox{display:flex;align-items:center;gap:14px;background:rgba(127,184,154,.1);border:1px solid rgba(127,184,154,.35);border-radius:16px;padding:14px 16px;margin-bottom:24px}
+.appbox img{width:52px;height:52px;border-radius:13px;flex:none}
+.appbox .t{flex:1;min-width:0}
+.appbox .t b{font-size:15px;display:block}
+.appbox .t span{color:var(--mut);font-size:12.5px}
+.appbox button{background:var(--sage);color:var(--forest);border:0;font:700 14px var(--f);padding:11px 18px;border-radius:999px;cursor:pointer;flex:none}
+.appnote{display:none;color:var(--mint);font-size:12.5px;margin:-14px 0 16px;line-height:1.45}
+.appnote.show{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{background:transparent;border:0;color:var(--mut);font:650 14.5px var(--f);padding:10px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--sage);color:var(--forest)}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 7px}
+label .opt{color:var(--sage);font-weight:500;font-size:12px}
+input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:500 16px var(--f);padding:13px 15px;outline:none}
+input:focus{border-color:var(--sage)}
+.err{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.err.show{display:block}
+#submit{width:100%;margin-top:24px;background:var(--sage);color:var(--forest);border:0;font:700 16.5px var(--f);padding:16px;border-radius:999px;cursor:pointer}
+.fine{color:#72887A;font-size:12px;text-align:center;margin-top:16px;line-height:1.55}
+#already{display:none;text-align:center}
+#already p{color:var(--mut);font-size:15px;line-height:1.55;margin-bottom:18px}
+#already p b{color:var(--txt)}
+#already a{display:block;background:var(--sage);color:var(--forest);text-decoration:none;font-weight:700;padding:15px;border-radius:999px;font-size:16px}
+#already button{margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--mint);font:600 13.5px var(--f);padding:10px 18px;border-radius:999px;cursor:pointer}
+.back{margin-top:22px;color:var(--mint);font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+  <a class="logo" href="/aplicativo/" aria-label="AXIS — aplicativo">
+    <svg width="44" height="50" viewBox="0 0 44 50" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/><rect x="2" y="48" width="40" height="1.6" fill="#7FB89A"/></svg>
+    <b>AXIS</b><span>Aplicativo do Médico</span>
+  </a>
+
+  <main class="card">
+    <div class="appbox">
+      <img src="/icons/icon-512.png" alt="Ícone do aplicativo Axis">
+      <div class="t"><b>Axis — Aplicativo do Médico</b><span>Grátis · 41 ferramentas · no seu celular</span></div>
+      <button type="button" id="appInstall">Instalar</button>
+    </div>
+    <p class="appnote" id="appNote" role="status"></p>
+
+    <div id="already">
+      <h1>Você já está conectado</h1>
+      <p id="alreadyTxt"></p>
+      <a href="/aplicativo/#ferramentas">Entrar no aplicativo →</a>
+      <button type="button" id="switchBtn">Sair e usar outra conta</button>
+    </div>
+
+    <div id="formWrap">
+      <h1 id="ttl">Criar sua conta</h1>
+      <p class="sub">Simples e sem senha: preencha e entre direto no aplicativo.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabCreate" class="on">Criar conta</button>
+        <button type="button" id="tabAccess">Acessar conta</button>
+      </div>
+      <form id="f" novalidate>
+        <label for="nome">Nome *</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo">
+        <p class="err" id="e-nome">Digite seu nome, por favor.</p>
+        <label for="crm">CRM ou RQE <span class="opt">(opcional)</span></label>
+        <input id="crm" name="crm" type="text" inputmode="text" placeholder="Ex.: CRM 123456 · SC">
+        <label for="tel">Telefone (WhatsApp) *</label>
+        <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="(48) 99999-9999">
+        <p class="err" id="e-tel">Digite um telefone válido com DDD.</p>
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@clinica.com.br">
+        <p class="err" id="e-email">Digite um e-mail válido.</p>
+        <button id="submit" type="submit">Criar conta e entrar →</button>
+        <p class="fine">Sem senha e sem custo. Seus dados ficam salvos neste aparelho para você entrar direto nas próximas visitas.</p>
+      </form>
+    </div>
+  </main>
+  <a class="back" href="/aplicativo/">← Voltar para a página do aplicativo</a>
+
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/aplicativo/sw.js', { scope: '/aplicativo/' }).catch(function () {}); }
+(function () {
+  var KEY = 'axisAppUser';
+  var formWrap = document.getElementById('formWrap'), already = document.getElementById('already');
+  function getUser() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  var u = getUser();
+  if (u && u.nome) {
+    document.getElementById('alreadyTxt').innerHTML = 'Conectado como <b>' + u.nome + '</b>' + (u.email ? ' (' + u.email + ')' : '') + '.';
+    already.style.display = 'block'; formWrap.style.display = 'none';
+  }
+  document.getElementById('switchBtn').addEventListener('click', function () { localStorage.removeItem(KEY); already.style.display = 'none'; formWrap.style.display = 'block'; });
+
+  var mode = 'criar', ttl = document.getElementById('ttl'), submit = document.getElementById('submit');
+  var tc = document.getElementById('tabCreate'), ta = document.getElementById('tabAccess');
+  function setMode(m) { mode = m; tc.classList.toggle('on', m === 'criar'); ta.classList.toggle('on', m !== 'criar'); ttl.textContent = m === 'criar' ? 'Criar sua conta' : 'Acessar sua conta'; submit.textContent = m === 'criar' ? 'Criar conta e entrar →' : 'Entrar no aplicativo →'; }
+  tc.addEventListener('click', function () { setMode('criar'); });
+  ta.addEventListener('click', function () { setMode('acessar'); });
+
+  var note = document.getElementById('appNote');
+  document.getElementById('appInstall').addEventListener('click', async function () {
+    var p = window.__axisPrompt;
+    if (p) { window.__axisPrompt = null; p.prompt(); try { await p.userChoice; } catch (e) {} return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var inApp = /instagram|fbav|fban/i.test(navigator.userAgent);
+    note.textContent = inApp ? 'Você está dentro do Instagram: abra esta página no Chrome para instalar em 1 clique.' : ios ? 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" — a Apple não permite instalação por botão.' : 'Seu navegador não liberou a instalação automática agora — abra o menu do navegador (⋮) e toque em "Instalar aplicativo".';
+    note.classList.add('show');
+  });
+
+  function showErr(id, on) { document.getElementById(id).classList.toggle('show', on); }
+  document.getElementById('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nome = document.getElementById('nome').value.trim();
+    var crm = document.getElementById('crm').value.trim();
+    var tel = document.getElementById('tel').value.replace(/\D/g, '');
+    var email = document.getElementById('email').value.trim();
+    var ok = true;
+    showErr('e-nome', !(nome.length >= 2)); if (nome.length < 2) ok = false;
+    showErr('e-tel', !(tel.length >= 10)); if (tel.length < 10) ok = false;
+    var emOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); showErr('e-email', !emOk); if (!emOk) ok = false;
+    if (!ok) return;
+    var user = { nome: nome, crm: crm, tel: tel, email: email, modo: mode, ts: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(user)); } catch (e) {}
+    try {
+      fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ type: 'cadastro', nome: nome, crm: crm, whatsapp: tel, email: email, ferramenta: 'aplicativo' }) }).catch(function () {});
+    } catch (e) {}
+    submit.textContent = 'Entrando…';
+    setTimeout(function () { location.href = '/aplicativo/#ferramentas'; }, 450);
+  });
+})();
+</script>
+</body>
+</html>
