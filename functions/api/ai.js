@@ -129,12 +129,19 @@ export async function onRequestPost({ request, env }) {
   const db = env.DB;
   if (!db) return J(503, { ok: false, error: 'Serviço indisponível.' });
   if (!env.AI) return J(503, { ok: false, error: 'A IA está sendo ativada. Tente de novo em alguns minutos.' });
-  const t = readCookie(request);
-  const u = t && await db.prepare('SELECT u.id, u.especialidade, u.cidade FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?').bind(t, new Date().toISOString()).first();
-  if (!u) return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
-
   let b; try { b = await request.json(); } catch { return J(400, { ok: false, error: 'Dados inválidos.' }); }
   const task = String(b.task || '');
+  const t = readCookie(request);
+  let u = t && await db.prepare('SELECT u.id, u.especialidade, u.cidade FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?').bind(t, new Date().toISOString()).first();
+  let guest = false;
+  if (!u) {
+    // Visitante do site: só o chat do assistente Axis, com limite próprio por IP.
+    if (task !== 'axis') return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
+    const ip = request.headers.get('cf-connecting-ip') || 'sem-ip';
+    let h = 0; for (let i = 0; i < ip.length; i++) h = (h * 31 + ip.charCodeAt(i)) | 0;
+    u = { id: -(Math.abs(h % 900000000) + 1), especialidade: '', cidade: '' };
+    guest = true;
+  }
   if (!T[task] || task === 'query') return J(400, { ok: false, error: 'Ferramenta desconhecida.' });
   await db.prepare('CREATE TABLE IF NOT EXISTS ai_usage (user_id INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user_id, day))').run();
   if (task === 'stt') { // trecho de até ~30 s de áudio (WAV 16 kHz) -> texto
@@ -152,7 +159,8 @@ export async function onRequestPost({ request, env }) {
   await db.prepare('CREATE TABLE IF NOT EXISTS ai_usage (user_id INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user_id, day))').run();
   const day = new Date().toISOString().slice(0, 10);
   const row = await db.prepare('SELECT n FROM ai_usage WHERE user_id = ? AND day = ?').bind(u.id, day).first();
-  if (row && row.n >= LIMIT) return J(429, { ok: false, error: `Você usou as ${LIMIT} gerações de hoje. Amanhã libera de novo.` });
+  const LIM = guest ? 20 : LIMIT;
+  if (row && row.n >= LIM) return J(429, { ok: false, error: guest ? 'Você atingiu o limite de mensagens de hoje. Amanhã libera de novo — ou baixe o aplicativo gratuito da Axis para continuar conversando.' : `Você usou as ${LIMIT} gerações de hoje. Amanhã libera de novo.` });
   await db.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, day).run();
 
   const t0 = Date.now();
@@ -183,10 +191,10 @@ export async function onRequestPost({ request, env }) {
     }
     if (!text) throw new Error('vazio');
     out.text = text;
-    await serverEvent(env, request, u.id, 'ai', { task, ok: 1, ms: Date.now() - t0 });
+    if (!guest) await serverEvent(env, request, u.id, 'ai', { task, ok: 1, ms: Date.now() - t0 });
     return J(200, out);
   } catch (e) {
-    await serverEvent(env, request, u.id, 'ai', { task, ok: 0 });
+    if (!guest) await serverEvent(env, request, u.id, 'ai', { task, ok: 0 });
     return J(502, { ok: false, error: 'A IA não respondeu agora. Tente de novo em instantes.' });
   }
 }

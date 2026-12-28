@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fale com o nosso assistente Axis · AXIS</title>
+<meta name="description" content="Converse com o Axis, o assistente de IA da Axis: dúvidas de consultório, marketing médico dentro do CFM, finanças e as ferramentas gratuitas para médicos.">
+<meta name="theme-color" content="#0F2A22">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#071410;--forest:#0F2A22;--sage:#7FB89A;--sage2:#A9C8B8;--cream:#F2EBDD;--paper:#F7F3EA;--ink:#14231C;--mute:#68766C;--line:rgba(20,35,28,.13);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--d:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 600px at 50% -10%,#17402F 0%,var(--night) 55%);color:var(--cream);font-family:var(--f);min-height:100svh}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo .word{font-size:12px;letter-spacing:8px;font-weight:700;color:var(--cream);padding-left:3px;margin-top:5px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--sage);color:var(--forest);font-weight:700;font-size:14.5px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(242,235,221,.25)}
+.hero{margin:40px 0 22px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--sage)}
+.hero h1{font-family:var(--d);font-size:clamp(30px,5.4vw,44px);line-height:1.1;margin:12px 0 10px}
+.hero p{color:#B9CFC0;font-size:16.5px;line-height:1.6;max-width:620px}
+.chat{background:var(--paper);color:var(--ink);border-radius:24px;padding:8px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.axhead{display:flex;align-items:center;gap:13px;padding:16px 2px 14px;border-bottom:1px solid var(--line)}
+.axava{width:46px;height:46px;flex:none;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(15,42,34,.25)}
+.axava.sm{width:32px;height:32px;font-size:17px;box-shadow:none;margin-top:2px}
+.axname{font-family:var(--d);font-size:21px;line-height:1.1}
+.axstatus{font-size:12.5px;color:#3E7A5C;display:flex;align-items:center;gap:6px;margin-top:3px}
+.axstatus i{width:8px;height:8px;border-radius:50%;background:#2FA36B;display:inline-block}
+.axmsgs{padding:20px 2px 6px;display:flex;flex-direction:column;gap:20px;min-height:220px}
+.axrow{display:flex;gap:10px;align-items:flex-start}
+.axrow.me{justify-content:flex-end}
+.axbody{max-width:86%;min-width:0}
+.axwho{font-size:12px;font-weight:700;color:#3E7A5C;margin:3px 0 5px}
+.axtext{background:#fff;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 15px;font-size:15.5px;line-height:1.6}
+.axtext p{margin:0 0 9px}.axtext p:last-child{margin-bottom:0}
+.axtext ul,.axtext ol{margin:0 0 9px;padding-left:20px}
+.axtext h4{margin:4px 0 6px;font-size:15.5px}
+.axbub{background:var(--forest);color:var(--cream);border-radius:16px 4px 16px 16px;padding:11px 15px;font-size:15.5px;line-height:1.55;max-width:86%;white-space:pre-wrap}
+.axdots{display:inline-flex;gap:5px;padding:8px 2px 4px}
+.axdots span{width:7px;height:7px;border-radius:50%;background:#3E7A5C;opacity:.35;animation:axb 1.2s infinite}
+.axdots span:nth-child(2){animation-delay:.15s}.axdots span:nth-child(3){animation-delay:.3s}
+@keyframes axb{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+.axchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 2px 8px 42px}
+.axchip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;text-align:left}
+.axchip:active{background:#EAF5EE}
+.axbar{padding-top:6px}
+.axin{display:flex;gap:9px;align-items:flex-end;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:7px 7px 7px 18px;box-shadow:0 8px 28px rgba(15,42,34,.10)}
+.axin:focus-within{border-color:var(--sage)}
+.axin textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15.5px;line-height:1.45;max-height:120px;padding:9px 0;background:transparent;color:var(--ink)}
+.axsend{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.axsend:disabled{opacity:.35;cursor:default}
+.axhint{text-align:center;font-size:12px;color:var(--mute);margin-top:9px}
+.cta{margin-top:26px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,184,154,.10);border:1px solid rgba(127,184,154,.30);border-radius:18px;padding:20px 22px}
+.cta p{font-size:15.5px;line-height:1.55;color:#DCE9DF;max-width:520px}
+footer{margin-top:34px;border-top:1px solid rgba(242,235,221,.12);padding-top:18px;font-size:13px;color:#8FA89A;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--sage2);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/" aria-label="AXIS — início">
+      <svg width="40" height="44" viewBox="0 0 44 48" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/></svg>
+      <span style="display:block;width:40px;height:2px;background:#7FB89A;margin-top:6px"></span>
+      <span class="word">AXIS</span>
+    </a>
+    <a class="btn ghost" href="/">Voltar ao site</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Assistente de IA da Axis · gratuito</div>
+    <h1>Fale com o nosso assistente</h1>
+    <p>Pergunte sobre o dia a dia do consultório, marketing médico dentro das regras do CFM, finanças e as ferramentas da Axis. O Axis responde na hora — sem cadastro.</p>
+  </section>
+
+  <main class="chat">
+    <div class="axhead"><span class="axava">🤖</span><div><div class="axname">Axis</div><div class="axstatus"><i></i>Assistente da Axis · online agora</div></div></div>
+    <div class="axmsgs" id="axchat" aria-live="polite"></div>
+    <div class="axchips" id="axchips"></div>
+    <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Pergunte ao Axis…" autocomplete="off"></textarea><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form>
+  </main>
+
+  <section class="cta">
+    <p><b>Quer o Axis e mais 41 ferramentas no seu celular?</b><br>Baixe o aplicativo gratuito da Axis: consulta com IA, documentos, calculadoras, financeiro e muito mais.</p>
+    <a class="btn" href="/aplicativo/">Baixar o aplicativo</a>
+  </section>
+
+  <footer>
+    <span>AXIS · Tecnologia, IA e marketing para médicos</span>
+    <span><a href="/guias/">Guias gratuitos</a> · <a href="/aplicativo/">Aplicativo</a></span>
+  </footer>
+</div>
+<script>
+function esc(s){return String(s??'').replace(/[&<>"']/g,function(cc){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[cc]})}
+function md(s){
+  var lines=esc(s||'').split('\n'),out='',ul=false;
+  function flushUl(){if(ul){out+='</ul>';ul=false}}
+  for(var i=0;i<lines.length;i++){var l=lines[i];
+    l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    if(/^\s*[-•*]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+l.replace(/^\s*[-•*]\s+/,'')+'</li>';continue}
+    flushUl();
+    if(/^#{1,4}\s/.test(l))out+='<h4>'+l.replace(/^#{1,4}\s/,'')+'</h4>';
+    else if(l.trim())out+='<p>'+l+'</p>';
+  }
+  flushUl();return out;
+}
+var msgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas do aplicativo da Axis. O que você quer resolver hoje?'}];
+var SUGS=['Como divulgo meu consultório sem ferir o CFM?','Me dá ideias de posts pra esta semana','Quanto devo cobrar na consulta?','Escreve uma mensagem de confirmação de consulta'];
+var C=document.getElementById('axchat'),T=document.getElementById('axm'),B=document.getElementById('axsend'),CH=document.getElementById('axchips');
+CH.innerHTML=SUGS.map(function(s){return '<button type="button" class="axchip">'+s+'</button>'}).join('');
+function rowA(h){return '<div class="axrow"><span class="axava sm">🤖</span><div class="axbody"><div class="axwho">Axis</div><div class="axtext">'+h+'</div></div></div>'}
+function draw(){C.innerHTML=msgs.map(function(m){return m.role==='assistant'?rowA(md(m.content)):'<div class="axrow me"><div class="axbub">'+esc(m.content)+'</div></div>'}).join('');CH.style.display=msgs.length<=1?'flex':'none'}
+function toEnd(){var l=C.lastElementChild;if(l)l.scrollIntoView({block:'end'})}
+function grow(){T.style.height='auto';T.style.height=Math.min(T.scrollHeight,120)+'px';B.disabled=!T.value.trim()}
+async function send(){
+  var w=document.createElement('div');w.innerHTML=rowA('<span class="axdots"><span></span><span></span><span></span></span>');var el=w.firstElementChild;C.append(el);el.scrollIntoView({block:'end'});
+  try{
+    var r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'axis',msgs:msgs})});
+    var j={};try{j=await r.json()}catch(e){}
+    if(!r.ok||!j.ok)throw new Error(j.error||'A IA não respondeu agora. Tente de novo em instantes.');
+    msgs.push({role:'assistant',content:j.text});
+  }catch(e){msgs.push({role:'assistant',content:'('+e.message+')'})}
+  draw();toEnd();
+}
+function ask(v){v=(v||'').trim();if(!v)return;msgs.push({role:'user',content:v});T.value='';grow();draw();toEnd();send()}
+CH.querySelectorAll('.axchip').forEach(function(cc){cc.onclick=function(){ask(cc.textContent)}});
+T.addEventListener('input',grow);
+T.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(T.value)}});
+document.getElementById('axf').onsubmit=function(e){e.preventDefault();ask(T.value)};
+draw();grow();
+</script>
+</body>
+</html>
