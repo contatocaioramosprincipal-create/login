@@ -50,7 +50,7 @@ function scene(t,yaw,pitch){
 }
 function frame(now){scheduled=false;if(!visible||document.hidden||contextLost)return;size();let actual=Math.max(0,(now-last)/1000),dt=Math.min(actual,.05);last=now;if(auto&&!reduce)motionTime+=dt;let t=motionTime;
  displayZoom+=(zoom-displayZoom)*(1-Math.exp(-dt*9));
- if(introTime<1){introTime=Math.min(1,introTime+dt/3.4);if(!introFxEl)introFxEl=document.getElementById('introfx');if(introFxEl){if(introTime>=1)introFxEl.style.display='none';else{const ie0=introTime<.5?4*introTime**3:1-Math.pow(-2*introTime+2,3)/2;introFxEl.style.backdropFilter='blur('+Math.round(10*(1-ie0))+'px) brightness('+(0.78+0.22*ie0).toFixed(3)+')';}}}
+ if(introTime<1){introTime=Math.min(1,introTime+dt/6.5);if(!introFxEl)introFxEl=document.getElementById('introfx');if(introFxEl){if(introTime>=1)introFxEl.style.display='none';else{const ie0=introTime<.5?4*introTime**3:1-Math.pow(-2*introTime+2,3)/2;introFxEl.style.backdropFilter='blur('+Math.round(10*(1-ie0))+'px) brightness('+(0.78+0.22*ie0).toFixed(3)+')';}}}
  const ie=introTime<.5?4*introTime**3:1-Math.pow(-2*introTime+2,3)/2, iz=reduce?1:(2.1-1.1*ie);
  const eoc=x=>1-Math.pow(1-x,3),KF=d=>1-eoc(Math.min(1,Math.max(0,ie*1.6-d))),kPed=KF(0),kRA=KF(.10),kRB=KF(.20),kRC=KF(.30),kGl=KF(.26),kBL=KF(.40),kBR=KF(.48),kUn=KF(.56);if(reduce)introTime=1;
  if(!drag){yaw+=vy*dt;pitch+=vx*dt;vy*=Math.exp(-dt*7);vx*=Math.exp(-dt*7)}
