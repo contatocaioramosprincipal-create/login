@@ -135,7 +135,7 @@ async function load(){
   const j=await r.json();const k=j.kpi,f=j.funnel;
   const periodo=days===1?'hoje':`nos últimos ${days} dias`;
   root.innerHTML=`
-  <div class="top"><div><h1>Atividade no site e na plataforma</h1><p>Dados ${periodo}. Atualizado agora.</p></div><a class="btn" href="/api/admin/report?csv=users">Baixar médicos cadastrados (CSV)</a></div>
+  <div class="top"><div><h1>Atividade no site e na plataforma</h1><p>Dados ${periodo}. Atualizado agora.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/admin/tarefas/" style="background:var(--forest);color:var(--cream);border:0">✅ Tarefas de clientes</a><a class="btn" href="/api/admin/report?csv=users">Baixar médicos cadastrados (CSV)</a></div></div>
   <div class="kpis">
     <div class="kpi"><small>Visitantes únicos</small><b>${N(k.visitors)}</b>${delta(k.visitors,j.kpiPrev.visitors)}</div>
     <div class="kpi"><small>Páginas vistas</small><b>${N(k.views)}</b>${delta(k.views,j.kpiPrev.views)}</div>
