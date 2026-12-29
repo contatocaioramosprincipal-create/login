@@ -158,12 +158,12 @@ function home(p){
   main.innerHTML=`<div class="wrap">
   <section class="hello"><h1>Olá, ${esc(first||'doutor(a)')}.</h1><p>O que vamos resolver hoje?</p></section>
   ${p.is_admin?'<div style="margin:0 0 20px"><a href="#/admin" class="btn" style="text-decoration:none;background:var(--forest);color:var(--cream)">Gerenciar convites promocionais</a></div>':''}
-  <a href="#/axis" style="display:flex;gap:16px;align-items:center;text-decoration:none;margin:0 0 20px;background:var(--forest);color:var(--cream);border-radius:22px;padding:22px 24px">
-    <span style="flex:none">${ic('chat')}</span>
-    <span><span class="eyebrow" style="color:var(--sage-2)">IA própria da Axis · grátis</span>
-    <span style="display:block;font-family:var(--display);font-size:24px;line-height:1.15;margin-top:4px">Fale com o nosso robô Axis</span>
-    <span style="display:block;opacity:.75;font-size:14.5px;margin-top:4px">Tire dúvidas do consultório, de marketing dentro do CFM e de finanças — e o Axis indica a ferramenta certa do app pra cada caso.</span></span>
-    <span style="margin-left:auto;flex:none" class="btn">Conversar</span>
+    <a href=\"#/axis\" style=\"position:relative;display:flex;gap:18px;align-items:center;text-decoration:none;margin:0 0 20px;background:linear-gradient(135deg,var(--forest) 0%,#0B2A20 100%);color:var(--cream);border-radius:24px;padding:20px 22px;overflow:hidden;box-shadow:0 14px 34px rgba(7,32,24,.28)\">
+    <span style=\"flex:1;min-width:0\"><span class=\"eyebrow\" style=\"color:var(--sage-2)\">IA própria da Axis · grátis</span>
+    <span style=\"display:block;font-family:var(--display);font-size:25px;line-height:1.15;margin-top:5px\">Fale com o robô Axis</span>
+    <span style=\"display:block;opacity:.78;font-size:14px;margin-top:5px\">Tire dúvidas por texto, áudio ou foto — e receba imagens também.</span>
+    <span class=\"btn\" style=\"margin-top:14px\">Conversar</span></span>
+    <img src=\"/guias/img/robo-axis.jpg\" alt=\"Robô Axis\" style=\"flex:none;width:108px;height:108px;object-fit:cover;border-radius:50%;border:3px solid rgba(169,200,184,.55);box-shadow:0 10px 26px rgba(0,0,0,.35)\">
   </a>
   <div class="tools">${TOOLS.map((t,i)=>`<a class="tool${i===0?' hero-tool':''}" href="#/${t.id}">${ic(t.ic)}<h3>${t.t}</h3><p>${t.d}</p><span class="tag">${t.mods.length>1?t.mods.length+' ferramentas':'Abrir'}</span></a>`).join('')}</div>
   <div class="card" style="margin:20px 0 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border:0">

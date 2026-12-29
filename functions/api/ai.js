@@ -11,6 +11,8 @@ const BASE = 'Você é o assistente da AXIS Lab para médicos brasileiros. Respo
 
 const T = {
   stt: {},
+  visao: {},
+  img: {},
   consulta: {
     sys: 'Você transforma a transcrição de uma consulta médica em documentação. Use só o que foi dito; o que não foi dito, deixe como "não informado". Não invente exames, doses nem diagnósticos.',
     user: (b) => `Especialidade: ${c(b.especialidade, 80)}\nTranscrição da consulta:\n${c(b.texto, 14000)}\n\nEntregue, nesta ordem e com estes títulos:\n## Evolução (SOAP)\nS, O, A e P em tópicos curtos.\n## Orientações ao paciente\nLinguagem simples, em segunda pessoa, pronta para enviar.\n## Documentos sugeridos\nSó os que a conversa indica (atestado, pedido de exame, encaminhamento, receita), cada um com uma linha do que deve conter.\n## Pontos de atenção\nO que ficou em aberto ou precisa ser confirmado.`,
@@ -136,7 +138,7 @@ export async function onRequestPost({ request, env }) {
   let guest = false;
   if (!u) {
     // Visitante do site: só o chat do assistente Axis, com limite próprio por IP.
-    if (task !== 'axis' && task !== 'stt') return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
+    if (task !== 'axis' && task !== 'stt' && task !== 'visao' && task !== 'img') return J(401, { ok: false, error: 'Entre na sua conta para usar a IA.' });
     const ip = request.headers.get('cf-connecting-ip') || 'sem-ip';
     let h = 0; for (let i = 0; i < ip.length; i++) h = (h * 31 + ip.charCodeAt(i)) | 0;
     u = { id: -(Math.abs(h % 900000000) + 1), especialidade: '', cidade: '' };
@@ -153,6 +155,46 @@ export async function onRequestPost({ request, env }) {
     await db.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, k).run();
     try { const s = await env.AI.run(STT, { audio: a, language: 'pt' }); if (!guest) await serverEvent(env, request, u.id, 'ai', { task: 'stt', ok: 1 }); return J(200, { ok: true, text: (s?.text || '').trim() }); }
     catch { return J(502, { ok: false, error: 'Não consegui transcrever agora. Tente de novo.' }); }
+  }
+  if (task === 'visao') { // médico envia uma imagem -> a IA analisa e responde
+    const a = String(b.image || '').replace(/^data:[^,]+,/, '');
+    if (!a || a.length > 4e6) return J(413, { ok: false, error: 'Imagem inválida ou grande demais.' });
+    const k = 'visao:' + new Date().toISOString().slice(0, 10);
+    const r0 = await db.prepare('SELECT n FROM ai_usage WHERE user_id = ? AND day = ?').bind(u.id, k).first();
+    if (r0 && r0.n >= (guest ? 5 : 30)) return J(429, { ok: false, error: 'Limite diário de análise de imagens atingido. Amanhã libera de novo.' });
+    await db.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, k).run();
+    const pergunta = c(b.pergunta, 600) || 'Analise esta imagem e me ajude com ela, no contexto do meu consultório.';
+    const SYS = 'Você é o Axis, a IA da Axis para médicos brasileiros. O médico acabou de te enviar uma imagem (pode ser um documento, um print, um exame, uma foto do consultório ou qualquer outra). Descreva o que importa na imagem e responda ao pedido dele de forma prática e direta, em português do Brasil. Se for um documento ou print, extraia as informações essenciais. Nunca faça diagnóstico definitivo a partir de imagem: se for algo clínico, aponte o que se vê, levante hipóteses com cuidado e lembre que a decisão é do médico. Nunca diga que está em modo de demonstração ou de teste.';
+    let text = '';
+    try {
+      const r = await env.AI.run('@cf/meta/llama-4-scout-17b-16e-instruct', { messages: [{ role: 'system', content: SYS }, { role: 'user', content: [{ type: 'text', text: pergunta }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + a } }] }], max_tokens: 800, temperature: 0.4 });
+      text = (r && (r.response ?? r.result?.response) || '').trim();
+    } catch {}
+    if (!text) {
+      try {
+        const bin = atob(a); const bytes = new Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const r = await env.AI.run('@cf/meta/llama-3.2-11b-vision-instruct', { messages: [{ role: 'system', content: SYS }, { role: 'user', content: pergunta }], image: bytes, max_tokens: 800 });
+        text = (r && (r.response ?? r.result?.response) || '').trim();
+      } catch {}
+    }
+    if (!text) return J(502, { ok: false, error: 'Não consegui analisar a imagem agora. Tente de novo.' });
+    if (!guest) await serverEvent(env, request, u.id, 'ai', { task: 'visao', ok: 1 });
+    return J(200, { ok: true, text });
+  }
+  if (task === 'img') { // médico pede uma imagem -> a IA gera (Flux, gratuito)
+    const prompt = c(b.prompt, 600);
+    if (prompt.length < 3) return J(400, { ok: false, error: 'Descreva a imagem que você quer.' });
+    const k = 'img:' + new Date().toISOString().slice(0, 10);
+    const r0 = await db.prepare('SELECT n FROM ai_usage WHERE user_id = ? AND day = ?').bind(u.id, k).first();
+    if (r0 && r0.n >= (guest ? 2 : 15)) return J(429, { ok: false, error: 'Limite diário de geração de imagens atingido. Amanhã libera de novo.' });
+    await db.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, k).run();
+    try {
+      const r = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt, steps: 4 });
+      const im = r && r.image;
+      if (!im) throw new Error('sem imagem');
+      if (!guest) await serverEvent(env, request, u.id, 'ai', { task: 'img', ok: 1 });
+      return J(200, { ok: true, image: 'data:image/jpeg;base64,' + im });
+    } catch { return J(502, { ok: false, error: 'Não consegui gerar a imagem agora. Tente de novo.' }); }
   }
   b.especialidade = b.especialidade || u.especialidade; b.cidade = b.cidade || u.cidade;
 
