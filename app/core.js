@@ -126,7 +126,7 @@ function aiError(el,e){el.innerHTML=`<p class="err">${esc(e.message)}</p>`}
 
 /* ---------- registro das 10 ferramentas ---------- */
 const TOOLS=[
- {id:'tools',ic:'doc',t:'AXIS Tools',d:'Checklists, repasses e acesso rápido aos documentos, calculadoras e plantões.',mods:[['inicio','Visão geral',()=>window.axToolsHome],['check','Axis Check',()=>window.axToolsCheck],['repasse','Axis Repasse',()=>window.axToolsRepasse]]},
+ {id:'tools',ic:'doc',t:'Ferramentas da Axis',d:'Checklists, repasses e acesso rápido aos documentos, calculadoras e plantões.',mods:[['inicio','Visão geral',()=>window.axToolsHome],['check','Axis Check',()=>window.axToolsCheck],['repasse','Axis Repasse',()=>window.axToolsRepasse]]},
  {id:'consulta',ic:'mic',t:'Consulta IA',d:'Grave ou dite a consulta e receba evolução, orientações ao paciente e documentos prontos.',mods:[['gravar','Consulta',()=>window.mConsulta]]},
  {id:'documentos',ic:'doc',t:'Central de Documentos',d:'Atestado, relatórios, justificativas, termos e encaminhamentos em segundos.',mods:[['modelos','Modelos rápidos',()=>documentos],['ia','Escrever com IA',()=>window.mDocIA]]},
  {id:'calc',ic:'calc',t:'Calculadoras Clínicas',d:'IMC, função renal, idade gestacional, dose por peso, escores e conversões.',mods:[['imc','IMC e superfície',()=>window.cIMC],['renal','Função renal',()=>window.cRenal],['ig','Idade gestacional',()=>window.cIG],['dose','Dose por peso',()=>window.cDose],['escores','Escores',()=>window.cEscores],['conv','Conversões',()=>window.cConv]]},
@@ -147,12 +147,12 @@ function home(p){
   main.innerHTML=`<div class="wrap">
   <section class="hello"><h1>Olá, ${esc(first||'doutor(a)')}.</h1><p>O que vamos resolver hoje?</p></section>
   ${p.is_admin?'<div style="margin:0 0 20px"><a href="#/admin" class="btn" style="text-decoration:none;background:var(--forest);color:var(--cream)">Gerenciar convites promocionais</a></div>':''}
-    <a href=\"#/axis\" style=\"position:relative;display:flex;gap:18px;align-items:center;text-decoration:none;margin:0 0 20px;background:linear-gradient(135deg,var(--forest) 0%,#0B2A20 100%);color:var(--cream);border-radius:24px;padding:20px 22px;overflow:hidden;box-shadow:0 14px 34px rgba(7,32,24,.28)\">
-    <span style=\"flex:1;min-width:0\"><span class=\"eyebrow\" style=\"color:var(--sage-2)\">IA própria da Axis · grátis</span>
-    <span style=\"display:block;font-family:var(--display);font-size:25px;line-height:1.15;margin-top:5px\">Fale com o robô Axis</span>
-    <span style=\"display:block;opacity:.78;font-size:14px;margin-top:5px\">Tire dúvidas por texto, áudio ou foto — e receba imagens também.</span>
-    <span class=\"btn\" style=\"margin-top:14px\">Conversar</span></span>
-    <img src=\"/guias/img/robo-card.png\" alt=\"Robô Axis\" style=\"flex:none;width:148px;height:auto;align-self:flex-end;margin:0 -4px -20px 0;filter:drop-shadow(0 14px 20px rgba(0,0,0,.45));animation:axfloat 3.4s ease-in-out infinite\">
+    <a href=\"#/axis\" style=\"position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;margin:0 0 20px;background:linear-gradient(120deg,var(--forest) 0%,#0B2A20 100%);color:var(--cream);border-radius:20px;padding:15px 18px;overflow:hidden;box-shadow:0 10px 26px rgba(7,32,24,.25)\">
+    <span style=\"flex:1;min-width:0\"><span class=\"eyebrow\" style=\"color:var(--sage-2);white-space:nowrap\">IA própria da Axis · grátis</span>
+    <span style=\"display:block;font-family:var(--display);font-size:21px;line-height:1.15;margin-top:3px\">Fale com o robô Axis</span>
+    <span style=\"display:block;opacity:.75;font-size:13px;margin-top:3px\">Texto, áudio ou foto — e imagens de volta.</span>
+    <span style=\"display:inline-block;margin-top:10px;background:var(--sage-2);color:var(--forest);font-weight:700;font-size:13.5px;border-radius:999px;padding:8px 16px\">Conversar</span></span>
+    <img src=\"/guias/img/robo-card.png\" alt=\"Robô Axis\" style=\"flex:none;width:102px;height:auto;align-self:flex-end;margin:0 -2px -15px 0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));animation:axfloat 3.4s ease-in-out infinite\">
   </a>
   <div class="tools">${TOOLS.map((t,i)=>`<a class="tool${i===0?' hero-tool':''}" href="#/${t.id}">${ic(t.ic)}<h3>${t.t}</h3><p>${t.d}</p><span class="tag">${t.mods.length>1?t.mods.length+' ferramentas':'Abrir'}</span></a>`).join('')}</div>
   <div class="card" style="margin:20px 0 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border:0">
