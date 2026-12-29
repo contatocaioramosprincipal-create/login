@@ -39,6 +39,24 @@
   .validade b { color:#7FB89A; }
   .cta { display:inline-block; background:#7FB89A; color:#0A1F18; font-weight:700; font-size:18px;
           padding:16px 30px; border-radius:10px; text-decoration:none; margin-top:10px; }
+  .especial { background: linear-gradient(135deg, #0A1F18 0%, #14402F 60%, #1B5240 100%);
+          border-top: 4px solid #7FB89A; border-bottom: 4px solid #7FB89A; }
+  .especial .selo { display:inline-block; background:#7FB89A; color:#0A1F18; font-weight:800;
+          font-size:14px; letter-spacing:2px; padding:8px 16px; border-radius:999px; text-transform:uppercase; }
+  .especial h2 { color:#F2EBDD; font-size:34px; }
+  .precos { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin: 20px 0 6px; }
+  .precos .de { font-family: Georgia, serif; font-size:34px; color:#DCEBE2; text-decoration: line-through; text-decoration-thickness: 3px; }
+  .precos .seta { font-size:30px; color:#7FB89A; font-weight:800; }
+  .precos .por { font-family: Georgia, serif; font-size:64px; font-weight:700; color:#F2EBDD; line-height:1; }
+  .contador-label { color:#F2EBDD; font-size:18px; margin-top:26px; }
+  #contador { font-family: 'Courier New', monospace; font-size:56px; font-weight:700; color:#7FB89A;
+          letter-spacing:3px; line-height:1.1; margin: 6px 0 4px; }
+  .cta-especial { display:inline-block; background:#F2EBDD; color:#0A1F18; font-weight:800; font-size:21px;
+          padding:20px 38px; border-radius:12px; text-decoration:none; margin-top:22px;
+          box-shadow: 0 8px 30px rgba(127,184,154,.45); text-transform:uppercase; letter-spacing:.5px; }
+  #expirada { display:none; min-height: 100vh; background:#0A1F18; color:#F2EBDD; }
+  #expirada .wrap { padding-top: 110px; text-align:center; }
+  #expirada h1 { font-size:36px; }
   .steps { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-top:26px; }
   .step { background:#17382D; border-radius:12px; padding:18px; }
   .step h4 { color:#fff; margin:10px 0 6px; font-size:16px; }
@@ -47,12 +65,13 @@
 </style>
 </head>
 <body>
+<div id="proposta">
 <header class="dark"><div class="wrap">
   <div class="brand"><b>AXIS</b><span>MED</span></div>
   <p class="tag" style="margin-top:34px;">Proposta personalizada · Primeiro passo</p>
   <h1>Seu site medindo cada paciente.<br>E agendando a qualquer hora.</h1>
   <p class="prep">Preparada para: <b>Dr. Guilherme Calheiros</b> · Clínica Breda — Araçatuba/SP · Neurologia e Neurologia Infantil</p>
-  <p>Emitida em 29/12/2026 às 11:17 — montada a partir de uma auditoria real do seu posicionamento digital. São três pontos simples, resolvidos de uma vez, por um pagamento único.</p>
+  <p>Emitida em 29/12/2026 às 11:29 — montada a partir de uma auditoria real do seu posicionamento digital. São três pontos simples, resolvidos de uma vez, por um pagamento único.</p>
   <div class="facts">
     <div><h4>Pixel da Meta</h4><p>Cada clique e cada conversa medidos, com prova de retorno</p></div>
     <div><h4>GTM + GA4</h4><p>A origem completa de cada paciente num relatório só</p></div>
@@ -125,7 +144,7 @@
   <p class="tag">Para fechar</p>
   <h2>Os três pontos resolvidos por R$ 750, pagamento único.</h2>
   <div class="validade">
-    <p>📄 <b>Esta proposta é válida até 30/12/2026 às 11:17</b> — emitida em 29/12/2026 às 11:17.</p>
+    <p>📄 <b>Esta proposta é válida até 30/12/2026 às 11:29</b> — emitida em 29/12/2026 às 11:29.</p>
   </div>
   <a class="cta" href="https://wa.me/5548984613075?text=Ol%C3%A1!%20Vi%20minha%20proposta%20da%20AxisMed%20(primeiro%20passo)%20e%20quero%20fechar." target="_blank" rel="noopener">Quero fechar o primeiro passo →</a>
   <div class="steps">
@@ -137,6 +156,53 @@
   <p style="margin-top:30px; font-family: Georgia, serif; font-size:18px; color:#F2EBDD;">“Primeiro a gente mede e organiza a casa. Depois, cresce em cima de número de verdade.”</p>
 </div></section>
 
-<footer>AxisMed · Tecnologia e inteligência artificial para clínicas · Proposta personalizada para Dr. Guilherme Calheiros · Emitida em 29/12/2026 às 11:17</footer>
+<section class="especial"><div class="wrap">
+  <span class="selo">⚠ Proposta especial · por tempo limitado</span>
+  <h2>Condição especial pra você fechar agora</h2>
+  <p style="color:#DCEBE2;">O pacote completo deste primeiro passo — pixel da Meta, GTM + GA4 e agendamento online, os três pontos resolvidos de uma vez — sai normalmente por:</p>
+  <div class="precos">
+    <span class="de">R$ 750</span>
+    <span class="seta">→</span>
+    <span class="por">R$ 450</span>
+  </div>
+  <p style="color:#fff;"><strong>R$ 450 em pagamento único</strong> · sem mensalidade · sem fidelidade</p>
+  <p class="contador-label"><strong>Esta proposta especial some em:</strong></p>
+  <div id="contador">24:00:00</div>
+  <p style="color:#DCEBE2;">Contagem real, até <strong style="color:#7FB89A;">30/12/2026 às 11:29</strong>. Quando o cronômetro zerar, esta condição sai do ar e a proposta não está mais válida.</p>
+  <a class="cta-especial" href="https://wa.me/5548984613075?text=Ol%C3%A1%21%20Sou%20o%20Dr.%20Guilherme%20Calheiros%20e%20quero%20aceitar%20a%20proposta%20especial%20de%20R%24%20450%20da%20minha%20proposta%20AxisMed%20%28primeiro%20passo%3A%20pixel%20da%20Meta%2C%20GTM%20%2B%20GA4%20e%20agendamento%20online%29." target="_blank" rel="noopener">Aceitar proposta especial</a>
+  <p style="margin-top:16px; font-size:14px;">Um toque e você garante os três pontos resolvidos por R$ 450. Sem reunião, sem enrolação.</p>
+</div></section>
+
+<footer>AxisMed · Tecnologia e inteligência artificial para clínicas · Proposta personalizada para Dr. Guilherme Calheiros · Emitida em 29/12/2026 às 11:29</footer>
+</div><!-- /#proposta -->
+
+<div id="expirada"><div class="wrap">
+  <div class="brand"><b>AXIS</b><span>MED</span></div>
+  <h1 style="margin-top:40px;">Esta proposta não está mais válida.</h1>
+  <p style="max-width:560px; margin:18px auto 0;">O prazo da proposta especial terminou e esta página saiu do ar. Fale com a equipe que a gente te atende e monta uma nova proposta pra você.</p>
+  <a class="cta" href="https://wa.me/5548984613075?text=Ol%C3%A1%21%20A%20minha%20proposta%20personalizada%20da%20AxisMed%20venceu%20e%20quero%20falar%20com%20a%20equipe." target="_blank" rel="noopener">Falar com a equipe →</a>
+</div></div>
+
+<script>
+var DEADLINE = 1798640956000;
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function expirarProposta(){
+  var p = document.getElementById('proposta');
+  var e = document.getElementById('expirada');
+  if (p) p.style.display = 'none';
+  if (e) e.style.display = 'block';
+  document.title = 'Proposta expirada · AxisMed';
+}
+function tickProposta(){
+  var diff = DEADLINE - Date.now();
+  if (diff <= 0) { expirarProposta(); return; }
+  var s = Math.floor(diff / 1000);
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  var el = document.getElementById('contador');
+  if (el) el.textContent = pad2(h) + ':' + pad2(m) + ':' + pad2(ss);
+}
+tickProposta();
+setInterval(tickProposta, 1000);
+</script>
 </body>
 </html>
