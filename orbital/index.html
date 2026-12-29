@@ -33,62 +33,63 @@ function ring(rad,width,thick,arc=Math.PI*2,steps=144){if(soft)steps=Math.max(12
 function sphere(r,nu=48,nv=28){if(soft){nu=Math.min(nu,24);nv=Math.min(nv,14)}let d=[];function p(a,b){return[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)]}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){let a=2*Math.PI*i/nu,b=2*Math.PI*(i+1)/nu,c=Math.PI*j/nv,e=Math.PI*(j+1)/nv;let n=[p(a,c),p(a,e),p(b,e),p(b,c)];let q=[n[0],n[3],n[2],n[1]];quad(d,...q.map(x=>x.map(y=>r*y)),q)}return mesh(d)}
 function pedestalSolid(){let d=[],profile=[[0,-1.88],[1.92,-1.88],[2.06,-1.81],[2.06,-1.73],[1.99,-1.69],[1.88,-1.68],[1.88,-1.63],[1.72,-1.55],[0,-1.55]],n=soft?48:120;for(let k=0;k<profile.length-1;k++){let [ra,ya]=profile[k],[rb,yb]=profile[k+1],dr=rb-ra,dy=yb-ya;for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,p=(r,y,t)=>[r*Math.cos(t),y,r*Math.sin(t)],nn=t=>norm([dy*Math.cos(t),-dr,dy*Math.sin(t)]);quad(d,p(ra,ya,a),p(rb,yb,a),p(rb,yb,b),p(ra,ya,b),[nn(a),nn(a),nn(b),nn(b)])}}return mesh(d)}
 let big=ring(2.12,.16,.105),edge=ring(2.12,.018,.018),small=ring(2.36,.13,.08),outer=ring(2.52,.04,.04),globe=sphere(.90,64,40),pedestal=pedestalSolid(),floor=ring(2.26,.021,.018),innerTrim=ring(1.37,.012,.012);
-let shGroups=[], shardsDone=false; const eocT=x=>1-Math.pow(1-x,3);
+let shGroups=[];
 function mkShards(count, genTarget, baseDelay, s0, s1){
   const tv=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]], faces=[[0,1,2],[0,3,1],[0,2,3],[1,3,2]];
   let td=[]; for(let f of faces){let [fa,fb,fc]=f.map(i=>tv[i]); tri(td,fa,fb,fc);}
-  const arr=new Float32Array(count*12*6), items=[];
+  const arr=new Float32Array(count*12*6);
+  const sc=new Float32Array(count*3), tg=new Float32Array(count*3), sw=new Float32Array(count*3), un=new Float32Array(count*36), dl=new Float32Array(count), sz=new Float32Array(count), sp=new Float32Array(count);
   for(let i=0;i<count;i++){
     const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), rr=4.2+Math.random()*3.4;
-    const sc=[Math.sin(ph)*Math.cos(th)*rr, Math.cos(ph)*rr*.8, Math.sin(ph)*Math.sin(th)*rr];
-    const tg=genTarget();
+    sc[i*3]=Math.sin(ph)*Math.cos(th)*rr; sc[i*3+1]=Math.cos(ph)*rr*.8; sc[i*3+2]=Math.sin(ph)*Math.sin(th)*rr;
+    const Tg=genTarget(); tg[i*3]=Tg[0]; tg[i*3+1]=Tg[1]; tg[i*3+2]=Tg[2];
+    const wth=Math.random()*Math.PI*2, wph=Math.acos(2*Math.random()-1), wm=.5+Math.random()*.9;
+    sw[i*3]=Math.sin(wph)*Math.cos(wth)*wm; sw[i*3+1]=Math.cos(wph)*wm; sw[i*3+2]=Math.sin(wph)*Math.sin(wth)*wm;
     const ay=Math.random()*Math.PI*2, ax=Math.random()*Math.PI*2, cy=Math.cos(ay), sy=Math.sin(ay), cx=Math.cos(ax), sx=Math.sin(ax);
-    const unit=[];
     for(let v=0;v<12;v++){
       let px=td[v*6], py=td[v*6+1], pz=td[v*6+2];
       let X=px*cy+pz*sy, Z1=-px*sy+pz*cy, Y=py*cx-Z1*sx, Z=py*sx+Z1*cx;
-      unit.push(X,Y,Z);
+      un[(i*12+v)*3]=X; un[(i*12+v)*3+1]=Y; un[(i*12+v)*3+2]=Z;
       arr[(i*12+v)*6+3]=td[v*6+3]; arr[(i*12+v)*6+4]=td[v*6+4]; arr[(i*12+v)*6+5]=td[v*6+5];
     }
-    items.push({sc, tg, d: baseDelay+Math.random()*.12, sz: s0+Math.random()*(s1-s0), unit});
+    dl[i]=baseDelay+Math.random()*.22; sz[i]=s0+Math.random()*(s1-s0); sp[i]=(Math.random()*2-1)*2.4;
   }
   const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
-  return {b, n: count*12, arr, items};
+  return {b, n: count*12, arr, sc, tg, sw, un, dl, sz, sp, count};
 }
-function updShards(ie){
+function updShards(ie, t){
   if(!gl||!shGroups.length||ie>=1)return;
-  let allDone=true;
+  const pr=Math.min(1,ie/.12), pres=pr*pr, gsh=1-Math.max(0,(ie-.965)/.035);
   for(let g of shGroups){
-    const arr=g.arr;
-    for(let i=0;i<g.items.length;i++){
-      const it=g.items[i];
-      const q=eocT(Math.min(1,Math.max(0,ie*1.6-it.d)));
-      if(q<1)allDone=false;
-      const pr=Math.min(1,ie/.12);const s=it.sz*(.55+.45*q)*(1-Math.max(0,(ie-.965)/.035))*pr*pr;
-      const cxp=it.sc[0]+(it.tg[0]-it.sc[0])*q, cyp=it.sc[1]+(it.tg[1]-it.sc[1])*q, czp=it.sc[2]+(it.tg[2]-it.sc[2])*q;
+    const arr=g.arr, sc=g.sc, tg=g.tg, sw=g.sw, un=g.un, dl=g.dl, szA=g.sz, spA=g.sp, N=g.count;
+    for(let i=0;i<N;i++){
+      let q=ie*1.75-dl[i]; q=q<0?0:q>1?1:q; q=1-Math.pow(1-q,3);
+      const qo=1+2.2*Math.pow(q-1,3)+1.2*Math.pow(q-1,2), arc=Math.sin(Math.PI*q), i3=i*3;
+      const cxp=sc[i3]+(tg[i3]-sc[i3])*qo+sw[i3]*arc, cyp=sc[i3+1]+(tg[i3+1]-sc[i3+1])*qo+sw[i3+1]*arc, czp=sc[i3+2]+(tg[i3+2]-sc[i3+2])*qo+sw[i3+2]*arc;
+      const szq=szA[i]*(.55+.45*q)*gsh*pres;
+      const ang=spA[i]*(1-q)+t*spA[i]*.3, ca=Math.cos(ang), sa=Math.sin(ang), i12=i*12;
       for(let v=0;v<12;v++){
-        const o=(i*12+v)*6;
-        arr[o]=cxp+it.unit[v*3]*s; arr[o+1]=cyp+it.unit[v*3+1]*s; arr[o+2]=czp+it.unit[v*3+2]*s;
+        const u3=(i12+v)*3, o=(i12+v)*6, ux=un[u3], uz=un[u3+2];
+        arr[o]=cxp+(ux*ca+uz*sa)*szq; arr[o+1]=cyp+un[u3+1]*szq; arr[o+2]=czp+(-ux*sa+uz*ca)*szq;
       }
     }
     gl.bindBuffer(gl.ARRAY_BUFFER,g.b); gl.bufferSubData(gl.ARRAY_BUFFER,0,arr);
   }
-  
 }
 if(gl){
   const ringT=(R,w,t)=>()=>{const a=Math.random()*Math.PI*2,r=R+(Math.random()-.5)*w;return[Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.5)*t]};
   const triT=(A,Bb,C)=>()=>{let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}return[A[0]+u*(Bb[0]-A[0])+v*(C[0]-A[0]), A[1]+u*(Bb[1]-A[1])+v*(C[1]-A[1]), (Math.random()-.5)*.3]};
-  const mob=matchMedia('(pointer:coarse)').matches?.62:1;
+  const mob=matchMedia('(pointer:coarse)').matches?.45:1;
   shGroups=[
-    mkShards(Math.round(430*mob), ringT(2.12,.16,.105), .02, .05, .105),
-    mkShards(Math.round(330*mob), ringT(2.36,.13,.08), .12, .05, .105),
-    mkShards(Math.round(250*mob), ringT(2.52,.05,.05), .22, .045, .095),
-    mkShards(Math.round(180*mob), triT([0,1.452],[-1.386,-1.452],[-0.396,-1.452]), .36, .06, .12),
-    mkShards(Math.round(180*mob), ()=>{const t1=triT([0.066,1.254],[1.386,-1.452],[0.462,-1.452])(), t2=triT([0.066,1.254],[0.462,-1.452],[-0.033,0.33])(); return Math.random()<.6?t1:t2;}, .44, .06, .12),
+    mkShards(Math.round(380*mob), ringT(2.12,.16,.105), .02, .05, .105),
+    mkShards(Math.round(290*mob), ringT(2.36,.13,.08), .12, .05, .105),
+    mkShards(Math.round(220*mob), ringT(2.52,.05,.05), .22, .045, .095),
+    mkShards(Math.round(160*mob), triT([0,1.452],[-1.386,-1.452],[-0.396,-1.452]), .36, .06, .12),
+    mkShards(Math.round(160*mob), ()=>{const t1=triT([0.066,1.254],[1.386,-1.452],[0.462,-1.452])(), t2=triT([0.066,1.254],[0.462,-1.452],[-0.033,0.33])(); return Math.random()<.6?t1:t2;}, .44, .06, .12),
   ];
 }
 
-let colors=[[127/255,184/255,154/255],[1.,.48,.085],[.05,.48,1.],[.58,.13,1.],[.79,.88,1.]],accent=colors[0].slice(),target=colors[0];let yaw=-.13,pitch=-.07,zoom=1,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,vy=0,vx=0,drag=null,points=new Map(),pinch=0,focus=-1;let displayZoom=1, introTime=0, cycT=0, loopOff=false, introFxEl=null, motionTime=0,lastInput=-1e9,visible=true,scheduled=false,contextLost=false,quality=1;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let started=performance.now(),last=started,frames=0,elapsed=0;const dprCap=soft?1:matchMedia('(pointer:coarse)').matches?1.5:1.75;function size(){let d=soft?Math.min(1,480/Math.max(1,canvas.clientWidth),430/Math.max(1,canvas.clientHeight)):Math.min(devicePixelRatio||1,dprCap)*quality,w=Math.max(1,Math.floor(canvas.clientWidth*d)),h=Math.max(1,Math.floor(canvas.clientHeight*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(gl)gl.viewport(0,0,w,h)}}function draw(o,m,mode){if(soft){jobs.push({o,m,mode});return}gl.uniformMatrix4fv(U.m,false,m);gl.uniform1f(U.mode,mode);gl.bindBuffer(gl.ARRAY_BUFFER,o.b);gl.vertexAttribPointer(P,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(N,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(P);gl.enableVertexAttribArray(N);gl.drawArrays(gl.TRIANGLES,0,o.n)}
+let colors=[[127/255,184/255,154/255],[1.,.48,.085],[.05,.48,1.],[.58,.13,1.],[.79,.88,1.]],accent=colors[0].slice(),target=colors[0];let yaw=-.13,pitch=-.07,zoom=1,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,vy=0,vx=0,drag=null,points=new Map(),pinch=0,focus=-1;let displayZoom=1, introTime=0, cycT=0, loopOff=false, introFxEl=null, motionTime=0,lastInput=-1e9,visible=true,scheduled=false,contextLost=false,quality=1;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let started=performance.now(),last=started,frames=0,elapsed=0;const dprCap=soft?1:matchMedia('(pointer:coarse)').matches?1.35:1.75;function size(){let d=soft?Math.min(1,480/Math.max(1,canvas.clientWidth),430/Math.max(1,canvas.clientHeight)):Math.min(devicePixelRatio||1,dprCap)*quality,w=Math.max(1,Math.floor(canvas.clientWidth*d)),h=Math.max(1,Math.floor(canvas.clientHeight*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(gl)gl.viewport(0,0,w,h)}}function draw(o,m,mode){if(soft){jobs.push({o,m,mode});return}gl.uniformMatrix4fv(U.m,false,m);gl.uniform1f(U.mode,mode);gl.bindBuffer(gl.ARRAY_BUFFER,o.b);gl.vertexAttribPointer(P,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(N,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(P);gl.enableVertexAttribArray(N);gl.drawArrays(gl.TRIANGLES,0,o.n)}
 if(gl){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
 document.getElementById("fx").style.display="none";
 function schedule(){if(!scheduled&&visible&&!document.hidden&&!contextLost){scheduled=true;requestAnimationFrame(frame)}}
@@ -106,8 +107,8 @@ function scene(t,yaw,pitch){
 function frame(now){scheduled=false;if(!visible||document.hidden||contextLost)return;size();let actual=Math.max(0,(now-last)/1000),dt=Math.min(actual,.05);last=now;if(auto&&!reduce)motionTime+=dt;let t=motionTime;
  displayZoom+=(zoom-displayZoom)*(1-Math.exp(-dt*9));
  cycT+=dt;const ct=cycT%15;introTime=(loopOff||reduce)?1:ct<6.5?ct/6.5:ct<9?1:ct<13.5?1-(ct-9)/4.5:0;if(!introFxEl)introFxEl=document.getElementById('introfx');if(introFxEl)introFxEl.style.display='none';
- const ie=introTime<.5?4*introTime**3:1-Math.pow(-2*introTime+2,3)/2, iz=1;
- const eoc=x=>1-Math.pow(1-x,3),KF=d=>{const kv=1-eoc(Math.min(1,Math.max(0,ie*1.6-d)));return kv*(1+Math.max(0,.4-ie)*5)},kPed=KF(0),kRA=KF(.10),kRB=KF(.20),kRC=KF(.30),kGl=KF(.26),kBL=KF(.40),kBR=KF(.48),kUn=KF(.56);if(reduce)introTime=1;updShards(ie);
+ const ie=(loopOff||reduce)?1:ct<6.5?1-Math.pow(1-introTime,3):ct<9?1:ct<13.5?Math.pow(introTime,3):0, iz=1;
+ const eoc=x=>1-Math.pow(1-x,3),KF=d=>{const kv=1-eoc(Math.min(1,Math.max(0,ie*1.75-d)));return kv*(1+Math.max(0,.4-ie)*5)},kPed=KF(0),kRA=KF(.08),kRB=KF(.18),kRC=KF(.28),kGl=KF(.24),kBL=KF(.42),kBR=KF(.52),kUn=KF(.62);if(reduce)introTime=1;updShards(ie,t);
  if(!drag){yaw+=vy*dt;pitch+=vx*dt;vy*=Math.exp(-dt*7);vx*=Math.exp(-dt*7)}
  pitch=clamp(pitch,-.82,.82);if(Math.abs(pitch)>=.82)vx=0;yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));
  const idle=auto&&!reduce&&!drag&&now-lastInput>3500;let automatic=idle?.23*Math.sin(t*.36):0;
@@ -124,7 +125,7 @@ function frame(now){scheduled=false;if(!visible||document.hidden||contextLost)re
  draw(left,EL,6);draw(right,ER,5);draw(logoUnderline,mul(T(0,-1.05*kUn,.2*kUn),logo),5);
  if(gl&&shGroups.length&&ie<1){draw(shGroups[0],a,0);draw(shGroups[1],b,0);draw(shGroups[2],c,0);draw(shGroups[3],EL,6);draw(shGroups[4],ER,5);}
  if(gl){gl.enable(gl.BLEND);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);draw(globe,mul(S(1-.85*kGl,1-.85*kGl,1-.85*kGl),glass),2);gl.disable(gl.CULL_FACE);gl.depthMask(true);gl.disable(gl.BLEND);}else{draw(globe,mul(S(1-.85*kGl,1-.85*kGl,1-.85*kGl),glass),2);paintSoft()}
- frames++;elapsed+=actual;if(elapsed>1){let fps=frames/elapsed;document.getElementById("fps").textContent=Math.round(fps)+" FPS "+(soft?"CPU":"GPU");if(gl&&elapsed<2&&fps<32&&introTime>=1)quality=Math.max(.7,quality-.08);else if(gl&&fps>55)quality=Math.min(1,quality+.025);frames=0;elapsed=0;}schedule();
+ frames++;elapsed+=actual;if(elapsed>1){let fps=frames/elapsed;document.getElementById("fps").textContent=Math.round(fps)+" FPS "+(soft?"CPU":"GPU");if(gl&&elapsed<2&&fps<40)quality=Math.max(.8,quality-.05);else if(gl&&fps>55)quality=Math.min(1,quality+.025);frames=0;elapsed=0;}schedule();
 }
 function paintSoft(){
  const w=canvas.width,h=canvas.height,im=ctx.createImageData(w,h),pix=im.data,zbuf=new Float32Array(w*h);zbuf.fill(Infinity);
