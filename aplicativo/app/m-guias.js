@@ -2,8 +2,8 @@
 const GUIAS_DL=[
  ['01','Como gravar um vídeo que passa autoridade','Conteúdo e vídeo','4 páginas','/guias/guia-01-gravar-video.pdf','/guias/img/g1.jpg','Celular, luz, enquadramento e o roteiro de 4 partes para gravar sem equipe.'],
  ['02','Como viralizar uma publicação','Conteúdo e vídeo','4 páginas','/guias/guia-02-viralizar-publicacao.pdf','/guias/img/g2.jpg','Gancho, retenção e a chamada que transforma alcance em paciente.'],
- ['03','Stories que viram consulta','Conteúdo e vídeo','4 páginas','/guias/guia-03-stories-que-viram-consulta.pdf','/guias/img/g3.jpg','A sequência de 5 Stories que transforma seguidor em agendamento.'],
- ['04','Instagram de médico do zero','Instagram e presença','4 páginas','/guias/guia-04-instagram-do-zero.pdf','/guias/img/g4.jpg','Bio que converte, destaques certos e a rotina de 1 hora por semana.'],
+ ['03','Stories que viram consulta','Conteúdo e vídeo','4 páginas','/guias/guia-03-stories-que-viram-consulta.pdf','/guias/img/g3.jpg?v=2','A sequência de 5 Stories que transforma seguidor em agendamento.'],
+ ['04','Instagram de médico do zero','Instagram e presença','4 páginas','/guias/guia-04-instagram-do-zero.pdf','/guias/img/g4.jpg?v=2','Bio que converte, destaques certos e a rotina de 1 hora por semana.'],
  ['05','30 dias de ideias de posts','Instagram e presença','5 páginas','/guias/guia-05-calendario-30-dias.pdf','/guias/img/g5.jpg','Um mês de conteúdo planejado: troque os exemplos pela sua especialidade.'],
  ['06','Avaliações no Google que trazem pacientes','Clínica e regras','4 páginas','/guias/guia-06-avaliacoes-google.pdf','/guias/img/g6.jpg','Perfil completo, pedido do jeito certo e resposta para cada avaliação.'],
  ['07','WhatsApp da clínica sem faltas','Clínica e regras','4 páginas','/guias/guia-07-whatsapp-sem-faltas.pdf','/guias/img/g7.jpg','As mensagens prontas de confirmação e lembrete que reduzem o no-show.'],
