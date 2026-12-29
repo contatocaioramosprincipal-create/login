@@ -3,10 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>
-/* AXIS - trava de acesso ao aplicativo: so entra com cadastro (sessao neste aparelho) ou pelo aplicativo instalado (standalone). */
-(function(){var ok=false,st=false;try{var u=JSON.parse(localStorage.getItem('axisAppUser')||'null');ok=!!(u&&u.nome);}catch(e){}try{st=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){}if(!ok&&!st){location.replace('/aplicativo/entrar/?motivo=acesso');}})();
-</script>
 
 <title>AXIS Lab · Plataforma para médicos</title>
 <meta name="description" content="AXIS Lab: 10 ferramentas para o médico. Consulta com IA, documentos, calculadoras clínicas, radar de estudos, financeiro, glosas, marketing ético, secretária, jurídico e vida do médico.">
