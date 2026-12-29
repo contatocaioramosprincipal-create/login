@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Como medir o ROI do marketing da clínica · AXIS</title>
+<meta name="description" content="ROI de marketing médico se mede em paciente que compareceu e pagou, não em curtida nem em agendamento que faltou. Aprenda as fórmulas, o funil e o ritual mensal de medição da clínica.">
+<meta name="theme-color" content="#0F2A22">
+<link rel="canonical" href="https://axismed.app.br/artigos/como-medir-o-roi-do-marketing-da-clinica/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://axismed.app.br/artigos/como-medir-o-roi-do-marketing-da-clinica/"><meta property="og:title" content="Como medir o ROI do marketing da clínica">
+<meta property="og:description" content="ROI de marketing médico se mede em paciente que compareceu e pagou, não em curtida nem em agendamento que faltou. Aprenda as fórmulas, o funil e o ritual mensal de medição da clínica."><meta property="og:image" content="https://axismed.app.br/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#071410;--forest:#0F2A22;--pine:#123528;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#22392E;--mut:#5A7163;--line:rgba(15,42,34,.15);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--d:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 600px at 50% -10%,#D9EDDC 0%,#F6F2E5 58%);color:var(--txt);font-family:var(--f);min-height:100svh}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 70px}
+.wrap-art{max-width:780px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo .word{font-size:12px;letter-spacing:8px;font-weight:700;color:var(--forest);padding-left:3px;margin-top:5px}
+.hnav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:999px;border:0;background:var(--sage);color:var(--forest);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:var(--f)}
+.btn.ghost{background:transparent;color:var(--forest);border:1px solid var(--line)}
+.hero{margin:52px 0 8px;max-width:760px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#2F6B4F}
+.hero h1{font-family:var(--d);font-size:clamp(32px,5.6vw,50px);line-height:1.1;margin:14px 0 14px;color:var(--forest)}
+.hero p{font-size:17px;line-height:1.6;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#FFFEFA;border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:9px}
+.card .meta{font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#2F6B4F}
+.card h2{font-family:var(--d);font-size:22px;line-height:1.22;color:var(--forest)}
+.card p{font-size:14.5px;line-height:1.55;color:var(--mut);flex:1}
+.card a.ler{color:#2F6B4F;font-weight:700;text-decoration:none;font-size:15px}
+.meta-art{font-size:13.5px;color:var(--mut);margin-top:10px}
+article.corpo{margin-top:34px;font-size:17px;line-height:1.72;color:var(--txt)}
+article.corpo p{margin:0 0 18px}
+article.corpo h2{font-family:var(--d);font-size:27px;line-height:1.25;color:var(--forest);margin:36px 0 12px}
+article.corpo h3{font-size:19px;color:var(--forest);margin:26px 0 8px}
+article.corpo ul,article.corpo ol{margin:0 0 18px 22px}
+article.corpo li{margin-bottom:8px}
+article.corpo strong{color:var(--forest)}
+article.corpo a{color:#2F6B4F}
+.resposta{background:rgba(127,184,154,.10);border:1px solid rgba(127,184,154,.35);border-radius:16px;padding:20px 22px;margin:26px 0 6px;font-size:17.5px;line-height:1.65}
+.def{background:#FFFEFA;border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+table{width:100%;border-collapse:collapse;margin:6px 0 22px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+th{background:rgba(127,184,154,.14);color:var(--forest)}
+.faq{margin-top:40px}
+.faq h2{font-family:var(--d);font-size:27px;color:var(--forest);margin-bottom:14px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#FFFEFA}
+.faq summary{cursor:pointer;font-weight:700;color:var(--forest);font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--mut);line-height:1.6;font-size:15.5px}
+.cta{margin-top:44px;background:linear-gradient(160deg,#17402F,#0F2A22);border:1px solid rgba(127,184,154,.4);border-radius:20px;padding:28px 26px;text-align:center}
+.cta h2{font-family:var(--d);font-size:26px;color:#F2EBDD;margin-bottom:10px}
+.cta p{color:#A7BCAF;line-height:1.6;margin-bottom:18px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+.fontes{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como medir o ROI do marketing da clínica", "description": "ROI de marketing médico se mede em paciente que compareceu e pagou, não em curtida nem em agendamento que faltou. Aprenda as fórmulas, o funil e o ritual mensal de medição da clínica.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "pt-BR", "mainEntityOfPage": "https://axismed.app.br/artigos/como-medir-o-roi-do-marketing-da-clinica/", "author": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}, "publisher": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ROI de marketing se calcula sobre receita ou sobre lucro?", "acceptedAnswer": {"@type": "Answer", "text": "O cálculo mais usado parte da receita atribuída, porque é o número disponível e comparável entre canais. Clínicas mais maduras refinam para margem, descontando os custos variáveis do atendimento. O essencial é usar sempre o mesmo critério: misturar receita em um mês e lucro em outro destrói qualquer comparação."}}, {"@type": "Question", "name": "Paciente de indicação entra na conta do marketing?", "acceptedAnswer": {"@type": "Answer", "text": "Entra no acompanhamento, mas em linha separada. Indicação costuma ter custo direto próximo de zero e comparecimento alto — misturá-la aos canais pagos infla o resultado deles. Registre a origem 'indicação' e leia o desempenho dela como termômetro da experiência do paciente, não do investimento."}}, {"@type": "Question", "name": "Devo contar o retorno do paciente no ROI do canal que o trouxe?", "acceptedAnswer": {"@type": "Answer", "text": "Na leitura básica, conta-se a receita inicial para manter a conta simples e comparável. Na leitura avançada, sim: atribuir retornos e procedimentos posteriores ao canal de origem mostra o valor real de cada fonte ao longo do tempo. O que não pode é mudar o critério no meio da comparação entre meses."}}, {"@type": "Question", "name": "Quanto tempo leva para o ROI aparecer?", "acceptedAnswer": {"@type": "Answer", "text": "Canais de resposta direta, como busca no Google e anúncios, mostram números em semanas. Conteúdo e autoridade constroem em meses. Por isso a análise é mensal e por canal: cobrar de um artigo o retorno imediato de um anúncio — ou o contrário — leva a cortar justamente o que estava maturando."}}, {"@type": "Question", "name": "Minha clínica é pequena. Preciso de tudo isso?", "acceptedAnswer": {"@type": "Answer", "text": "Precisa da versão mínima: pergunta de origem registrada, cinco colunas por canal e uma reunião mensal curta. É meia hora por mês para saber se o dinheiro do marketing volta. Ferramenta sofisticada sem esse básico só automatiza a falta de controle."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}</script>
+</head>
+<body>
+<div class="wrap wrap-art">
+<header><a class="logo" href="/" aria-label="AXIS — início">
+<svg width="40" height="44" viewBox="0 0 44 48" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#0F2A22"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/></svg>
+<span style="display:block;width:40px;height:2px;background:#7FB89A;margin-top:6px"></span>
+<span class="word">AXIS</span></a>
+<nav class="hnav" aria-label="Áreas do site">
+<a class="btn ghost" href="/artigos/">Artigos</a>
+<a class="btn ghost" href="/guias/">Guias</a>
+<a class="btn" href="/aplicativo/">Abrir o aplicativo</a>
+</nav></header>
+<section class="hero">
+<div class="eyebrow">Gestão e crescimento · Artigos Axis</div>
+<h1>Como medir o ROI do marketing da clínica</h1>
+<div class="meta-art">Publicado em 29/12/2026 · Axis — marketing, IA e automações para médicos</div>
+</section>
+<article class="corpo">
+<div class="resposta"><strong>ROI do marketing da clínica é a relação entre o que o marketing gerou de receita e o que ele custou</strong>, calculado sobre pacientes reais — os que compareceram e pagaram — e não sobre alcance, curtidas ou agendamentos que viraram falta. A conta usa duas fórmulas simples: <strong>ROI = (receita atribuída ao marketing − investimento) ÷ investimento</strong> e <strong>custo por paciente = investimento total ÷ número de pacientes novos que compareceram</strong>. Para qualquer uma das duas funcionar, existe um pré-requisito inegociável: perguntar a origem de cada paciente no primeiro contato e registrar a resposta.</div>
+
+<h2>Por que a maioria das clínicas mede errado</h2>
+<p>O relatório típico de marketing mostra alcance, seguidores e cliques. São números de vaidade: indicam que algo foi visto, não que alguém consultou. Na outra ponta, muitas clínicas contam como "resultado" todo agendamento gerado — incluindo quem faltou, quem remarcou três vezes e quem nunca pagou nada. Entre a vaidade e o agendamento inflado, o ROI real fica invisível, e a decisão de manter, cortar ou aumentar o investimento vira opinião.</p>
+<p>Medir certo não exige ferramenta sofisticada. Exige definição honesta de cada etapa e um registro que não dependa da memória. Os <a href="/artigos/indicadores-da-clinica-os-numeros-para-acompanhar-toda-semana/">indicadores semanais da clínica</a> são a base; este artigo organiza como transformar esses números na conta de retorno do marketing.</p>
+<h2>As duas fórmulas que importam</h2>
+<div class="def"><strong>ROI</strong> = (receita gerada pelos pacientes vindos do marketing − investimento total no período) ÷ investimento total. <strong>Custo por paciente</strong> = investimento total ÷ pacientes novos que compareceram no período. "Investimento total" inclui mídia, agência ou ferramenta, produção de conteúdo e horas da equipe dedicadas — esconder custo da conta é o jeito mais comum de fabricar ROI bonito.</div>
+<p><em>Exemplo hipotético:</em> em um mês, a clínica investiu R$ 3.000 somando anúncios, ferramenta de atendimento e produção. Desses canais vieram 20 pacientes novos que compareceram, com receita total de R$ 9.000 em consultas e procedimentos iniciais. O custo por paciente foi de R$ 150 e o ROI, de (9.000 − 3.000) ÷ 3.000 = 2, ou seja, 200%: cada real investido retornou três em receita bruta. O exemplo é ilustrativo — margem, retorno e recompra mudam a leitura final —, mas a estrutura da conta é essa, com os números reais da sua clínica.</p>
+<h2>O pré-requisito: a pergunta de origem</h2>
+<p>Nenhuma fórmula sobrevive sem saber <strong>de onde cada paciente veio</strong>. Por isso, a pergunta de origem é obrigatória no primeiro contato, feita pela recepção ou pela automação, sempre do mesmo jeito: "Como você conheceu a clínica?" As respostas se organizam em categorias fixas — Google, Instagram, indicação, anúncio, site, retorno de paciente antigo — e vão para o registro do paciente, não para a memória de quem atendeu.</p>
+<p>Detalhe que muda tudo: a origem se registra no <strong>primeiro contato</strong>, não na consulta. Semanas depois, o paciente não lembra se viu o anúncio ou o perfil; na hora da conversa, ele sabe. Quem usa <a href="/artigos/crm-para-clinicas-o-que-e-para-que-serve/">CRM na clínica</a> transforma essa pergunta em campo obrigatório do cadastro; quem usa planilha, cria a coluna e audita o preenchimento toda semana. Campo vazio é vazamento de informação — e de dinheiro.</p>
+<h2>O funil: contato → consulta → comparecimento</h2>
+<p>Com origem registrada, o marketing se lê como funil de três etapas, e cada passagem entre elas diagnostica um problema diferente:</p>
+<table>
+<tr><th>Etapa</th><th>O que mede</th><th>Se estiver fraca, o problema costuma ser</th></tr>
+<tr><td>Contatos</td><td>Conversas iniciadas por canal</td><td>Visibilidade: ninguém está encontrando a clínica</td></tr>
+<tr><td>Consultas agendadas</td><td>Contatos que viraram agenda</td><td>Atendimento: resposta lenta, preço sem contexto, poucos horários</td></tr>
+<tr><td>Comparecimentos</td><td>Agendados que de fato vieram</td><td>Confirmação: falta de lembrete e de facilidade para remarcar</td></tr>
+</table>
+<p>Essa leitura impede o erro clássico de culpar o anúncio por um problema de recepção — ou de comemorar anúncio que gera contato que ninguém responde a tempo. Quando a clínica investe em <a href="/artigos/trafego-pago-para-medicos-google-ads-e-meta-ads/">tráfego pago no Google Ads e no Meta Ads</a>, por exemplo, o funil mostra se a verba está comprando conversa boa ou só volume: custo por contato pode estar ótimo enquanto o custo por paciente, lá no fim, está péssimo.</p>
+<h2>O erro central: contar agendamento como retorno</h2>
+<p>Quem faltou não é retorno. Parece óbvio, mas é o erro mais frequente: relatórios que somam "consultas geradas pelo marketing" usando o número de agendamentos, sem descontar faltas, cancelamentos e pacientes que compareceram uma vez e não pagaram nada além disso. O ROI correto nasce no <strong>comparecimento com receita</strong>. É ele que paga a conta do anúncio, da agência e da ferramenta.</p>
+<p>Há ainda uma segunda camada, para clínicas mais maduras: o valor do paciente ao longo do tempo. Um paciente que volta para retornos, procedimentos e indica a família vale muito mais do que a primeira consulta. Medir só o primeiro pagamento subestima canais que trazem paciente fiel — como indicação e conteúdo — e superestima canais de impulso. Comece pelo básico (primeira receita) e evolua para a leitura de recorrência quando o registro estiver confiável.</p>
+<h2>A planilha simples e o ritual mensal</h2>
+<p>Para começar, uma planilha com cinco colunas por canal resolve: investimento, contatos, agendamentos, comparecimentos e receita. Uma linha por canal, um bloco por mês. O ritual é o que faz a planilha viver:</p>
+<ol>
+<li><strong>Toda semana:</strong> conferir se a origem está sendo registrada em todos os primeiros contatos.</li>
+<li><strong>Todo mês, na mesma reunião:</strong> preencher os números, calcular custo por paciente e ROI por canal e comparar com o mês anterior.</li>
+<li><strong>Decidir uma coisa por vez:</strong> manter, ajustar ou cortar um canal — com o motivo registrado. Decisão sem registro vira repetição do mesmo erro no trimestre seguinte.</li>
+<li><strong>Olhar o funil antes do ROI:</strong> quando um canal piora, a etapa do funil diz onde intervir antes de mexer no orçamento.</li>
+</ol>
+<p>Em um cenário em que, segundo o Panorama das Clínicas e Hospitais 2026 (Doctoralia/Feegow), aumentar o faturamento é meta de 62% das instituições e adquirir novos pacientes, de 51%, medir retorno deixou de ser sofisticação: é a diferença entre investir e gastar. Clínica que mede sabe qual real trabalha; clínica que não mede financia relatório de curtida.</p>
+
+<p class="fontes"><strong>Fontes:</strong> Fontes: Panorama das Clínicas e Hospitais 2026 (Doctoralia/Feegow) — aumentar o faturamento é meta de 62% das instituições e adquirir novos pacientes, de 51%. Fórmulas de ROI e custo por aquisição, de uso corrente em gestão. O exemplo numérico é hipotético.</p>
+</article>
+<section class="faq"><h2>Perguntas frequentes</h2><details><summary>ROI de marketing se calcula sobre receita ou sobre lucro?</summary><p>O cálculo mais usado parte da receita atribuída, porque é o número disponível e comparável entre canais. Clínicas mais maduras refinam para margem, descontando os custos variáveis do atendimento. O essencial é usar sempre o mesmo critério: misturar receita em um mês e lucro em outro destrói qualquer comparação.</p></details><details><summary>Paciente de indicação entra na conta do marketing?</summary><p>Entra no acompanhamento, mas em linha separada. Indicação costuma ter custo direto próximo de zero e comparecimento alto — misturá-la aos canais pagos infla o resultado deles. Registre a origem 'indicação' e leia o desempenho dela como termômetro da experiência do paciente, não do investimento.</p></details><details><summary>Devo contar o retorno do paciente no ROI do canal que o trouxe?</summary><p>Na leitura básica, conta-se a receita inicial para manter a conta simples e comparável. Na leitura avançada, sim: atribuir retornos e procedimentos posteriores ao canal de origem mostra o valor real de cada fonte ao longo do tempo. O que não pode é mudar o critério no meio da comparação entre meses.</p></details><details><summary>Quanto tempo leva para o ROI aparecer?</summary><p>Canais de resposta direta, como busca no Google e anúncios, mostram números em semanas. Conteúdo e autoridade constroem em meses. Por isso a análise é mensal e por canal: cobrar de um artigo o retorno imediato de um anúncio — ou o contrário — leva a cortar justamente o que estava maturando.</p></details><details><summary>Minha clínica é pequena. Preciso de tudo isso?</summary><p>Precisa da versão mínima: pergunta de origem registrada, cinco colunas por canal e uma reunião mensal curta. É meia hora por mês para saber se o dinheiro do marketing volta. Ferramenta sofisticada sem esse básico só automatiza a falta de controle.</p></details></section>
+<section class="cta"><h2>Quer isso funcionando na sua clínica?</h2>
+<p>A Axis instala a Secretária IA e o Ecossistema Comercial da sua clínica e ainda libera o aplicativo gratuito da Axis para médicos. Fale com a gente no WhatsApp e veja o que faz sentido para o seu momento.</p>
+<a class="btn" href="https://wa.me/5548984613075?text=Ol%C3%A1!%20Quero%20meu%20aplicativo%20da%20Axis." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<p style="margin-top:14px;font-size:14px">Ou baixe o aplicativo gratuito: <a href="/aplicativo/" style="color:var(--sage);font-weight:700">axismed.app.br/aplicativo</a></p></section>
+<footer><span>AXIS · Marketing, IA e automações para médicos — Santa Catarina, Brasil</span>
+<span><a href="/artigos/">Artigos</a> · <a href="/guias/">Guias gratuitos</a> · <a href="/sobre/">Quem somos</a> · <a href="https://www.instagram.com/axismed_marketing" target="_blank" rel="noopener">Instagram</a></span></footer>
+</div>
+</body>
+</html>

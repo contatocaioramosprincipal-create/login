@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LGPD para clínicas: o que pode ir no WhatsApp, no CRM e na IA · AXIS</title>
+<meta name="description" content="Dado de saúde é dado sensível na LGPD. Veja, na prática, o que evitar no WhatsApp pessoal da equipe, quem deve acessar o quê no CRM, como tratar fornecedores de IA e o que fazer em caso de vazamento.">
+<meta name="theme-color" content="#0F2A22">
+<link rel="canonical" href="https://axismed.app.br/artigos/lgpd-para-clinicas-whatsapp-crm-e-inteligencia-artificial/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://axismed.app.br/artigos/lgpd-para-clinicas-whatsapp-crm-e-inteligencia-artificial/"><meta property="og:title" content="LGPD para clínicas: o que pode ir no WhatsApp, no CRM e na IA">
+<meta property="og:description" content="Dado de saúde é dado sensível na LGPD. Veja, na prática, o que evitar no WhatsApp pessoal da equipe, quem deve acessar o quê no CRM, como tratar fornecedores de IA e o que fazer em caso de vazamento."><meta property="og:image" content="https://axismed.app.br/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#071410;--forest:#0F2A22;--pine:#123528;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#22392E;--mut:#5A7163;--line:rgba(15,42,34,.15);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--d:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 600px at 50% -10%,#D9EDDC 0%,#F6F2E5 58%);color:var(--txt);font-family:var(--f);min-height:100svh}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 70px}
+.wrap-art{max-width:780px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo .word{font-size:12px;letter-spacing:8px;font-weight:700;color:var(--forest);padding-left:3px;margin-top:5px}
+.hnav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:999px;border:0;background:var(--sage);color:var(--forest);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:var(--f)}
+.btn.ghost{background:transparent;color:var(--forest);border:1px solid var(--line)}
+.hero{margin:52px 0 8px;max-width:760px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#2F6B4F}
+.hero h1{font-family:var(--d);font-size:clamp(32px,5.6vw,50px);line-height:1.1;margin:14px 0 14px;color:var(--forest)}
+.hero p{font-size:17px;line-height:1.6;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#FFFEFA;border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:9px}
+.card .meta{font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#2F6B4F}
+.card h2{font-family:var(--d);font-size:22px;line-height:1.22;color:var(--forest)}
+.card p{font-size:14.5px;line-height:1.55;color:var(--mut);flex:1}
+.card a.ler{color:#2F6B4F;font-weight:700;text-decoration:none;font-size:15px}
+.meta-art{font-size:13.5px;color:var(--mut);margin-top:10px}
+article.corpo{margin-top:34px;font-size:17px;line-height:1.72;color:var(--txt)}
+article.corpo p{margin:0 0 18px}
+article.corpo h2{font-family:var(--d);font-size:27px;line-height:1.25;color:var(--forest);margin:36px 0 12px}
+article.corpo h3{font-size:19px;color:var(--forest);margin:26px 0 8px}
+article.corpo ul,article.corpo ol{margin:0 0 18px 22px}
+article.corpo li{margin-bottom:8px}
+article.corpo strong{color:var(--forest)}
+article.corpo a{color:#2F6B4F}
+.resposta{background:rgba(127,184,154,.10);border:1px solid rgba(127,184,154,.35);border-radius:16px;padding:20px 22px;margin:26px 0 6px;font-size:17.5px;line-height:1.65}
+.def{background:#FFFEFA;border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+table{width:100%;border-collapse:collapse;margin:6px 0 22px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+th{background:rgba(127,184,154,.14);color:var(--forest)}
+.faq{margin-top:40px}
+.faq h2{font-family:var(--d);font-size:27px;color:var(--forest);margin-bottom:14px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#FFFEFA}
+.faq summary{cursor:pointer;font-weight:700;color:var(--forest);font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--mut);line-height:1.6;font-size:15.5px}
+.cta{margin-top:44px;background:linear-gradient(160deg,#17402F,#0F2A22);border:1px solid rgba(127,184,154,.4);border-radius:20px;padding:28px 26px;text-align:center}
+.cta h2{font-family:var(--d);font-size:26px;color:#F2EBDD;margin-bottom:10px}
+.cta p{color:#A7BCAF;line-height:1.6;margin-bottom:18px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+.fontes{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LGPD para clínicas: o que pode ir no WhatsApp, no CRM e na IA", "description": "Dado de saúde é dado sensível na LGPD. Veja, na prática, o que evitar no WhatsApp pessoal da equipe, quem deve acessar o quê no CRM, como tratar fornecedores de IA e o que fazer em caso de vazamento.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "pt-BR", "mainEntityOfPage": "https://axismed.app.br/artigos/lgpd-para-clinicas-whatsapp-crm-e-inteligencia-artificial/", "author": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}, "publisher": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Posso atender paciente no meu WhatsApp pessoal?", "acceptedAnswer": {"@type": "Answer", "text": "É a prática mais arriscada da clínica: mistura dado sensível com vida pessoal, fica fora de qualquer controle de acesso e sai com a pessoa quando ela deixa a equipe. O atendimento deve acontecer no número e nos aparelhos da clínica, com acesso restrito e registrado."}}, {"@type": "Question", "name": "Preciso de consentimento para guardar os dados do paciente no CRM?", "acceptedAnswer": {"@type": "Answer", "text": "O tratamento para a prestação do cuidado em saúde tem bases próprias na LGPD, mas usos além do cuidado — marketing, reativação, conteúdo — exigem consentimento específico e registrado. Valem sempre segurança, acesso restrito e direitos do titular. A definição fina das bases deve ser validada com assessoria jurídica."}}, {"@type": "Question", "name": "A ferramenta de IA que uso precisa de contrato específico?", "acceptedAnswer": {"@type": "Answer", "text": "Se ela trata dados de pacientes em nome da clínica, atua como operadora e deve ter contrato definindo finalidade, segurança, proibição de uso próprio dos dados e comportamento em incidentes. Ferramenta gratuita, sem esse contrato, não deve receber dado identificável de paciente — nem em teste."}}, {"@type": "Question", "name": "Paciente pediu para apagar todos os dados dele. Apago tudo?", "acceptedAnswer": {"@type": "Answer", "text": "O titular tem direito à eliminação nas hipóteses da lei, mas há dados que a clínica deve manter por obrigação legal, como o prontuário pelo prazo exigido. A resposta é processar o pedido pelo canal do titular, eliminar o que for eliminável e explicar o que será mantido e por quê — tudo registrado."}}, {"@type": "Question", "name": "O que fazer se um celular da clínica com conversas de pacientes for perdido?", "acceptedAnswer": {"@type": "Answer", "text": "Agir de imediato: bloquear acessos e contas vinculadas, trocar senhas, apurar quais dados estavam no aparelho, registrar o ocorrido e avaliar, com apoio jurídico, a comunicação à ANPD e aos titulares afetados."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}</script>
+</head>
+<body>
+<div class="wrap wrap-art">
+<header><a class="logo" href="/" aria-label="AXIS — início">
+<svg width="40" height="44" viewBox="0 0 44 48" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#0F2A22"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/></svg>
+<span style="display:block;width:40px;height:2px;background:#7FB89A;margin-top:6px"></span>
+<span class="word">AXIS</span></a>
+<nav class="hnav" aria-label="Áreas do site">
+<a class="btn ghost" href="/artigos/">Artigos</a>
+<a class="btn ghost" href="/guias/">Guias</a>
+<a class="btn" href="/aplicativo/">Abrir o aplicativo</a>
+</nav></header>
+<section class="hero">
+<div class="eyebrow">Clínica e regras · Artigos Axis</div>
+<h1>LGPD para clínicas: o que pode ir no WhatsApp, no CRM e na IA</h1>
+<div class="meta-art">Publicado em 29/12/2026 · Axis — marketing, IA e automações para médicos</div>
+</section>
+<article class="corpo">
+<div class="resposta"><strong>Na LGPD (Lei nº 13.709/2018), toda informação de saúde do paciente é dado pessoal sensível</strong> — e recebe o nível mais alto de proteção da lei. Na prática: tratar dado de paciente só com base legal adequada, restringir quem acessa o quê, usar canais e sistemas da clínica — não o WhatsApp pessoal da equipe — e cobrar dos fornecedores (CRM, agenda, IA) o papel de <strong>operadores</strong>, com contrato e segurança. A clínica, como <strong>controladora</strong>, responde pelas decisões. Artigo informativo, sem substituir assessoria jurídica.</div>
+
+<h2>Primeiro, os papéis: controladora, operador e titular</h2>
+<div class="def">Na LGPD, o <strong>titular</strong> é o paciente, dono dos dados. A <strong>controladora</strong> é a clínica: decide por que e como os dados são tratados e responde por isso. <strong>Operador</strong> é quem trata dados em nome da clínica — o sistema de agenda, o CRM, a ferramenta de WhatsApp, a IA de atendimento. Operador não é "problema do fornecedor": a clínica escolhe, contrata e deve fiscalizar quem opera seus dados.</div>
+<p>Na clínica, quase tudo que circula é sensível: diagnóstico, exame, medicação, motivo da consulta, até o fato de a pessoa ser paciente de determinada especialidade. Por isso o cuidado não se limita ao prontuário — alcança a conversa de WhatsApp, a planilha de retorno e a ferramenta de IA.</p>
+<h2>Base legal e consentimento específico</h2>
+<p>Tratar dado sensível exige base legal reforçada. No atendimento em saúde, parte do tratamento se apoia na própria prestação do cuidado; já usos como marketing e reativação comercial dependem de <strong>consentimento específico, destacado e para finalidade determinada</strong> — não vale consentimento genérico escondido em contrato. Consentimento se registra: quem deu, quando, para quê. E o titular pode revogá-lo e exercer outros <strong>direitos</strong>: confirmar o tratamento, acessar, corrigir, pedir eliminação quando cabível e saber com quem os dados foram compartilhados. A clínica precisa de um <strong>canal do titular</strong> conhecido pela equipe para receber e responder essas demandas, com registro.</p>
+<h2>WhatsApp: onde a clínica mais vaza sem perceber</h2>
+<p>O WhatsApp é o canal principal do paciente — e o maior ponto de risco operacional. Boas práticas que separam a clínica organizada da exposta:</p>
+<ul>
+<li><strong>Número e aparelho da clínica:</strong> atendimento em linha institucional, com acesso controlado. Conversa de paciente no WhatsApp pessoal de recepcionista ou médico mistura vida pessoal com dado sensível, sai com o funcionário quando ele sai e foge de qualquer controle.</li>
+<li><strong>Nada de exame e laudo circulando em grupo:</strong> grupos internos com prints de exames, listas de pacientes e discussões de caso multiplicam cópias sem controle. Caso clínico se discute no prontuário e nos sistemas próprios.</li>
+<li><strong>Listas de transmissão com critério:</strong> mensagem comercial só para quem consentiu, com opção simples de sair — e a saída precisa ser respeitada em todos os canais.</li>
+<li><strong>Confirmação de identidade:</strong> antes de enviar resultado ou informação sensível, confirme que está falando com o próprio paciente ou responsável autorizado.</li>
+</ul>
+<p>A lógica se conecta com a discussão ética mais ampla do artigo sobre <a href="/artigos/ia-no-atendimento-da-clinica-pode-limites-cfm-e-lgpd/">IA no atendimento da clínica e seus limites no CFM e na LGPD</a>: lá, o foco é o que a IA pode fazer; aqui, é como os dados que ela toca devem ser governados.</p>
+<h2>CRM e sistemas: quem acessa o quê</h2>
+<p>Dado organizado em <a href="/artigos/crm-para-clinicas-o-que-e-para-que-serve/">CRM</a> é melhor do que dado espalhado — desde que o acesso seja desenhado. As regras práticas:</p>
+<ul>
+<li><strong>Acesso restrito por função:</strong> recepção vê agenda e contato; financeiro vê pagamento; equipe clínica vê o que o cuidado exige. Nem todo mundo precisa ver tudo.</li>
+<li><strong>Login individual, nunca compartilhado:</strong> senha coletiva impede saber quem acessou ou alterou o quê. O <strong>registro de acessos</strong> (log) é o que permite investigar qualquer incidente.</li>
+<li><strong>Saída de funcionário = revogação imediata:</strong> desligou, trocou de função, acabou o acesso — no mesmo dia, em todos os sistemas.</li>
+<li><strong>Exportações sob controle:</strong> baixar a base inteira de pacientes para uma planilha pessoal é um incidente esperando data. Defina quem exporta, para quê e onde o arquivo vive.</li>
+</ul>
+<h2>IA na clínica: o que pode entrar na ferramenta</h2>
+<p>Usar IA para rascunhar texto administrativo, organizar agenda ou atender com roteiro é diferente de colar prontuário em ferramenta aberta. A regra de ouro: <strong>não inserir dado identificável de paciente em ferramenta que a clínica não contratou como operadora</strong>. Ferramentas de consumo, com termos genéricos, não oferecem as garantias que o dado sensível exige. Quando a IA é contratada para o atendimento — secretária virtual, automação de WhatsApp —, ela é operadora: precisa de contrato, finalidade definida, medidas de segurança declaradas e proibição de usar os dados da clínica para outros fins, como treinar modelos de terceiros. Os usos administrativos seguros do dia a dia estão detalhados no artigo sobre <a href="/artigos/chatgpt-na-rotina-da-clinica-usos-administrativos-praticos/">ChatGPT na rotina da clínica</a> — sempre com o cuidado de trabalhar com modelos e exemplos, não com dados reais de pacientes.</p>
+<p>Se fizer sentido para a sua operação, a referência pública da Axis para Secretária IA é implementação de R$ 3.500 + R$ 290/mês — mas preço nenhum substitui a pergunta certa ao fornecedor: como vocês tratam, guardam e eliminam os dados dos meus pacientes?</p>
+<h2>Contrato com fornecedor: o mínimo a exigir</h2>
+<ul>
+<li>Papel de operador definido em contrato, com finalidades e limites do tratamento.</li>
+<li>Medidas de segurança descritas (criptografia, controle de acesso, onde os dados ficam).</li>
+<li>Proibição de uso dos dados para finalidade própria do fornecedor.</li>
+<li>Compromisso de avisar a clínica em caso de incidente e de apoiar a resposta.</li>
+<li>Destino dos dados no fim do contrato: devolução e eliminação comprováveis.</li>
+</ul>
+<h2>Vazou. E agora?</h2>
+<p>Incidente com dado de paciente — celular perdido, acesso indevido, envio para o número errado — exige resposta rápida e registrada: conter o acesso, apurar o que foi exposto e quem foi afetado, documentar tudo e avaliar a comunicação à Autoridade Nacional de Proteção de Dados e aos titulares, prevista na lei quando há risco ou dano relevante. Improviso e silêncio são as piores respostas.</p>
+<h2>Checklist prático da clínica</h2>
+<ol>
+<li>Atendimento só em número e sistemas da clínica; nada de paciente no WhatsApp pessoal da equipe.</li>
+<li>Consentimentos específicos registrados, com canal do titular ativo e conhecido.</li>
+<li>Acessos individuais, por função, com log — e revogação imediata em desligamentos.</li>
+<li>Fornecedores com contrato de operador, segurança descrita e regra de eliminação.</li>
+<li>IA somente contratada e com finalidade definida; dado real de paciente fora de ferramenta aberta.</li>
+<li>Plano simples de incidente: quem faz o quê nas primeiras horas, por escrito.</li>
+</ol>
+<p>LGPD em clínica não é um selo que se compra: é rotina de acesso, canal e registro. Este artigo resume a lei aplicada ao dia a dia e <strong>não constitui assessoria jurídica nem garantia de conformidade</strong> — cada clínica deve validar seu caso com profissional de direito digital e de saúde.</p>
+
+<p class="fontes"><strong>Fontes:</strong> Fontes: Lei nº 13.709/2018 (LGPD) — dado de saúde como dado pessoal sensível, consentimento específico, direitos do titular e papéis de controlador e operador. Conteúdo informativo; não substitui assessoria jurídica.</p>
+</article>
+<section class="faq"><h2>Perguntas frequentes</h2><details><summary>Posso atender paciente no meu WhatsApp pessoal?</summary><p>É a prática mais arriscada da clínica: mistura dado sensível com vida pessoal, fica fora de qualquer controle de acesso e sai com a pessoa quando ela deixa a equipe. O atendimento deve acontecer no número e nos aparelhos da clínica, com acesso restrito e registrado.</p></details><details><summary>Preciso de consentimento para guardar os dados do paciente no CRM?</summary><p>O tratamento para a prestação do cuidado em saúde tem bases próprias na LGPD, mas usos além do cuidado — marketing, reativação, conteúdo — exigem consentimento específico e registrado. Valem sempre segurança, acesso restrito e direitos do titular. A definição fina das bases deve ser validada com assessoria jurídica.</p></details><details><summary>A ferramenta de IA que uso precisa de contrato específico?</summary><p>Se ela trata dados de pacientes em nome da clínica, atua como operadora e deve ter contrato definindo finalidade, segurança, proibição de uso próprio dos dados e comportamento em incidentes. Ferramenta gratuita, sem esse contrato, não deve receber dado identificável de paciente — nem em teste.</p></details><details><summary>Paciente pediu para apagar todos os dados dele. Apago tudo?</summary><p>O titular tem direito à eliminação nas hipóteses da lei, mas há dados que a clínica deve manter por obrigação legal, como o prontuário pelo prazo exigido. A resposta é processar o pedido pelo canal do titular, eliminar o que for eliminável e explicar o que será mantido e por quê — tudo registrado.</p></details><details><summary>O que fazer se um celular da clínica com conversas de pacientes for perdido?</summary><p>Agir de imediato: bloquear acessos e contas vinculadas, trocar senhas, apurar quais dados estavam no aparelho, registrar o ocorrido e avaliar, com apoio jurídico, a comunicação à ANPD e aos titulares afetados.</p></details></section>
+<section class="cta"><h2>Quer isso funcionando na sua clínica?</h2>
+<p>A Axis instala a Secretária IA e o Ecossistema Comercial da sua clínica e ainda libera o aplicativo gratuito da Axis para médicos. Fale com a gente no WhatsApp e veja o que faz sentido para o seu momento.</p>
+<a class="btn" href="https://wa.me/5548984613075?text=Ol%C3%A1!%20Quero%20meu%20aplicativo%20da%20Axis." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<p style="margin-top:14px;font-size:14px">Ou baixe o aplicativo gratuito: <a href="/aplicativo/" style="color:var(--sage);font-weight:700">axismed.app.br/aplicativo</a></p></section>
+<footer><span>AXIS · Marketing, IA e automações para médicos — Santa Catarina, Brasil</span>
+<span><a href="/artigos/">Artigos</a> · <a href="/guias/">Guias gratuitos</a> · <a href="/sobre/">Quem somos</a> · <a href="https://www.instagram.com/axismed_marketing" target="_blank" rel="noopener">Instagram</a></span></footer>
+</div>
+</body>
+</html>

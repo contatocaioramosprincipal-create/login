@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jornada do paciente: o que é e como mapear na sua clínica · AXIS</title>
+<meta name="description" content="67% das clínicas nunca mapearam a jornada do paciente. Entenda as etapas — da descoberta ao retorno —, aprenda a mapear tudo em uma folha e descubra onde costumam estar os vazamentos que custam pacientes.">
+<meta name="theme-color" content="#0F2A22">
+<link rel="canonical" href="https://axismed.app.br/artigos/jornada-do-paciente-o-que-e-e-como-mapear-na-clinica/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://axismed.app.br/artigos/jornada-do-paciente-o-que-e-e-como-mapear-na-clinica/"><meta property="og:title" content="Jornada do paciente: o que é e como mapear na sua clínica">
+<meta property="og:description" content="67% das clínicas nunca mapearam a jornada do paciente. Entenda as etapas — da descoberta ao retorno —, aprenda a mapear tudo em uma folha e descubra onde costumam estar os vazamentos que custam pacientes."><meta property="og:image" content="https://axismed.app.br/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--night:#071410;--forest:#0F2A22;--pine:#123528;--sage:#7FB89A;--mint:#A9C8B8;--cream:#F2EBDD;--txt:#22392E;--mut:#5A7163;--line:rgba(15,42,34,.15);--f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--d:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 600px at 50% -10%,#D9EDDC 0%,#F6F2E5 58%);color:var(--txt);font-family:var(--f);min-height:100svh}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 70px}
+.wrap-art{max-width:780px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo .word{font-size:12px;letter-spacing:8px;font-weight:700;color:var(--forest);padding-left:3px;margin-top:5px}
+.hnav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:999px;border:0;background:var(--sage);color:var(--forest);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:var(--f)}
+.btn.ghost{background:transparent;color:var(--forest);border:1px solid var(--line)}
+.hero{margin:52px 0 8px;max-width:760px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#2F6B4F}
+.hero h1{font-family:var(--d);font-size:clamp(32px,5.6vw,50px);line-height:1.1;margin:14px 0 14px;color:var(--forest)}
+.hero p{font-size:17px;line-height:1.6;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#FFFEFA;border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:9px}
+.card .meta{font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#2F6B4F}
+.card h2{font-family:var(--d);font-size:22px;line-height:1.22;color:var(--forest)}
+.card p{font-size:14.5px;line-height:1.55;color:var(--mut);flex:1}
+.card a.ler{color:#2F6B4F;font-weight:700;text-decoration:none;font-size:15px}
+.meta-art{font-size:13.5px;color:var(--mut);margin-top:10px}
+article.corpo{margin-top:34px;font-size:17px;line-height:1.72;color:var(--txt)}
+article.corpo p{margin:0 0 18px}
+article.corpo h2{font-family:var(--d);font-size:27px;line-height:1.25;color:var(--forest);margin:36px 0 12px}
+article.corpo h3{font-size:19px;color:var(--forest);margin:26px 0 8px}
+article.corpo ul,article.corpo ol{margin:0 0 18px 22px}
+article.corpo li{margin-bottom:8px}
+article.corpo strong{color:var(--forest)}
+article.corpo a{color:#2F6B4F}
+.resposta{background:rgba(127,184,154,.10);border:1px solid rgba(127,184,154,.35);border-radius:16px;padding:20px 22px;margin:26px 0 6px;font-size:17.5px;line-height:1.65}
+.def{background:#FFFEFA;border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+table{width:100%;border-collapse:collapse;margin:6px 0 22px;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+th{background:rgba(127,184,154,.14);color:var(--forest)}
+.faq{margin-top:40px}
+.faq h2{font-family:var(--d);font-size:27px;color:var(--forest);margin-bottom:14px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#FFFEFA}
+.faq summary{cursor:pointer;font-weight:700;color:var(--forest);font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--mut);line-height:1.6;font-size:15.5px}
+.cta{margin-top:44px;background:linear-gradient(160deg,#17402F,#0F2A22);border:1px solid rgba(127,184,154,.4);border-radius:20px;padding:28px 26px;text-align:center}
+.cta h2{font-family:var(--d);font-size:26px;color:#F2EBDD;margin-bottom:10px}
+.cta p{color:#A7BCAF;line-height:1.6;margin-bottom:18px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+.fontes{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:1.6}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jornada do paciente: o que é e como mapear na sua clínica", "description": "67% das clínicas nunca mapearam a jornada do paciente. Entenda as etapas — da descoberta ao retorno —, aprenda a mapear tudo em uma folha e descubra onde costumam estar os vazamentos que custam pacientes.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "pt-BR", "mainEntityOfPage": "https://axismed.app.br/artigos/jornada-do-paciente-o-que-e-e-como-mapear-na-clinica/", "author": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}, "publisher": {"@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jornada do paciente é a mesma coisa que funil de vendas?", "acceptedAnswer": {"@type": "Answer", "text": "São parentes, mas não iguais. O funil olha a clínica vendendo: quantos entram e quantos compram. A jornada olha o paciente vivendo: o que ele encontra, espera e sente em cada etapa, inclusive depois da consulta. Para clínica, a jornada é a lente mais útil, porque inclui retorno e cuidado."}}, {"@type": "Question", "name": "Preciso de software para mapear a jornada?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A primeira versão cabe numa folha ou numa planilha simples: etapas, experiência do paciente, responsável, ponto de perda e um número por etapa. Software de CRM ajuda depois, para registrar e acompanhar os contatos — mas o mapa vem antes da ferramenta."}}, {"@type": "Question", "name": "Com que frequência devo revisar o mapa?", "acceptedAnswer": {"@type": "Answer", "text": "Revise quando algo mudar — canal novo, equipe nova, serviço novo — e faça uma revisão completa a cada trimestre. Jornada muda com o comportamento do paciente: o canal que ele usava para agendar há dois anos pode não ser o de hoje."}}, {"@type": "Question", "name": "Qual etapa costuma perder mais paciente?", "acceptedAnswer": {"@type": "Answer", "text": "Na experiência prática das clínicas, o primeiro contato: a pessoa pesquisa, escolhe, chama no WhatsApp e desiste diante da demora ou da conversa que não avança para o agendamento. É também o vazamento mais barato de corrigir, com processo e automação administrativa."}}, {"@type": "Question", "name": "Mapear a jornada ajuda a reduzir faltas?", "acceptedAnswer": {"@type": "Answer", "text": "Ajuda, porque a falta costuma nascer antes da consulta: agendamento sem confirmação, lembrete inexistente e retorno não marcado na saída. Ao desenhar essas etapas com responsáveis e prazos, a clínica enxerga onde intervir em vez de culpar o paciente pelo no-show."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Axis (AxisMed)", "url": "https://axismed.app.br/", "description": "Empresa brasileira de marketing, inteligencia artificial e automacoes para medicos e clinicas, sediada em Santa Catarina.", "sameAs": ["https://www.instagram.com/axismed_marketing"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-48-98461-3075", "contactType": "sales", "areaServed": "BR", "availableLanguage": "Portuguese"}}</script>
+</head>
+<body>
+<div class="wrap wrap-art">
+<header><a class="logo" href="/" aria-label="AXIS — início">
+<svg width="40" height="44" viewBox="0 0 44 48" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#0F2A22"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/></svg>
+<span style="display:block;width:40px;height:2px;background:#7FB89A;margin-top:6px"></span>
+<span class="word">AXIS</span></a>
+<nav class="hnav" aria-label="Áreas do site">
+<a class="btn ghost" href="/artigos/">Artigos</a>
+<a class="btn ghost" href="/guias/">Guias</a>
+<a class="btn" href="/aplicativo/">Abrir o aplicativo</a>
+</nav></header>
+<section class="hero">
+<div class="eyebrow">Gestão e crescimento · Artigos Axis</div>
+<h1>Jornada do paciente: o que é e como mapear na sua clínica</h1>
+<div class="meta-art">Publicado em 29/12/2026 · Axis — marketing, IA e automações para médicos</div>
+</section>
+<article class="corpo">
+<div class="resposta">A <strong>jornada do paciente</strong> é o caminho completo que uma pessoa percorre com a sua clínica: descobrir que você existe, pesquisar e comparar, entrar em contato, agendar, ser atendida, pagar, retornar e indicar. <strong>Mapear a jornada</strong> é desenhar esse caminho etapa por etapa, anotando o que o paciente vive e onde ele pode desistir. Segundo o Panorama das Clínicas e Hospitais 2026 (Doctoralia/Feegow), <strong>67% das instituições nunca fizeram esse mapeamento</strong> — e é justamente nos trechos não mapeados que os pacientes se perdem.</div>
+
+<h2>Por que mapear: o paciente some nos intervalos</h2>
+<p>Dentro da consulta, a clínica costuma ser boa. O problema mora nos intervalos entre as etapas: a mensagem que demora, o link que não chega, a confirmação que ninguém mandou, o retorno que ninguém lembrou de agendar. Como ninguém "é dono" desses intervalos, eles não aparecem em nenhum relatório — o paciente simplesmente não volta, e a clínica registra o fato como "ele não quis".</p>
+<p>O dado do Panorama das Clínicas e Hospitais 2026 ajuda a dimensionar: 67% das instituições nunca mapearam a jornada do paciente. Ou seja, a maioria gere a experiência por impressão, etapa isolada por etapa isolada. Mapear não exige consultoria nem software caro: exige uma folha, uma hora e honestidade sobre o que acontece de verdade — não sobre o que deveria acontecer.</p>
+<div class="def">Definição: jornada do paciente é a sequência de contatos e experiências entre a pessoa e a clínica, do primeiro sinal de interesse ao retorno e à indicação. Mapear é tornar essa sequência visível, com responsáveis e pontos de perda identificados.</div>
+<h2>As etapas, da descoberta ao retorno</h2>
+<h3>1. Descoberta</h3>
+<p>O paciente percebe um sintoma, recebe uma indicação ou decide cuidar de algo adiado. Ele encontra a clínica no Google, no Instagram, por recomendação ou, cada vez mais, perguntando a uma IA. Pergunta-chave desta etapa: <em>quando ele procura alguém como nós, ele nos encontra?</em></p>
+<h3>2. Pesquisa e comparação</h3>
+<p>Ele abre o perfil, lê avaliações, olha o site, confere especialidade, localização e sinais de confiança. Aqui, ausência de informação também comunica: perfil desatualizado e poucas avaliações recentes pesam contra, mesmo com medicina excelente por trás.</p>
+<h3>3. Primeiro contato</h3>
+<p>Quase sempre pelo WhatsApp. É a etapa mais frágil da jornada inteira: demora, resposta fria ou pergunta sem retorno encerram o caminho em minutos. Detalhamos esse vazamento em <a href="/artigos/por-que-clinicas-perdem-pacientes-no-whatsapp/">Por que clínicas perdem pacientes no WhatsApp</a>.</p>
+<h3>4. Agendamento</h3>
+<p>Horários oferecidos, facilidade para escolher, confirmação recebida, orientações de preparo e de chegada. Cada atrito aqui — "só agendamos por telefone", "aguarde que já confirmo" e silêncio — cobra seu preço em falta e em desistência.</p>
+<h3>5. Espera e atendimento</h3>
+<p>Chegada, recepção, tempo de espera, a consulta em si e a saída com próximos passos claros. É a etapa que a clínica mais conhece — e, ainda assim, vale registrar: o paciente sai sabendo quando voltar e por quê?</p>
+<h3>6. Pós-consulta e retorno</h3>
+<p>Resultado de exame, dúvida que surge em casa, data de retorno, tratamento contínuo. Quando ninguém acompanha, o retorno vira decisão solitária do paciente — e costuma ser adiada até virar abandono.</p>
+<h3>7. Fidelização e indicação</h3>
+<p>Paciente bem acompanhado volta no prazo e indica. Esta etapa não é "marketing": é consequência das anteriores, mais o cuidado de manter contato útil ao longo do tempo, tema de <a href="/artigos/como-fidelizar-e-reativar-pacientes-antigos/">Como fidelizar e reativar pacientes antigos sem parecer propaganda</a>.</p>
+<h2>Como mapear em uma folha, em uma hora</h2>
+<ol>
+<li><strong>Desenhe as sete etapas</strong> em colunas, na ordem acima, adaptando os nomes à sua realidade.</li>
+<li><strong>Em cada coluna, escreva o que o paciente faz e sente:</strong> onde pesquisa, por qual canal chama, quanto espera, o que recebe.</li>
+<li><strong>Anote o responsável interno</strong> por cada trecho. Coluna sem dono é vazamento anunciado.</li>
+<li><strong>Marque os pontos de perda</strong> com uma pergunta simples: "onde alguém pode desistir aqui sem a gente perceber?"</li>
+<li><strong>Coloque um número em cada etapa</strong>, mesmo imperfeito: contatos recebidos, agendamentos, comparecimentos, retornos marcados. Sem número, o mapa vira opinião.</li>
+</ol>
+<p>Faça o exercício com quem atende o telefone e o WhatsApp na mesa. A recepção conhece vazamentos que a gestão nunca viu — a pergunta feita todo dia que não tem resposta pronta, o horário que nunca pode ser oferecido, a confirmação que depende de uma pessoa só. Termine a sessão com uma foto do mapa e uma cópia na recepção: o desenho só muda a operação se ficar visível para quem executa cada etapa todos os dias.</p>
+<h2>Onde costumam estar os vazamentos</h2>
+<ul>
+<li><strong>Entre a pesquisa e o contato:</strong> paciente achou a clínica, mas não achou como chamar — número escondido, link quebrado, perfil sem WhatsApp.</li>
+<li><strong>Entre o contato e o agendamento:</strong> demora de resposta e conversa que morre na pergunta do preço, sem proposta de horário.</li>
+<li><strong>Entre o agendamento e a consulta:</strong> falta de confirmação e de lembrete, que se traduz em no-show.</li>
+<li><strong>Entre a consulta e o retorno:</strong> ninguém agenda a volta na saída nem lembra o paciente na data certa.</li>
+<li><strong>Entre o retorno e a indicação:</strong> paciente satisfeito que nunca é convidado, no momento certo, a avaliar a clínica ou indicar.</li>
+</ul>
+<h2>Do mapa à ação: corrija um vazamento por vez</h2>
+<p>Mapa bom termina em prioridade, não em lista de quarenta problemas. Escolha o vazamento com maior perda estimada e mais simples de corrigir — em geral, tempo de resposta no primeiro contato ou confirmação de consulta —, corrija, meça por algumas semanas e volte ao mapa. Os números que acompanham essa evolução são os de <a href="/artigos/indicadores-da-clinica-os-numeros-para-acompanhar-toda-semana/">Indicadores da clínica: os números para acompanhar toda semana</a>. Em poucos ciclos, a jornada deixa de ser desenho na parede e vira o jeito de a clínica enxergar o próprio crescimento: segundo o mesmo Panorama 2026, 62% das instituições querem aumentar o faturamento e 51%, conquistar novos pacientes — metas que passam, necessariamente, por parar de perder os que já chegam.</p>
+
+<p class="fontes"><strong>Fontes:</strong> Fontes: Panorama das Clínicas e Hospitais 2026 (Doctoralia/Feegow) — 67% das instituições nunca mapearam a jornada do paciente; 62% têm como meta aumentar o faturamento e 51%, adquirir novos pacientes.</p>
+</article>
+<section class="faq"><h2>Perguntas frequentes</h2><details><summary>Jornada do paciente é a mesma coisa que funil de vendas?</summary><p>São parentes, mas não iguais. O funil olha a clínica vendendo: quantos entram e quantos compram. A jornada olha o paciente vivendo: o que ele encontra, espera e sente em cada etapa, inclusive depois da consulta. Para clínica, a jornada é a lente mais útil, porque inclui retorno e cuidado.</p></details><details><summary>Preciso de software para mapear a jornada?</summary><p>Não. A primeira versão cabe numa folha ou numa planilha simples: etapas, experiência do paciente, responsável, ponto de perda e um número por etapa. Software de CRM ajuda depois, para registrar e acompanhar os contatos — mas o mapa vem antes da ferramenta.</p></details><details><summary>Com que frequência devo revisar o mapa?</summary><p>Revise quando algo mudar — canal novo, equipe nova, serviço novo — e faça uma revisão completa a cada trimestre. Jornada muda com o comportamento do paciente: o canal que ele usava para agendar há dois anos pode não ser o de hoje.</p></details><details><summary>Qual etapa costuma perder mais paciente?</summary><p>Na experiência prática das clínicas, o primeiro contato: a pessoa pesquisa, escolhe, chama no WhatsApp e desiste diante da demora ou da conversa que não avança para o agendamento. É também o vazamento mais barato de corrigir, com processo e automação administrativa.</p></details><details><summary>Mapear a jornada ajuda a reduzir faltas?</summary><p>Ajuda, porque a falta costuma nascer antes da consulta: agendamento sem confirmação, lembrete inexistente e retorno não marcado na saída. Ao desenhar essas etapas com responsáveis e prazos, a clínica enxerga onde intervir em vez de culpar o paciente pelo no-show.</p></details></section>
+<section class="cta"><h2>Quer isso funcionando na sua clínica?</h2>
+<p>A Axis instala a Secretária IA e o Ecossistema Comercial da sua clínica e ainda libera o aplicativo gratuito da Axis para médicos. Fale com a gente no WhatsApp e veja o que faz sentido para o seu momento.</p>
+<a class="btn" href="https://wa.me/5548984613075?text=Ol%C3%A1!%20Quero%20meu%20aplicativo%20da%20Axis." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<p style="margin-top:14px;font-size:14px">Ou baixe o aplicativo gratuito: <a href="/aplicativo/" style="color:var(--sage);font-weight:700">axismed.app.br/aplicativo</a></p></section>
+<footer><span>AXIS · Marketing, IA e automações para médicos — Santa Catarina, Brasil</span>
+<span><a href="/artigos/">Artigos</a> · <a href="/guias/">Guias gratuitos</a> · <a href="/sobre/">Quem somos</a> · <a href="https://www.instagram.com/axismed_marketing" target="_blank" rel="noopener">Instagram</a></span></footer>
+</div>
+</body>
+</html>
