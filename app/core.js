@@ -152,7 +152,7 @@ function home(p){
     <span style=\"display:block;font-family:var(--display);font-size:25px;line-height:1.15;margin-top:5px\">Fale com o robô Axis</span>
     <span style=\"display:block;opacity:.78;font-size:14px;margin-top:5px\">Tire dúvidas por texto, áudio ou foto — e receba imagens também.</span>
     <span class=\"btn\" style=\"margin-top:14px\">Conversar</span></span>
-    <img src=\"/guias/img/robo-axis.jpg\" alt=\"Robô Axis\" style=\"flex:none;width:108px;height:108px;object-fit:cover;border-radius:50%;border:3px solid rgba(169,200,184,.55);box-shadow:0 10px 26px rgba(0,0,0,.35)\">
+    <img src=\"/guias/img/robo-card.png\" alt=\"Robô Axis\" style=\"flex:none;width:148px;height:auto;align-self:flex-end;margin:0 -4px -20px 0;filter:drop-shadow(0 14px 20px rgba(0,0,0,.45));animation:axfloat 3.4s ease-in-out infinite\">
   </a>
   <div class="tools">${TOOLS.map((t,i)=>`<a class="tool${i===0?' hero-tool':''}" href="#/${t.id}">${ic(t.ic)}<h3>${t.t}</h3><p>${t.d}</p><span class="tag">${t.mods.length>1?t.mods.length+' ferramentas':'Abrir'}</span></a>`).join('')}</div>
   <div class="card" style="margin:20px 0 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border:0">

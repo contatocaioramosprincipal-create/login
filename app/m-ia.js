@@ -167,6 +167,8 @@ window.mAxis=p=>{
   .axava img{width:100%;height:100%;object-fit:cover;display:block}
   .aximg{width:100%;max-width:330px;border-radius:14px;display:block}
   .axdl{display:inline-block;margin-top:9px;font-size:13px;font-weight:700;color:var(--sage-d)}
+  @keyframes axfloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
+  .axava:not(.sm){animation:axfloat 3.4s ease-in-out infinite}
   .axava.sm{width:32px;height:32px;font-size:17px;box-shadow:none;margin-top:2px}
   .axname{font-family:var(--display);font-size:21px;line-height:1.1;color:var(--ink)}
   .axstatus{font-size:12.5px;color:var(--sage-d);display:flex;align-items:center;gap:6px;margin-top:3px}
@@ -199,12 +201,12 @@ window.mAxis=p=>{
   let msgs=window._axMsgs||(window._axMsgs=[{role:'assistant',content:'Olá! Eu sou o **Axis**, a IA da Axis. Posso ajudar com o dia a dia do seu consultório, marketing dentro das regras do CFM, finanças e com as ferramentas deste aplicativo. O que você quer resolver hoje?'}]);
   const SUGS=['Como divulgo meu consultório sem ferir o CFM?','Me dá ideias de posts pra esta semana','Quanto devo cobrar na consulta?','Escreve uma mensagem de confirmação de consulta','🎨 Criar uma imagem'];
   main.innerHTML=`<div class="wrap"><div class="view-h noprint"><a class="back" href="#/">‹ Todas as ferramentas</a></div>
-  <div class="axhead"><span class="axava"><img src="/guias/img/robo-axis.jpg" alt="Axis"></span><div><div class="axname">Axis</div><div class="axstatus"><i></i>IA da Axis · online agora</div></div></div>
+  <div class="axhead"><span class="axava"><img src="/guias/img/robo-avatar.png" alt="Axis"></span><div><div class="axname">Axis</div><div class="axstatus"><i></i>IA da Axis · online agora</div></div></div>
   <div class="axmsgs" id="axchat" aria-live="polite"></div>
   <div class="axchips" id="axchips">${SUGS.map(s=>`<button type="button" class="axchip"${s.startsWith('🎨')?' data-img="1"':''}>${s}</button>`).join('')}</div>
   <form class="axbar" id="axf"><div class="axin"><textarea id="axm" rows="1" placeholder="Sua pergunta…" autocomplete="off"></textarea><button class="axmic" id="axatt" type="button" aria-label="Enviar imagem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18l5-5 3.5 3.5L17 12l3.5 3.5"/></svg></button><input type="file" id="axfile" accept="image/*" hidden><button class="axmic" id="axmic" type="button" aria-label="Gravar áudio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.8 21h6.4"/></svg></button><button class="axsend" id="axsend" type="submit" aria-label="Enviar" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></div><div class="axhint">O Axis pode cometer erros — confira o que for importante. A decisão final é sempre do médico.</div></form></div>`;
   const C=$('#axchat'),T=$('#axm'),B=$('#axsend'),CH=$('#axchips');
-  const rowA=h=>`<div class="axrow"><span class="axava sm"><img src="/guias/img/robo-axis.jpg" alt="Axis"></span><div class="axbody"><div class="axwho">Axis</div><div class="axtext">${h}</div></div></div>`;
+  const rowA=h=>`<div class="axrow"><span class="axava sm"><img src="/guias/img/robo-avatar.png" alt="Axis"></span><div class="axbody"><div class="axwho">Axis</div><div class="axtext">${h}</div></div></div>`;
   const draw=()=>{C.innerHTML=msgs.map(m=>m.role==='assistant'?rowA((m.img?`<img class="aximg" src="${m.img}" alt="Imagem gerada pelo Axis"><a class="axdl" href="${m.img}" download="imagem-axis.jpg">Baixar imagem</a>`:'')+md(m.content)):`<div class="axrow me"><div class="axbub">${m.img?`<img class="aximg" src="${m.img}" alt="Imagem enviada" style="margin-bottom:${m.content?'8px':'0'}">`:''}${esc(m.content)}</div></div>`).join('');CH.style.display=msgs.length<=1?'flex':'none'};
   const toEnd=()=>{const l=C.lastElementChild;if(l)l.scrollIntoView({block:'end'})};
   const grow=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight,120)+'px';B.disabled=!T.value.trim()};
