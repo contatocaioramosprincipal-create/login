@@ -1,6 +1,6 @@
 /* Guias Axis para baixar — PDFs práticos para médicos (arquivos em /guias/) */
 const GUIAS_DL=[
- ['01','Como gravar um vídeo que passa autoridade','Conteúdo e vídeo','4 páginas','/guias/guia-01-gravar-video.pdf','/guias/img/g1.jpg','Celular, luz, enquadramento e o roteiro de 4 partes para gravar sem equipe.'],
+ ['01','Como gravar um vídeo que passa autoridade','Conteúdo e vídeo','4 páginas','/guias/guia-01-gravar-video.pdf','/guias/img/g1.jpg?v=2','Celular, luz, enquadramento e o roteiro de 4 partes para gravar sem equipe.'],
  ['02','Como viralizar uma publicação','Conteúdo e vídeo','4 páginas','/guias/guia-02-viralizar-publicacao.pdf','/guias/img/g2.jpg','Gancho, retenção e a chamada que transforma alcance em paciente.'],
  ['03','Stories que viram consulta','Conteúdo e vídeo','4 páginas','/guias/guia-03-stories-que-viram-consulta.pdf','/guias/img/g3.jpg?v=2','A sequência de 5 Stories que transforma seguidor em agendamento.'],
  ['04','Instagram de médico do zero','Instagram e presença','4 páginas','/guias/guia-04-instagram-do-zero.pdf','/guias/img/g4.jpg?v=2','Bio que converte, destaques certos e a rotina de 1 hora por semana.'],
