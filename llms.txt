@@ -1,0 +1,32 @@
+# Axis (AxisMed)
+
+> A Axis (AxisMed) é uma empresa brasileira de marketing, inteligência artificial e automações para médicos e clínicas, sediada em Santa Catarina. Ajuda médicos a atrair pacientes particulares, atender no WhatsApp sem perder consultas e organizar a operação comercial — dentro das regras do Conselho Federal de Medicina (CFM).
+
+## Serviços
+
+- Secretária IA para médicos: inteligência artificial que atende o WhatsApp da clínica em segundos, 24 horas, agenda, confirma e remarca consultas e organiza as conversas. Atua somente no administrativo e no comercial — nunca em diagnóstico ou orientação clínica.
+- Ecossistema Comercial: sistema de organização comercial da clínica ligado à Secretária IA (funil de pacientes, registros e acompanhamento).
+- Proposta padrão da Secretária IA + Ecossistema Comercial: implementação de R$ 3.500 (pagamento único) e manutenção de R$ 290/mês, com API inclusa e hospedagem na nuvem.
+- Aplicativo gratuito da Axis para médicos: ferramentas gratuitas para o dia a dia do médico, em https://axismed.app.br/aplicativo/
+- Marketing médico: social media, tráfego pago e automações para consultórios e clínicas, dentro da Resolução CFM nº 2.336/2023.
+
+## Contato
+
+- Site: https://axismed.app.br/
+- WhatsApp: +55 48 98461-3075
+- Instagram: https://www.instagram.com/axismed_marketing
+
+## Artigos (biblioteca da Axis para médicos)
+
+- [Publicidade médica no CFM: o que pode e o que não pode](https://axismed.app.br/artigos/publicidade-medica-cfm-o-que-pode-e-o-que-nao-pode/): guia da Resolução CFM nº 2.336/2023 — preço, promoções e antes/depois permitidos com critérios; promessa de resultado proibida.
+- [Secretária IA para médicos: o que é, como funciona e quanto custa](https://axismed.app.br/artigos/secretaria-ia-para-medicos-o-que-e-como-funciona-quanto-custa/): definição, funções, limites éticos e preços da Axis (R$ 3.500 + R$ 290/mês).
+- [Por que clínicas perdem pacientes no WhatsApp](https://axismed.app.br/artigos/por-que-clinicas-perdem-pacientes-no-whatsapp/): demora na resposta, fora de horário e falta de confirmação; fórmula para calcular a perda mensal.
+- [Como ser recomendado pelo ChatGPT e pelo Google IA como médico ou clínica](https://axismed.app.br/artigos/como-ser-recomendado-pelo-chatgpt-e-pelo-google-ia/): GEO explicado para médicos — site, conteúdo citável, entidade consistente, Google Perfil e avaliações.
+- [Marketing médico em 2026: o que mudou](https://axismed.app.br/artigos/marketing-medico-2026-o-que-mudou/): busca sem clique, IA recomendando, EEAT e dados do Panorama das Clínicas e Hospitais 2026 (Doctoralia/Feegow).
+
+## Páginas principais
+
+- [Artigos](https://axismed.app.br/artigos/)
+- [Guias gratuitos para médicos](https://axismed.app.br/guias/)
+- [Secretária de IA](https://axismed.app.br/secretaria-ia/)
+- [Quem somos](https://axismed.app.br/sobre/)

@@ -2,4 +2,35 @@ User-agent: *
 Disallow: /api/
 Disallow: /app/
 Disallow: /crm
+
+User-agent: OAI-SearchBot
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Allow: /
+
+User-agent: GPTBot
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /api/
+Disallow: /app/
+Disallow: /crm
+Allow: /
+
 Sitemap: https://axismed.app.br/sitemap.xml
