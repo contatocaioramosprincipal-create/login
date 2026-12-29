@@ -33,6 +33,13 @@ main{padding:28px 0 60px}
 .filters select{min-height:40px;border:1px solid var(--rule);border-radius:999px;background:#fff;padding:6px 14px;font:600 14px inherit;color:var(--ink)}
 .chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;cursor:pointer;color:var(--text)}
 .chip[aria-pressed=true]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.falta{background:#FDF3E7;border:1px solid #EAD9AE;border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.falta h2{color:var(--warn);font-size:20px}
+.falta .task{border-color:#EAD9AE}
+.falta .task.atraso{background:#FDF0EC;border-color:#EBC4B8}
+.falta .task.atraso .t{color:var(--bad)}
+.espera{font-weight:700;color:var(--warn)}
+.atraso .espera{color:var(--bad)}
 h2.sec{font-size:19px;font-weight:700;margin:26px 0 12px}
 h2.sec small{color:var(--mute);font-weight:500;font-size:14px}
 .task{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:16px 18px;margin-bottom:12px}
@@ -63,11 +70,20 @@ let TASKS=[],fCliente='todos',fStatus='todas';
 
 function fmtData(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return esc(iso);
   return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
-function taskCard(t){
+function esperaTxt(t){
+  const ini=new Date(t.recebido_em).getTime();if(isNaN(ini))return '';
+  let s=Math.max(0,Math.floor((Date.now()-ini)/1000));
+  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  return d?`há ${d}d ${h}h`:h?`há ${h}h ${m}min`:`há ${m}min`;
+}
+function esperaHoras(t){const ini=new Date(t.recebido_em).getTime();return isNaN(ini)?0:(Date.now()-ini)/36e5}
+function taskCard(t,emFalta){
   const done=t.status==='concluida';
-  return `<article class="task ${done?'done':''}">
+  const resp=t.resposta_status==='respondido';
+  const atraso=emFalta&&esperaHoras(t)>=24;
+  return `<article class="task ${done?'done':''} ${atraso?'atraso':''}">
     <div class="row"><div style="min-width:0">
-      <div class="t">${done?'✅ ':''}${esc(t.tarefa)}</div>
+      <div class="t">${done?'✅ ':''}${atraso?'🚨 ':''}${esc(t.tarefa)}</div>
       <div class="meta">
         <span class="pill cliente">${esc(t.cliente)}</span>
         ${t.tipo?`<span class="pill">${esc(t.tipo)}</span>`:''}
@@ -75,9 +91,14 @@ function taskCard(t){
         <span class="pill">Pedido em ${fmtData(t.recebido_em)}</span>
         ${t.prazo?`<span class="pill prazo">📅 Prazo: ${esc(t.prazo)}</span>`:'<span class="pill">Sem prazo citado</span>'}
         ${t.prioridade==='urgente'?'<span class="pill urgente">🚨 Urgente</span>':`<span class="pill">Prioridade ${esc(t.prioridade||'normal')}</span>`}
+        ${resp?`<span class="pill">💬 Respondido${t.respondido_em?' em '+fmtData(t.respondido_em):''}</span>`:'<span class="pill urgente">⏳ Aguardando resposta</span>'}
+        ${emFalta?`<span class="espera">Esperando ${esperaTxt(t)}</span>`:''}
       </div>
     </div>
-    <button class="btn small ${done?'':'primary'}" data-act="${done?'reabrir':'concluir'}" data-id="${esc(t.id)}">${done?'Reabrir':'Marcar concluída'}</button></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${resp?`<button class="btn small" data-resp="aguardando_resposta" data-id="${esc(t.id)}">Desmarcar resposta</button>`:`<button class="btn small" data-resp="respondido" data-id="${esc(t.id)}">Marcar respondido</button>`}
+      <button class="btn small ${done?'':'primary'}" data-act="${done?'reabrir':'concluir'}" data-id="${esc(t.id)}">${done?'Reabrir tarefa':'Marcar concluída'}</button>
+    </div></div>
     ${t.detalhe?`<details><summary>O que o cliente falou</summary><div class="det"><small>Mensagem do cliente</small>${esc(t.detalhe)}</div></details>`:''}
   </article>`}
 function render(){
@@ -85,8 +106,10 @@ function render(){
   const clientes=[...new Set(TASKS.map(t=>t.cliente))].sort();
   const list=TASKS.filter(t=>(fCliente==='todos'||t.cliente===fCliente)&&(fStatus==='todas'||t.status===(fStatus==='pendentes'?'pendente':'concluida')));
   const pend=list.filter(t=>t.status!=='concluida'), conc=list.filter(t=>t.status==='concluida');
+  const falta=TASKS.filter(t=>t.resposta_status!=='respondido').sort((a,b)=>new Date(a.recebido_em)-new Date(b.recebido_em));
   root.innerHTML=`
-  <div class="top"><div><h1>Tarefas de clientes</h1><p>Pedidos que os clientes fizeram (WhatsApp, captados pelo Sentinela). Só você vê esta página.</p></div></div>
+  <div class="top"><div><h1>Tarefas de clientes</h1><p>Pedidos que os clientes fizeram (WhatsApp, captados pelo Sentinela). Só você vê esta página. Responder o cliente e concluir a tarefa são controles separados.</p></div></div>
+  ${falta.length?`<section class="falta"><h2>⏳ Falta responder (${falta.length})</h2><p style="color:var(--mute);margin:6px 0 14px">Clientes que mandaram mensagem e ainda não receberam resposta da equipe. 🚨 = esperando há mais de 24h. Quando a equipe responde no WhatsApp, o Sentinela marca como respondido automaticamente — ou marque aqui.</p>${falta.map(t=>taskCard(t,true)).join('')}</section>`:''}
   <div class="filters">
     <select id="fcli" aria-label="Filtrar por cliente"><option value="todos">Todos os clientes</option>${clientes.map(c=>`<option ${c===fCliente?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
     <button class="chip" data-st="todas" aria-pressed="${fStatus==='todas'}">Todas</button>
@@ -100,6 +123,18 @@ function render(){
   $('#fcli').onchange=e=>{fCliente=e.target.value;render()};
   root.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{fStatus=b.dataset.st;render()});
   root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toggle(b));
+  root.querySelectorAll('[data-resp]').forEach(b=>b.onclick=()=>toggleResp(b));
+}
+async function toggleResp(btn){
+  const id=btn.dataset.id, novo=btn.dataset.resp;
+  btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    const r=await fetch('/api/admin/tasks',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id,resposta_status:novo})});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();const t=TASKS.find(x=>x.id===id);
+    if(t){t.resposta_status=j.resposta_status;t.respondido_em=j.respondido_em}
+    render();
+  }catch{btn.disabled=false;btn.textContent='Erro — tentar de novo'}
 }
 async function toggle(btn){
   const id=btn.dataset.id, novo=btn.dataset.act==='concluir'?'concluida':'pendente';
