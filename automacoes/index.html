@@ -18,6 +18,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/site.css?v=22">
+
+<style>
+/* Header unificado (2026-12-29): mesma regra da home — uma linha so, sem sobrepor nem cortar.
+   Nav-l inline so aparece >=1600px; abaixo disso os links de secao vivem na folha do Menu. */
+@media(min-width:721px){
+  header.nav .wrap{max-width:1680px;flex-wrap:nowrap;gap:14px}
+  header.nav .nav-l{display:none}
+  header.nav .ctas{flex-wrap:nowrap;flex:0 0 auto;gap:8px;align-items:center;margin-left:auto}
+  header.nav .ctas .btn{min-height:40px;padding:8px 13px;font-size:13.5px;white-space:nowrap}
+}
+@media(min-width:1600px){
+  header.nav .nav-l{display:flex;flex-wrap:nowrap;gap:18px;font-size:14px}
+  header.nav .nav-l a{white-space:nowrap}
+}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
