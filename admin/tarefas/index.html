@@ -1,159 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Tarefas de Clientes · AXIS</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<style>
-:root{--forest:#0F2A22;--forest-2:#16382D;--cream:#F2EBDD;--paper:#FAF7F0;--sage:#7FB89A;--sage-d:#2F6B4C;--mist:#E4EFE8;--ink:#0F2A22;--text:#33463F;--mute:#5B6D66;--rule:#E3DDD0;--bad:#B4432F;--warn:#9A6A12}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--text);font:15.5px/1.5 'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.03em;line-height:1.1}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
-header{background:var(--forest);color:var(--cream);position:sticky;top:0;z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo b{letter-spacing:.32em;font-size:14px}.logo span{color:var(--sage);font-weight:600;font-size:14px}
-main{padding:28px 0 60px}
-.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.top h1{font-size:clamp(28px,3.4vw,40px);font-weight:800}
-.top p{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:#fff;font:600 14px inherit;text-decoration:none;cursor:pointer;color:var(--ink)}
-.btn.primary{background:var(--forest);color:var(--cream);border:0}
-.btn.small{min-height:34px;padding:5px 13px;font-size:13.5px}
-.btn:disabled{opacity:.55;cursor:wait}
-.empty{color:var(--mute);font-size:14px;padding:10px 0}
-.gate{max-width:460px;margin:80px auto;text-align:center;display:grid;gap:14px}
-.gate .btn{justify-self:center;background:var(--forest);color:var(--cream);border:0;min-height:48px;padding:12px 24px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.filters select{min-height:40px;border:1px solid var(--rule);border-radius:999px;background:#fff;padding:6px 14px;font:600 14px inherit;color:var(--ink)}
-.chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;cursor:pointer;color:var(--text)}
-.chip[aria-pressed=true]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
-.falta{background:#FDF3E7;border:1px solid #EAD9AE;border-radius:20px;padding:18px 20px;margin-bottom:22px}
-.falta h2{color:var(--warn);font-size:20px}
-.falta .task{border-color:#EAD9AE}
-.falta .task.atraso{background:#FDF0EC;border-color:#EBC4B8}
-.falta .task.atraso .t{color:var(--bad)}
-.espera{font-weight:700;color:var(--warn)}
-.atraso .espera{color:var(--bad)}
-h2.sec{font-size:19px;font-weight:700;margin:26px 0 12px}
-h2.sec small{color:var(--mute);font-weight:500;font-size:14px}
-.task{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:16px 18px;margin-bottom:12px}
-.task.done{opacity:.72}
-.task .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.task .t{font-weight:700;color:var(--ink);font-size:16.5px;letter-spacing:-.01em}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.pill{display:inline-block;background:var(--mist);color:var(--sage-d);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.pill.cliente{background:var(--forest);color:var(--cream)}
-.pill.urgente{background:#F6E3DE;color:var(--bad)}
-.pill.prazo{background:#F7ECD2;color:var(--warn)}
-.det{margin-top:10px;background:var(--paper);border:1px solid #F0EBE1;border-radius:12px;padding:11px 13px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
-.det small{display:block;color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
-.task details{margin-top:8px}.task summary{cursor:pointer;color:var(--sage-d);font-weight:600;font-size:14px}
-:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AxisMed CRM</title>
+<meta http-equiv="refresh" content="0; url=https://crm.axismed.app.br/">
+<link rel="canonical" href="https://crm.axismed.app.br/">
+<script>window.location.replace("https://crm.axismed.app.br/");</script>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="/admin/"><svg width="22" height="25" viewBox="0 0 44 50" aria-hidden="true"><polygon points="21,2 0,46 15,46" fill="#F2EBDD"/><polygon points="22,5 42,46 28,46 20.5,19" fill="#7FB89A"/></svg><b>AXIS</b><span>Tarefas de Clientes</span></a>
-  <a class="btn" href="/admin/" style="background:transparent;color:var(--cream);border-color:rgba(242,235,221,.35)">← Relatórios</a>
-</div></header>
-<main><div class="wrap" id="root"><p class="empty">Carregando…</p></div></main>
-<script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let TASKS=[],fCliente='todos',fStatus='todas';
-
-function fmtData(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return esc(iso);
-  return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
-function esperaTxt(t){
-  const ini=new Date(t.recebido_em).getTime();if(isNaN(ini))return '';
-  let s=Math.max(0,Math.floor((Date.now()-ini)/1000));
-  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-  return d?`há ${d}d ${h}h`:h?`há ${h}h ${m}min`:`há ${m}min`;
-}
-function esperaHoras(t){const ini=new Date(t.recebido_em).getTime();return isNaN(ini)?0:(Date.now()-ini)/36e5}
-function taskCard(t,emFalta){
-  const done=t.status==='concluida';
-  const resp=t.resposta_status==='respondido';
-  const atraso=emFalta&&esperaHoras(t)>=24;
-  return `<article class="task ${done?'done':''} ${atraso?'atraso':''}">
-    <div class="row"><div style="min-width:0">
-      <div class="t">${done?'✅ ':''}${atraso?'🚨 ':''}${esc(t.tarefa)}</div>
-      <div class="meta">
-        <span class="pill cliente">${esc(t.cliente)}</span>
-        ${t.tipo?`<span class="pill">${esc(t.tipo)}</span>`:''}
-        <span class="pill">${esc(t.origem||'WhatsApp')}</span>
-        <span class="pill">Pedido em ${fmtData(t.recebido_em)}</span>
-        ${t.prazo?`<span class="pill prazo">📅 Prazo: ${esc(t.prazo)}</span>`:'<span class="pill">Sem prazo citado</span>'}
-        ${t.prioridade==='urgente'?'<span class="pill urgente">🚨 Urgente</span>':`<span class="pill">Prioridade ${esc(t.prioridade||'normal')}</span>`}
-        ${resp?`<span class="pill">💬 Respondido${t.respondido_em?' em '+fmtData(t.respondido_em):''}</span>`:'<span class="pill urgente">⏳ Aguardando resposta</span>'}
-        ${emFalta?`<span class="espera">Esperando ${esperaTxt(t)}</span>`:''}
-      </div>
-    </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      ${resp?`<button class="btn small" data-resp="aguardando_resposta" data-id="${esc(t.id)}">Desmarcar resposta</button>`:`<button class="btn small" data-resp="respondido" data-id="${esc(t.id)}">Marcar respondido</button>`}
-      <button class="btn small ${done?'':'primary'}" data-act="${done?'reabrir':'concluir'}" data-id="${esc(t.id)}">${done?'Reabrir tarefa':'Marcar concluída'}</button>
-    </div></div>
-    ${t.detalhe?`<details><summary>O que o cliente falou</summary><div class="det"><small>Mensagem do cliente</small>${esc(t.detalhe)}</div></details>`:''}
-  </article>`}
-function render(){
-  const root=$('#root');
-  const clientes=[...new Set(TASKS.map(t=>t.cliente))].sort();
-  const list=TASKS.filter(t=>(fCliente==='todos'||t.cliente===fCliente)&&(fStatus==='todas'||t.status===(fStatus==='pendentes'?'pendente':'concluida')));
-  const pend=list.filter(t=>t.status!=='concluida'), conc=list.filter(t=>t.status==='concluida');
-  const falta=TASKS.filter(t=>t.resposta_status!=='respondido').sort((a,b)=>new Date(a.recebido_em)-new Date(b.recebido_em));
-  root.innerHTML=`
-  <div class="top"><div><h1>Tarefas de clientes</h1><p>Pedidos que os clientes fizeram (WhatsApp, captados pelo Sentinela). Só você vê esta página. Responder o cliente e concluir a tarefa são controles separados.</p></div></div>
-  ${falta.length?`<section class="falta"><h2>⏳ Falta responder (${falta.length})</h2><p style="color:var(--mute);margin:6px 0 14px">Clientes que mandaram mensagem e ainda não receberam resposta da equipe. 🚨 = esperando há mais de 24h. Quando a equipe responde no WhatsApp, o Sentinela marca como respondido automaticamente — ou marque aqui.</p>${falta.map(t=>taskCard(t,true)).join('')}</section>`:''}
-  <div class="filters">
-    <select id="fcli" aria-label="Filtrar por cliente"><option value="todos">Todos os clientes</option>${clientes.map(c=>`<option ${c===fCliente?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
-    <button class="chip" data-st="todas" aria-pressed="${fStatus==='todas'}">Todas</button>
-    <button class="chip" data-st="pendentes" aria-pressed="${fStatus==='pendentes'}">Pendentes (${TASKS.filter(t=>t.status!=='concluida').length})</button>
-    <button class="chip" data-st="concluidas" aria-pressed="${fStatus==='concluidas'}">Concluídas (${TASKS.filter(t=>t.status==='concluida').length})</button>
-  </div>
-  <h2 class="sec">Pendentes <small>${pend.length} tarefa(s)</small></h2>
-  ${pend.length?pend.map(taskCard).join(''):'<p class="empty">Nenhuma tarefa pendente. 🎉</p>'}
-  <h2 class="sec">Concluídas <small>${conc.length} tarefa(s)</small></h2>
-  ${conc.length?conc.map(taskCard).join(''):'<p class="empty">Nenhuma tarefa concluída ainda.</p>'}`;
-  $('#fcli').onchange=e=>{fCliente=e.target.value;render()};
-  root.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{fStatus=b.dataset.st;render()});
-  root.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>toggle(b));
-  root.querySelectorAll('[data-resp]').forEach(b=>b.onclick=()=>toggleResp(b));
-}
-async function toggleResp(btn){
-  const id=btn.dataset.id, novo=btn.dataset.resp;
-  btn.disabled=true;btn.textContent='Salvando…';
-  try{
-    const r=await fetch('/api/admin/tasks',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id,resposta_status:novo})});
-    if(!r.ok)throw new Error(r.status);
-    const j=await r.json();const t=TASKS.find(x=>x.id===id);
-    if(t){t.resposta_status=j.resposta_status;t.respondido_em=j.respondido_em}
-    render();
-  }catch{btn.disabled=false;btn.textContent='Erro — tentar de novo'}
-}
-async function toggle(btn){
-  const id=btn.dataset.id, novo=btn.dataset.act==='concluir'?'concluida':'pendente';
-  btn.disabled=true;btn.textContent='Salvando…';
-  try{
-    const r=await fetch('/api/admin/tasks',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id,status:novo})});
-    if(!r.ok)throw new Error(r.status);
-    const t=TASKS.find(x=>x.id===id);if(t){t.status=novo}
-    render();
-  }catch{btn.disabled=false;btn.textContent='Erro — tentar de novo'}
-}
-async function load(){
-  const root=$('#root');
-  let r;try{r=await fetch('/api/admin/tasks',{credentials:'same-origin'})}catch{root.innerHTML='<p class="empty">Sem conexão.</p>';return}
-  if(r.status===401){root.innerHTML='<div class="gate"><h1>Entre para ver as tarefas</h1><p>Use a sua conta da plataforma (caioramos.comercial@gmail.com).</p><a class="btn" href="/app/?next=/admin/tarefas/">Entrar na plataforma</a></div>';return}
-  if(r.status===403){root.innerHTML='<div class="gate"><h1>Sem acesso</h1><p>Esta conta não tem permissão para ver as tarefas de clientes.</p></div>';return}
-  const j=await r.json();TASKS=j.tasks||[];render();
-}
-load();
-</script>
+<p>O CRM da Axis mudou para um endereço só. Redirecionando para
+<a href="https://crm.axismed.app.br/">crm.axismed.app.br</a>…</p>
 </body>
 </html>
